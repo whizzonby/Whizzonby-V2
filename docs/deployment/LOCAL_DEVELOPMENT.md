@@ -1,0 +1,87 @@
+# Local Development
+
+Two supported setups. Both need no paid third-party services.
+
+| | **A. Docker Compose** (reference) | **B. Native: Laravel Herd + local PostgreSQL** |
+|---|---|---|
+| Needs | Docker Desktop (WSL2 on Windows) | PHP 8.3 (Herd), Composer, Node 22+, pnpm, PostgreSQL 17+ |
+| Includes | backend, queue, scheduler, web, PostgreSQL 17, Redis 7, Mailpit, MinIO | backend + web; you supply PostgreSQL. Without Redis, use the `database` cache and queue drivers |
+| Verified in Sprint 1 | Configuration written, **not run on the author's machine** (Docker Desktop's WSL engine failed to start; see the Sprint 1 report) | **Yes**: the whole Sprint 1 verification ran this way |
+
+---
+
+## A. Docker Compose
+
+```bash
+cp .env.example .env
+cp apps/backend/.env.example apps/backend/.env
+./infrastructure/scripts/dev.sh setup      # build, install, key, migrate + seed roles/menus
+./infrastructure/scripts/dev.sh admin      # create your administrator (interactive)
+```
+
+| Task | Command |
+|---|---|
+| Start / stop | `./infrastructure/scripts/dev.sh up` / `down` |
+| Migrate | `./infrastructure/scripts/dev.sh migrate` |
+| Development seed (sample `[DEV]` data) | `./infrastructure/scripts/dev.sh seed` |
+| Create administrator | `./infrastructure/scripts/dev.sh admin` |
+| Tests (backend + frontend unit) | `./infrastructure/scripts/dev.sh test` |
+| End-to-end tests | `./infrastructure/scripts/dev.sh e2e` |
+| Logs | `./infrastructure/scripts/dev.sh logs [backend\|web\|queue…]` |
+| Reset all local data | `./infrastructure/scripts/dev.sh reset` (asks first) |
+
+URLs: site http://localhost:3000 · admin http://localhost:8000/admin · Mailpit http://localhost:8025 · MinIO console http://localhost:9001.
+All ports bind to `127.0.0.1` only. PostgreSQL creates `whizzonby` and `whizzonby_test` on first start.
+
+**Windows:** run from Git Bash or WSL2. File watching on bind mounts uses polling (`WATCHPACK_POLLING`). If Docker Desktop reports `\\wsl$\docker-desktop … network name cannot be found`, try **Troubleshoot → Restart**, `wsl --update`, then a reboot.
+
+---
+
+## B. Native (Herd + PostgreSQL), as used in Sprint 1
+
+1. **Create the database role and databases** (as the `postgres` superuser):
+   ```bash
+   psql -U postgres -h 127.0.0.1 \
+     -c "CREATE ROLE whizzonby LOGIN PASSWORD 'local-dev-only';" \
+     -c "CREATE DATABASE whizzonby OWNER whizzonby;" \
+     -c "CREATE DATABASE whizzonby_test OWNER whizzonby;"
+   ```
+2. **Backend**
+   ```bash
+   cd apps/backend
+   composer install
+   cp .env.example .env
+   # Without Redis: set CACHE_STORE=database and QUEUE_CONNECTION=database, and MAIL_MAILER=log
+   php artisan key:generate
+   php artisan migrate --seed                         # roles, permissions, menus (production-safe)
+   php artisan db:seed --class=DevelopmentSeeder      # optional [DEV] sample data
+   php artisan whizzonby:create-admin                 # your own administrator
+   php artisan serve --host=127.0.0.1 --port=8000
+   php artisan queue:work                             # separate terminal, if testing queued work
+   ```
+3. **Frontend**
+   ```bash
+   cd apps/web
+   pnpm install
+   printf 'SITE_ENV=development\nSITE_URL=http://localhost:3000\nAPI_INTERNAL_URL=http://127.0.0.1:8000\n' > .env.local
+   pnpm dev
+   ```
+
+### Development accounts (`DevelopmentSeeder` only)
+
+`<role>@example.test` (e.g. `super-administrator@example.test`). The password is **not stored in the repository**: set `DEV_SEED_PASSWORD` in your local `apps/backend/.env` before seeding, or the seeder generates one and prints it once. **Local only.** The seeder refuses to run when `APP_ENV=production`. Each account is forced through MFA setup at first sign-in (or set `ADMIN_REQUIRE_MFA=false` in a *local* `.env`; it is ignored in every other environment).
+
+---
+
+## Tests
+
+| Suite | Command | Needs |
+|---|---|---|
+| Backend unit + feature (Pest, PostgreSQL `whizzonby_test`) | `cd apps/backend && php artisan test` (or `vendor/bin/pest`) | PostgreSQL |
+| Code style / static analysis | `vendor/bin/pint --test` · `vendor/bin/phpstan analyse --memory-limit=1G` | |
+| Frontend types / lint / unit | `cd apps/web && pnpm typecheck && pnpm lint && pnpm test` | |
+| Contrast tokens | `pnpm check:contrast` | |
+| E2E + axe (Playwright) | `pnpm exec playwright install chromium` once, then `pnpm test:e2e` | API running with `DevelopmentSeeder` data |
+| MFA browser verification + report screenshots | `node scripts/capture-sprint1.mjs` | both servers; the dev Super Administrator's MFA must be unset (it is enabled by the run) |
+
+The test suite refuses to run against any database other than `whizzonby_test`.

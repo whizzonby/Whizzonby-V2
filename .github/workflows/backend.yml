@@ -1,0 +1,87 @@
+name: Backend
+
+on:
+  pull_request:
+    paths: ["apps/backend/**", ".github/workflows/backend.yml"]
+  push:
+    branches: [main]
+    paths: ["apps/backend/**", ".github/workflows/backend.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: apps/backend
+
+jobs:
+  quality:
+    name: Format, static analysis and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: whizzonby_test
+          POSTGRES_USER: whizzonby
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U whizzonby -d whizzonby_test"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: whizzonby_test
+      DB_USERNAME: whizzonby
+      DB_PASSWORD: ci-only
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_pgsql, pgsql, redis, intl, bcmath, zip, gd, sodium
+          coverage: none
+          tools: composer:v2
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ hashFiles('apps/backend/composer.lock') }}
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+
+      - name: Code style (Pint)
+        run: vendor/bin/pint --test
+
+      - name: Static analysis (Larastan)
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+      - name: Migrations (up, rollback, up)
+        run: |
+          php artisan migrate --force --seed --no-interaction
+          php artisan migrate:rollback --force --no-interaction
+          php artisan migrate --force --no-interaction
+
+      - name: Unit and feature tests (Pest)
+        run: vendor/bin/pest --ci
+
+      - name: Composer security audit
+        run: composer audit --no-interaction

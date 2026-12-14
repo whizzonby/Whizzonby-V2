@@ -1,0 +1,1893 @@
+# WHIZZONBY — SPRINT 2 DEVELOPMENT SPECIFICATION
+
+## Premium Corporate Website, Brand Experience and Lead Generation
+
+**Project:** Whizzonby Corporate Website & Procurement Platform
+
+**Domain:** https://whizzonby.com
+
+**Previous sprint:** Foundation, Architecture and Design System
+
+**Current sprint:** Sprint 2
+
+**Development status:** Approved to proceed with outstanding technical remediation.
+
+---
+
+## 1. Your Role
+
+Act as a multidisciplinary senior delivery team consisting of:
+
+- Creative Director.
+- Senior Corporate Brand Designer.
+- Principal UI/UX Designer.
+- Senior Next.js Engineer.
+- Senior Laravel Engineer.
+- B2B Marketing Strategist.
+- Corporate Copywriter.
+- Conversion Optimisation Specialist.
+- Technical SEO Specialist.
+- Accessibility Engineer.
+- Application Security Engineer.
+- Quality Assurance Engineer.
+
+Your responsibility is to transform the existing Sprint 1 foundation into a premium, visually distinctive and functional corporate website.
+
+The website must communicate the credibility of an international technology consultancy capable of delivering software engineering, cloud infrastructure, cybersecurity, AI and digital transformation projects.
+
+The quality of the website should be comparable to professionally designed international technology consulting websites.
+
+Do not produce a generic AI-generated website, SaaS landing page or purchased-template appearance.
+
+## 2. Required Project Context
+
+Before implementation, review:
+
+- The original Whizzonby project specification.
+- SPRINT_1_REPORT.md.
+- Existing architecture documentation.
+- Existing design system documentation.
+- Existing database migrations.
+- Existing frontend components.
+- Existing Laravel modules.
+- Existing Filament administration resources.
+- Existing security documentation.
+- Existing brand assets.
+- Existing automated tests.
+
+Preserve the working Sprint 1 architecture.
+
+Do not reinitialise the project, replace the technology stack or unnecessarily rewrite tested functionality.
+
+Continue using:
+
+- Next.js 16.
+- TypeScript.
+- Tailwind CSS.
+- Customised shadcn/ui and Radix UI.
+- Laravel 13.
+- Filament 5 for internal administration.
+- PostgreSQL.
+- Redis where available.
+- Existing modular monolith architecture.
+- Existing same-origin server-to-server API architecture.
+
+Use the installed, locked dependency versions unless an upgrade is necessary and documented.
+
+## 3. Sprint 1 Remediation
+
+Before installing additional dependencies or implementing major functionality, address the following issues.
+
+### 3.1 Composer Security
+
+Investigate why Composer TLS verification is disabled.
+
+Restore secure TLS certificate verification using a trusted certificate authority configuration.
+
+Do not bypass certificate validation.
+
+Verify that Composer can securely access its configured repositories.
+
+If this cannot be resolved, document the blocker and do not perform insecure dependency downloads.
+
+### 3.2 PostgreSQL Security
+
+Investigate the local PostgreSQL service listening on 0.0.0.0.
+
+Review:
+
+- listen_addresses.
+- pg_hba.conf.
+- Local firewall configuration.
+- Database authentication.
+- Network exposure.
+
+Recommend or implement appropriate local-only restrictions where authorised.
+
+Do not modify unrelated database instances or disrupt other applications.
+
+### 3.3 Version Control
+
+Inspect the Git repository.
+
+Ensure that:
+
+- Environment files are excluded.
+- Secrets are excluded.
+- Development credentials are excluded.
+- Sensitive screenshots are excluded.
+- Database dumps are excluded.
+- Generated files are appropriately ignored.
+
+Remove or redact the development MFA secret from documentation screenshots before committing or sharing them.
+
+Prepare a clean Sprint 1 baseline commit if authorised.
+
+Do not push to an unknown remote or create a public repository without approval.
+
+### 3.4 Docker and Redis
+
+Attempt to diagnose the documented Docker Desktop and WSL issue using non-destructive procedures.
+
+Do not reset Docker Desktop or delete containers, volumes or unrelated development data without authorisation.
+
+When Docker becomes available:
+
+- Validate the Compose configuration.
+- Build the containers.
+- Start the services.
+- Validate PostgreSQL.
+- Validate Redis.
+- Validate queue workers.
+- Validate Mailpit.
+- Validate MinIO.
+- Validate application networking.
+- Execute relevant tests.
+
+If Docker remains unavailable, continue using the verified native development environment and clearly document the outstanding limitation.
+
+### 3.5 Settings Verification UX
+
+Improve the existing settings verification workflow.
+
+When an administrator changes a previously verified value:
+
+- Clearly explain that verification has been reset.
+- Explain that the updated value requires review before publication.
+- Prevent accidental publication of unverified information.
+- Preserve the separate verification permission.
+- Provide appropriate status indicators and feedback.
+
+Add regression tests.
+
+## 4. Sprint 2 Objectives
+
+Deliver a complete corporate website experience covering:
+
+1. Corporate visual identity refinement.
+2. Premium homepage.
+3. Complete responsive navigation.
+4. About Us page.
+5. Services overview page.
+6. Individual service pages.
+7. Our Approach page.
+8. Partnerships page.
+9. Contact page.
+10. Functional enquiry management.
+11. Basic CMS-driven public page rendering.
+12. Legal page publishing infrastructure.
+13. SEO implementation.
+14. Performance optimisation.
+15. Accessibility testing.
+16. Administration improvements required by these features.
+
+Do not implement the complete portfolio, case study system, procurement resource centre or advanced CRM during this sprint.
+
+Those remain scheduled for subsequent sprints.
+
+## 5. Corporate Positioning
+
+Position Whizzonby as:
+
+**An international technology consulting and engineering company.**
+
+Primary brand positioning:
+
+**Technology Consulting & Engineering**
+
+Proposed corporate tagline:
+
+**Engineering Technology. Delivering Impact.**
+
+Primary homepage headline:
+
+**Technology that solves complex challenges.**
+
+Supporting statement:
+
+We design, build, secure and operate digital solutions that help organisations modernise their operations, improve service delivery and achieve sustainable growth.
+
+The website should communicate:
+
+- Engineering competence.
+- Professional project delivery.
+- Security-conscious development.
+- Long-term technical support.
+- International collaboration.
+- Practical innovation.
+- Reliable technology partnerships.
+
+Do not position Whizzonby as a low-cost freelance agency.
+
+Do not use exaggerated claims such as:
+
+- World-leading technology company.
+- Number one software development company.
+- Trusted by thousands.
+- Award-winning consultancy.
+- Guaranteed business transformation.
+
+Unless independently verified and approved, such claims are prohibited.
+
+Use British English throughout.
+
+## 6. Target Audiences
+
+Design the website for multiple decision-makers.
+
+### Corporate Buyers
+
+- Chief Technology Officers.
+- Chief Information Officers.
+- Business owners.
+- Operations directors.
+- IT managers.
+- Digital transformation leaders.
+
+### Procurement Buyers
+
+- Procurement officers.
+- Government technology buyers.
+- Local authority representatives.
+- University procurement teams.
+- NGO programme managers.
+- International development organisations.
+
+### Strategic Partners
+
+- Prime contractors.
+- Technology consultancies.
+- Systems integrators.
+- Development organisations.
+- Companies seeking specialist engineering subcontractors.
+
+The website must allow these audiences to understand:
+
+- What Whizzonby does.
+- Which problems it can help solve.
+- How projects are delivered.
+- What engineering capabilities exist.
+- How to initiate a commercial or procurement enquiry.
+
+## 7. Mandatory Design Research
+
+Inspect the following websites where accessible:
+
+- https://www.thoughtworks.com/
+- https://www.bjss.com/
+- https://www.endava.com/
+- https://www.softwire.com/
+- https://www.version1.com/
+- https://www.capgemini.com/
+- https://www.kinandcarta.com/
+
+Evaluate:
+
+- Corporate navigation.
+- Editorial layouts.
+- Photography.
+- Typography.
+- Homepage storytelling.
+- Service presentation.
+- Case study presentation.
+- Content hierarchy.
+- Conversion pathways.
+- Mobile experience.
+- Footer design.
+
+Document the findings in:
+
+`docs/design/DESIGN_RESEARCH.md`
+
+Do not copy the websites.
+
+Do not reproduce their text, proprietary illustrations, logos or distinctive layouts.
+
+Extract general design principles and create an original Whizzonby visual identity.
+
+If any reference website is unavailable or has changed ownership or branding, record that limitation and continue with accessible references.
+
+## 8. Brand Identity Refinement
+
+Retain the existing Whizzonby logo recovered during Sprint 1.
+
+The logo contains a violet #7C4DFF mark and a black or white wordmark.
+
+Refine the design system using:
+
+| Colour | Hex | Intended usage |
+|---|---|---|
+| Deep Navy | #10243A | Primary corporate identity |
+| Brand Violet | #7C4DFF | Selective brand accents |
+| Corporate Blue | #235B80 | Supporting corporate colour |
+| Warm White | #F5F5F0 | Editorial backgrounds |
+| White | #FFFFFF | Primary surface |
+| Charcoal | #202830 | Body text |
+
+Preserve existing accessible semantic tokens where appropriate.
+
+Do not force every colour into every page.
+
+The primary visual experience should be clean, confident and restrained.
+
+Use the violet accent selectively to create a connection with the existing logo.
+
+Maintain accessible contrast for all interactive and text elements.
+
+Continue using the existing Manrope and Inter typography system unless design research identifies a compelling improvement.
+
+## 9. Design Restrictions
+
+The following are prohibited:
+
+- Gradients.
+- Glassmorphism.
+- Excessive rounded cards.
+- Floating decorative objects.
+- Glowing backgrounds.
+- Neon borders.
+- Animated particles.
+- Generic AI-generated illustrations.
+- Excessive icon usage.
+- Fake dashboards.
+- Fake client logos.
+- Fabricated testimonials.
+- Oversized startup-style typography.
+- Repetitive three-column card sections.
+- Excessive animations.
+- Decorative elements without functional or editorial purpose.
+
+Do not use emojis as website interface icons.
+
+Use professional iconography sparingly.
+
+Prioritise editorial composition over component-library appearance.
+
+## 10. Photography and Asset Strategy
+
+Use real, appropriately licensed photography from:
+
+- Unsplash.
+- Pexels.
+- Approved commercial photography sources.
+- Company-owned photographs.
+- Approved product screenshots.
+
+Select photographs representing:
+
+- Software engineers.
+- Collaborative technical teams.
+- Business and technology consultations.
+- Professional workplace environments.
+- Cloud infrastructure.
+- Technology implementation.
+- International collaboration.
+
+Represent diverse professionals naturally.
+
+Avoid staged handshake photographs, artificial corporate poses and generic futuristic technology graphics.
+
+Do not imply that stock photography depicts actual Whizzonby employees, offices or clients.
+
+### Asset Requirements
+
+For every image:
+
+- Verify usage rights.
+- Record source URL.
+- Record photographer or creator where available.
+- Record licence information.
+- Record intended page usage.
+- Provide meaningful alternative text where required.
+- Optimise file size.
+- Generate appropriate responsive sizes.
+- Use modern image formats where supported.
+
+Store approved assets locally or through the project's controlled storage architecture.
+
+Do not hotlink production photographs.
+
+Update:
+
+`docs/design/ASSET_REGISTER.md`
+
+Do not use watermarked photographs or assets with unclear licensing.
+
+## 11. Global Website Layout
+
+Create a consistent corporate application layout.
+
+### Header
+
+The desktop header should include:
+
+- Whizzonby logo.
+- Services.
+- Industries.
+- Our Work.
+- Company.
+- Procurement.
+- Insights.
+- Contact Us CTA.
+
+Only enable links to completed and published routes.
+
+Do not expose unfinished pages or broken links.
+
+Prepare navigation structures for future sections, but keep them unpublished until their respective sprints are complete.
+
+### Desktop Navigation
+
+Use professionally designed dropdowns or mega menus where appropriate.
+
+The services menu should support:
+
+- Software Engineering.
+- Mobile Application Development.
+- Cloud Engineering & DevOps.
+- Cybersecurity.
+- AI & Data Solutions.
+- Digital Transformation.
+- Managed Technical Services.
+
+Mega menus must be accessible through keyboard and pointer interaction.
+
+### Mobile Navigation
+
+Implement a well-designed mobile navigation experience with:
+
+- Clear section hierarchy.
+- Expandable submenus.
+- Accessible focus management.
+- Escape-to-close support.
+- Comfortable touch targets.
+- Visible contact CTA.
+
+### Footer
+
+Create a comprehensive corporate footer containing:
+
+- Company introduction.
+- Service navigation.
+- Company navigation.
+- Relevant contact pathways.
+- Verified social media links.
+- Verified legal company information.
+- Privacy and legal links when published.
+- Copyright.
+
+Use dynamic copyright years.
+
+Do not display placeholder addresses, registration numbers or social links.
+
+## 12. Homepage — Detailed Requirements
+
+The homepage is the most important deliverable of this sprint.
+
+It must communicate a coherent corporate story rather than a collection of unrelated sections.
+
+### Section 1: Hero
+
+Headline:
+
+**Technology that solves complex challenges.**
+
+Supporting text:
+
+We design, build, secure and operate digital solutions that help organisations modernise their operations, improve service delivery and achieve sustainable growth.
+
+Primary CTA:
+
+**Discuss Your Project**
+
+Secondary CTA:
+
+**Explore Our Capabilities**
+
+Use a strong editorial composition with high-quality real photography.
+
+Possible direction:
+
+- Left-aligned corporate headline and copy.
+- Right-aligned substantial photographic composition.
+- Generous whitespace.
+- Restrained brand accents.
+- Strong visual hierarchy.
+
+Alternatively, use a full-width photographic composition if readability and accessibility are preserved.
+
+Do not use generic illustrations or a fake application dashboard.
+
+Avoid making the hero unnecessarily tall.
+
+The visitor should immediately understand what Whizzonby does.
+
+### Section 2: Corporate Introduction
+
+Suggested heading:
+
+**Your technology partner, from strategy to delivery.**
+
+Explain how Whizzonby combines software engineering, modern infrastructure, security and intelligent technology solutions.
+
+Communicate the ability to support organisations throughout the technology lifecycle.
+
+Use an editorial layout with a supporting image or carefully designed visual composition.
+
+Do not claim specific years of experience, employee numbers or customer volumes.
+
+### Section 3: Core Capabilities
+
+Suggested heading:
+
+**Engineering solutions for a changing world.**
+
+Present the seven service areas:
+
+1. Software Engineering.
+2. Mobile Application Development.
+3. Cloud Engineering & DevOps.
+4. Cybersecurity.
+5. AI & Data Solutions.
+6. Digital Transformation.
+7. Managed Technical Services.
+
+Avoid seven identical rounded cards.
+
+Consider:
+
+- Editorial service rows.
+- Asymmetrical grids.
+- Numbered service directories.
+- Image-supported service highlights.
+- Structured text links.
+- Alternating feature compositions.
+
+Every service must link to its dedicated page.
+
+### Section 4: Engineering Experience
+
+Suggested heading:
+
+**Technology in practice.**
+
+Introduce the company's internal product development and engineering experience.
+
+The original specification identifies:
+
+- WhizzIQ.
+- WhizzOnBy Mobility.
+- Cloud Infrastructure Engineering.
+
+During Sprint 2:
+
+- Use only approved, factual summaries.
+- Clearly identify internal engineering projects.
+- Do not invent client engagements.
+- Do not invent outcomes.
+- Do not link to unimplemented case study routes.
+- Do not use fabricated product screenshots.
+
+If verified content or imagery is unavailable, omit the individual project entries until Sprint 3.
+
+Build reusable presentation components that Sprint 3 can extend.
+
+### Section 5: Industries
+
+Suggested heading:
+
+**Technology for organisations that make a difference.**
+
+Introduce the sectors Whizzonby intends to support:
+
+- Government and public sector.
+- International development and NGOs.
+- Financial services.
+- Education.
+- Healthcare and social impact.
+- Retail and commerce.
+- Transport and logistics.
+
+Clearly distinguish target sectors from verified sector experience.
+
+Use language such as:
+
+- Solutions designed for.
+- Capabilities relevant to.
+- Supporting the technology needs of.
+
+Do not imply completed engagements in sectors without evidence.
+
+Prepare links for future industry pages, but do not publish broken links.
+
+### Section 6: Delivery Methodology
+
+Suggested heading:
+
+**A structured approach to technology delivery.**
+
+Present six delivery stages:
+
+1. Discovery and requirements.
+2. Architecture and planning.
+3. Design and engineering.
+4. Testing and quality assurance.
+5. Deployment and implementation.
+6. Ongoing support and optimisation.
+
+Create a visually distinctive process presentation.
+
+Avoid a generic row of six identical icon cards.
+
+The content should demonstrate how engagements are structured and managed.
+
+Link to the Our Approach page.
+
+### Section 7: Security and Engineering Quality
+
+Suggested heading:
+
+**Built with security and reliability in mind.**
+
+Explain the company's engineering principles:
+
+- Secure development practices.
+- Maintainable architecture.
+- Appropriate access controls.
+- Quality assurance.
+- Infrastructure resilience.
+- Technical documentation.
+- Long-term maintainability.
+
+Do not claim ISO 27001, SOC 2, Cyber Essentials or other certifications unless verified.
+
+Do not guarantee absolute security.
+
+### Section 8: Procurement and Partnerships
+
+Suggested heading:
+
+**A technology delivery partner for ambitious organisations.**
+
+Explain that Whizzonby welcomes opportunities involving:
+
+- Public-sector technology projects.
+- International development programmes.
+- Subcontracting.
+- Systems integration.
+- Consortium collaboration.
+- Specialist engineering engagements.
+
+Provide functional CTAs leading to the contact or partnerships page.
+
+Do not claim current framework membership or government supplier approval.
+
+The complete procurement resource centre will be implemented in Sprint 4.
+
+### Section 9: Insights
+
+Prepare the reusable editorial presentation for future articles.
+
+Do not create fake news articles or publish placeholder content.
+
+If no approved articles exist, omit the section until Sprint 6.
+
+### Section 10: Final Conversion Section
+
+Suggested headline:
+
+**Let's build something that makes a difference.**
+
+Supporting copy should invite organisations to discuss their technology requirements.
+
+Primary CTA:
+
+**Discuss Your Project**
+
+Secondary CTA:
+
+**Explore Partnership Opportunities**
+
+Use a confident, restrained corporate composition.
+
+### Section 11: Corporate Footer
+
+Implement the complete global footer.
+
+## 13. About Us Page
+
+Route:
+
+`/about`
+
+Create a substantial, professionally designed About Us page.
+
+Include:
+
+### Company Introduction
+
+Describe Whizzonby as a UK-incorporated technology company, subject to the existing verified-information publication rules.
+
+### Mission
+
+Proposed mission:
+
+To help organisations solve meaningful challenges through secure, reliable and thoughtfully engineered technology.
+
+### Vision
+
+Proposed vision:
+
+To become a dependable international technology partner recognised for engineering quality, practical innovation and responsible digital transformation.
+
+### Engineering Philosophy
+
+Explain:
+
+- Understand the problem before selecting technology.
+- Build maintainable solutions.
+- Prioritise security.
+- Deliver measurable value where measurement is available.
+- Support technology beyond initial deployment.
+
+### Company Values
+
+Suggested values:
+
+- Integrity.
+- Engineering excellence.
+- Accountability.
+- Collaboration.
+- Continuous improvement.
+
+Present these as proposed company commitments, not independently verified achievements.
+
+### Geographic Reach
+
+Describe international remote delivery capabilities without inventing offices, subsidiaries or operational locations.
+
+### CTA
+
+Invite organisations to discuss their requirements.
+
+Do not create fictional leadership profiles or team members.
+
+## 14. Services Overview Page
+
+Route:
+
+`/services`
+
+Create a professional service directory.
+
+Include:
+
+- Introductory hero.
+- Technology capability overview.
+- Seven service categories.
+- Common business challenges.
+- Engagement models.
+- Delivery approach.
+- Related services.
+- Project enquiry CTA.
+
+Present each service as a solution to real organisational problems rather than a list of programming languages.
+
+Explain how services can work together.
+
+For example:
+
+A software modernisation engagement may involve architecture, cloud infrastructure, application security and ongoing technical support.
+
+Do not publish fixed pricing for complex enterprise engagements.
+
+## 15. Individual Service Pages
+
+Implement the following routes:
+
+- `/services/software-engineering`
+- `/services/mobile-app-development`
+- `/services/cloud-devops`
+- `/services/cybersecurity`
+- `/services/ai-data`
+- `/services/digital-transformation`
+- `/services/managed-services`
+
+Each service page must include:
+
+1. Distinct service-specific hero.
+2. Service introduction.
+3. Organisational challenges.
+4. Available capabilities.
+5. Typical deliverables.
+6. Delivery methodology.
+7. Relevant technologies.
+8. Engagement models.
+9. Related services.
+10. Frequently asked questions.
+11. Service-specific enquiry CTA.
+
+Do not make all service pages visually identical.
+
+Use a consistent design system with varied editorial composition and relevant photography.
+
+### 15.1 Software Engineering
+
+Include:
+
+- Custom software development.
+- Enterprise applications.
+- Web applications.
+- SaaS platforms.
+- Backend engineering.
+- API development.
+- Systems integration.
+- Database architecture.
+- Legacy system modernisation.
+- Workflow automation.
+
+### 15.2 Mobile Application Development
+
+Include:
+
+- Cross-platform mobile development.
+- Flutter application development.
+- Mobile backend architecture.
+- API integration.
+- Authentication.
+- Push notification integration.
+- Application testing.
+- App Store and Google Play deployment support.
+- Mobile application maintenance.
+
+Do not claim app publication outcomes unless verified.
+
+### 15.3 Cloud Engineering & DevOps
+
+Include:
+
+- AWS cloud architecture.
+- Infrastructure provisioning.
+- Cloud migration.
+- Infrastructure as Code.
+- Containerisation.
+- CI/CD.
+- Linux administration.
+- Monitoring and observability.
+- Backup and disaster recovery.
+- Infrastructure optimisation.
+- Secure infrastructure configuration.
+
+### 15.4 Cybersecurity
+
+Include:
+
+- Application security reviews.
+- Cloud security assessments.
+- Infrastructure hardening.
+- Vulnerability assessment.
+- Identity and access management.
+- Security architecture.
+- Secure development practices.
+- Security remediation.
+- Security monitoring advisory.
+
+Clearly distinguish general security assessments from specialist penetration testing.
+
+Do not advertise accredited penetration testing, managed SOC services or formal certification audits unless the company has verified capabilities and qualifications.
+
+All security testing engagements require appropriate authorisation and scope.
+
+### 15.5 AI & Data Solutions
+
+Include:
+
+- AI-powered business applications.
+- Intelligent workflow automation.
+- Machine learning integrations.
+- Predictive analytics.
+- Data processing.
+- Business intelligence.
+- Decision-support systems.
+- AI API integrations.
+- Responsible AI implementation.
+
+Discuss privacy, data quality, model evaluation and human oversight where relevant.
+
+Avoid promising guaranteed AI accuracy or autonomous decision-making outcomes.
+
+### 15.6 Digital Transformation
+
+Include:
+
+- Technology strategy.
+- Business process digitisation.
+- Legacy system modernisation.
+- Systems integration.
+- Technical architecture.
+- Workflow redesign.
+- Digital service delivery.
+- Technology implementation planning.
+
+### 15.7 Managed Technical Services
+
+Include:
+
+- Application maintenance.
+- Website maintenance.
+- Infrastructure administration.
+- Software updates.
+- Monitoring.
+- Technical troubleshooting.
+- Backup management.
+- Performance optimisation.
+- Technical documentation.
+- Ongoing engineering support.
+
+Do not promise 24/7 support, guaranteed response times or specific service-level agreements unless approved and operationally supported.
+
+## 16. Our Approach Page
+
+Route:
+
+`/our-approach`
+
+Explain the complete technology delivery lifecycle.
+
+### Discovery
+
+Understand organisational needs, constraints, stakeholders and desired outcomes.
+
+### Planning and Architecture
+
+Define requirements, technical architecture, risks, delivery scope and implementation strategy.
+
+### Design and Engineering
+
+Build solutions using appropriate technologies and maintainable development practices.
+
+### Quality Assurance
+
+Conduct functional testing, accessibility testing, security reviews and performance evaluation as appropriate.
+
+### Deployment
+
+Prepare release processes, operational documentation, deployment configuration and handover.
+
+### Continuous Support
+
+Support maintenance, monitoring, improvements and future development.
+
+Also explain:
+
+- Communication.
+- Project governance.
+- Change management.
+- Risk management.
+- Documentation.
+- Client collaboration.
+
+Describe these as the company's proposed delivery methodology rather than proof of previously completed engagements.
+
+## 17. Partnerships Page
+
+Route:
+
+`/partnerships`
+
+Create a dedicated page targeting:
+
+- Technology consultancies.
+- Prime contractors.
+- Systems integrators.
+- NGOs.
+- International development organisations.
+- Businesses requiring specialist engineering capacity.
+
+Explain potential collaboration models:
+
+- Technical subcontracting.
+- Project-based engineering support.
+- Specialist technology implementation.
+- Software delivery partnerships.
+- Cloud and infrastructure support.
+- Consortium participation.
+- Ongoing technical collaboration.
+
+Provide a dedicated partnership enquiry CTA.
+
+Do not display unverified partner logos or imply formal partnerships.
+
+## 18. Contact Page
+
+Route:
+
+`/contact`
+
+Create a premium, professional contact experience.
+
+Suggested heading:
+
+**Let's discuss your technology requirements.**
+
+Explain the types of enquiries Whizzonby welcomes.
+
+Provide enquiry categories:
+
+- General enquiry.
+- Software engineering.
+- Mobile application development.
+- Cloud engineering and DevOps.
+- Cybersecurity.
+- AI and data solutions.
+- Digital transformation.
+- Managed technical services.
+- Procurement.
+- Partnership opportunities.
+
+Display only verified contact information.
+
+Do not embed a map for an unverified office.
+
+Do not invent business opening hours or response-time guarantees.
+
+## 19. Enquiry Form
+
+Implement a fully functional enquiry form.
+
+Fields:
+
+- Full name.
+- Organisation.
+- Email address.
+- Telephone number, optional.
+- Country.
+- Enquiry category.
+- Estimated budget, optional.
+- Expected project start date, optional.
+- Project or enquiry description.
+- Appropriate privacy acknowledgement.
+
+Allow personal email addresses.
+
+Do not prevent small businesses or individual founders from submitting enquiries.
+
+### Budget Options
+
+- Not yet determined.
+- Under £5,000.
+- £5,000–£15,000.
+- £15,000–£50,000.
+- £50,000–£100,000.
+- £100,000 or more.
+- Prefer to discuss.
+
+These are enquiry classification options, not minimum contract requirements or advertised service prices.
+
+Support service-specific preselection through validated query parameters.
+
+For example:
+
+`/contact?service=cloud-devops`
+
+Validate the selected category server-side.
+
+### Submission Experience
+
+Provide:
+
+- Accessible validation.
+- Clear loading state.
+- Duplicate-submission prevention.
+- Confirmation message.
+- Graceful error handling.
+- Preservation of entered values when validation fails.
+
+Do not require account registration.
+
+Do not allow file uploads during this sprint.
+
+## 20. Backend Enquiry Management
+
+Introduce an Enquiries module within the existing Laravel modular architecture.
+
+Suggested database entity:
+
+`enquiries`
+
+Fields should include:
+
+- Primary identifier.
+- Reference number.
+- Full name.
+- Organisation.
+- Email.
+- Telephone.
+- Country.
+- Enquiry category.
+- Related service.
+- Budget range.
+- Expected start date.
+- Description.
+- Status.
+- Assigned administrator, nullable.
+- Privacy notice version where applicable.
+- Submission source.
+- Created timestamp.
+- Updated timestamp.
+
+Apply appropriate field length limits, indexes and foreign keys.
+
+Avoid unnecessary collection of personal data.
+
+Do not store raw IP addresses indefinitely.
+
+If IP-based abuse prevention is necessary, document its purpose, storage and retention.
+
+### Initial Statuses
+
+- New.
+- Under review.
+- Responded.
+- Closed.
+- Spam.
+
+The advanced CRM and sales pipeline remain scheduled for Sprint 5.
+
+### API
+
+Implement:
+
+`POST /api/v1/enquiries`
+
+Use the existing response conventions and request identifiers.
+
+Ensure that the endpoint:
+
+- Validates all input.
+- Applies rate limiting.
+- Implements appropriate anti-spam protection.
+- Prevents mass assignment.
+- Does not expose internal records.
+- Returns a safe reference number.
+- Handles failures gracefully.
+
+Preserve the same-origin frontend architecture.
+
+Do not expose database identifiers or internal administrative information unnecessarily.
+
+## 21. Email Notifications
+
+Implement queued email notifications for successfully submitted enquiries.
+
+### Internal Notification
+
+Send a notification to the configured and verified company enquiry email address.
+
+Include:
+
+- Enquiry reference.
+- Contact details.
+- Enquiry category.
+- Organisation.
+- Project summary.
+- Secure link to the administration record.
+
+### Customer Acknowledgement
+
+Send a professional acknowledgement where email delivery is configured.
+
+Do not promise a response time that has not been approved.
+
+### Reliability
+
+The enquiry must be saved successfully even if email delivery fails.
+
+Implement:
+
+- Queue processing.
+- Retry policies.
+- Failed-job handling.
+- Appropriate logging.
+- Duplicate notification prevention.
+
+Use the existing local email testing environment where available.
+
+Do not send test emails to real third parties without approval.
+
+If no production email provider is configured, demonstrate functionality through a local mail catcher or test transport.
+
+## 22. Administration — Enquiries
+
+Extend the Filament administration panel with:
+
+**Business Development → Enquiries**
+
+Provide:
+
+- Enquiry list.
+- Search.
+- Status filters.
+- Category filters.
+- Date filters.
+- Assigned administrator filters.
+- Enquiry detail view.
+- Status updates.
+- Administrator assignment.
+- Internal notes.
+- Audit history.
+
+Provide appropriate dashboard widgets using actual enquiry data.
+
+Suggested widgets:
+
+- New enquiries.
+- Enquiries under review.
+- Enquiries by service.
+- Recent enquiries.
+
+Do not populate the dashboard with fabricated enquiries outside clearly labelled development seed data.
+
+Apply explicit permissions and server-side authorisation.
+
+Restrict access to personal enquiry information to authorised roles.
+
+## 23. CMS and Public Page Rendering
+
+Extend the existing page management system so that published content can be rendered on the public website.
+
+Preserve the existing draft and publication workflow.
+
+Support:
+
+- Page title.
+- Slug.
+- Page introduction.
+- Structured content sections.
+- Featured image.
+- SEO metadata.
+- Publication status.
+- Publication timestamp.
+- Updated timestamp.
+
+Use controlled, typed content sections.
+
+Do not allow arbitrary executable HTML or JavaScript.
+
+Do not introduce an unrestricted drag-and-drop page builder.
+
+Recommended content section types:
+
+- Hero.
+- Rich text.
+- Image and text.
+- Feature list.
+- Service overview.
+- Process steps.
+- FAQ.
+- CTA.
+
+Validate content schemas on the backend.
+
+Sanitise rich-text content.
+
+Use trusted rendering components on the frontend.
+
+Ensure that unpublished content cannot be retrieved through public endpoints.
+
+Implement appropriate cache invalidation when published content changes.
+
+Document how administrators can update content without modifying source code.
+
+## 24. Service Management
+
+Introduce a Services module supporting the seven approved service categories.
+
+Each service should support:
+
+- Title.
+- Slug.
+- Short description.
+- Full description.
+- Featured image.
+- Capabilities.
+- Business challenges.
+- Typical deliverables.
+- Technologies.
+- FAQs.
+- Related services.
+- Display order.
+- Publication status.
+- SEO metadata.
+
+Provide a Filament resource under:
+
+**Website Management → Services**
+
+Ensure that content editors can update service content without modifying source code.
+
+Prevent deletion or unpublishing from creating broken navigation links.
+
+Seed the approved service descriptions as editable content.
+
+Clearly distinguish proposed marketing copy from verified company facts.
+
+## 25. Media Management Foundation
+
+Provide the minimum administrative media functionality required for page and service images.
+
+Support:
+
+- Image uploads.
+- Image selection.
+- Alternative text.
+- Captions.
+- Source attribution.
+- Licence information.
+- File size.
+- MIME type.
+- Dimensions.
+
+Validate actual file content.
+
+Restrict permitted file types and sizes.
+
+Reject executable content and unsafe SVG uploads unless an appropriate sanitisation process exists.
+
+Generate safe storage paths.
+
+Use public storage only for explicitly published website assets.
+
+Keep future procurement documents separate from public marketing images.
+
+Do not implement the full procurement document library.
+
+## 26. Legal and Privacy Infrastructure
+
+Prepare routes for:
+
+- `/privacy`
+- `/cookies`
+- `/terms`
+- `/accessibility`
+
+Provide CMS support for draft and published legal content.
+
+Prepare draft notices based on the application's actual data processing activities.
+
+Clearly identify drafts in the administration system.
+
+Do not publish unreviewed legal notices.
+
+Document the legal review required before production launch.
+
+Do not claim UK GDPR compliance merely because privacy controls exist.
+
+Ensure the enquiry form uses accurate privacy information and that any production release is blocked until the applicable notice has been approved.
+
+Do not enable advertising trackers or non-essential analytics during this sprint.
+
+Do not require marketing consent as a condition of submitting a general enquiry.
+
+## 27. Company Information
+
+Preserve the existing verification and publication model.
+
+Allow authorised administrators to enter and verify:
+
+- Exact legal company name.
+- Companies House registration number.
+- Registered office.
+- General enquiry email.
+- Procurement enquiry email.
+- Telephone number.
+- VAT registration information, if applicable.
+- ICO registration information, if applicable.
+- Social media profiles.
+
+Do not automatically treat information from the legacy website as verified.
+
+Do not invent missing company information.
+
+The absence of these details must not prevent local development.
+
+However, required legal and corporate disclosures must be verified before production launch.
+
+## 28. Content Writing Standards
+
+Write natural, professional British English.
+
+Use specific and practical language.
+
+Avoid generic AI marketing expressions such as:
+
+- Unlock your potential.
+- Revolutionise your business.
+- In today's rapidly evolving digital landscape.
+- Seamlessly transform your journey.
+- Cutting-edge solutions for tomorrow.
+- Empowering innovation at every step.
+
+Do not repeat the same claims across every page.
+
+Every page must have a clear purpose and communicate meaningful information.
+
+Write for business decision-makers while maintaining technical credibility.
+
+Use understandable explanations of technical capabilities.
+
+Do not overwhelm visitors with programming language names.
+
+## 29. SEO Requirements
+
+Implement complete on-page SEO for all published Sprint 2 routes.
+
+Include:
+
+- Unique page titles.
+- Unique meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social sharing metadata.
+- Semantic heading structure.
+- Internal linking.
+- Breadcrumb navigation.
+- XML sitemap.
+- Robots directives.
+- Appropriate structured data.
+
+Use Organisation, WebSite, BreadcrumbList and Service structured data where supported by actual content.
+
+Do not create fake review ratings.
+
+Do not create fake business locations.
+
+Do not include unpublished pages in the sitemap.
+
+Prepare a legacy redirect mapping document based on the existing website assessment.
+
+Do not activate production redirects during this sprint.
+
+Example target search themes:
+
+- UK technology consultancy.
+- Custom software development.
+- Cloud engineering consultancy.
+- DevOps consulting.
+- Cybersecurity consulting.
+- AI application development.
+- Digital transformation services.
+- Mobile application development.
+
+Use search themes naturally.
+
+Do not keyword-stuff content.
+
+Do not promise search engine rankings.
+
+## 30. Accessibility
+
+Continue targeting WCAG 2.2 AA.
+
+Test:
+
+- Keyboard navigation.
+- Screen reader behaviour.
+- Heading hierarchy.
+- Navigation menus.
+- Form labels.
+- Error announcements.
+- Colour contrast.
+- Focus indicators.
+- Dialogs.
+- Responsive layouts.
+- Reduced-motion preferences.
+- Alternative text.
+
+Perform a manual screen-reader review using NVDA, VoiceOver or another available screen reader.
+
+If manual screen-reader testing is unavailable, document the limitation.
+
+Do not claim full accessibility conformance based solely on automated tests.
+
+## 31. Performance
+
+Run Lighthouse against production builds of representative completed pages:
+
+- Homepage.
+- About page.
+- Services overview.
+- Individual service page.
+- Contact page.
+
+Target:
+
+| Metric | Target |
+|---|---|
+| Lighthouse Performance | 90+ |
+| Lighthouse Accessibility | 95+ |
+| Lighthouse SEO | 95+ |
+| Largest Contentful Paint | ≤2.5 seconds |
+| Cumulative Layout Shift | ≤0.1 |
+| Interaction to Next Paint | ≤200 ms field target |
+
+Document test conditions.
+
+Do not misrepresent laboratory measurements as production field results.
+
+Optimise:
+
+- Hero photography.
+- Image loading.
+- Font loading.
+- JavaScript bundle size.
+- Server rendering.
+- Cache behaviour.
+- API request efficiency.
+- Third-party scripts.
+
+Do not remove meaningful content solely to achieve a higher performance score.
+
+## 32. Responsive Design
+
+Test at:
+
+- 320px.
+- 375px.
+- 390px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1440px.
+- 1920px.
+
+Verify:
+
+- No horizontal overflow.
+- No overlapping text.
+- Appropriate image cropping.
+- Accessible menus.
+- Readable typography.
+- Proper spacing.
+- Functional forms.
+- Appropriate touch targets.
+- Consistent visual hierarchy.
+
+Mobile pages should be intentionally designed, not simply compressed desktop layouts.
+
+## 33. Security Requirements
+
+Preserve all Sprint 1 security controls.
+
+Add or validate:
+
+- Enquiry endpoint rate limiting.
+- Spam prevention.
+- Input validation.
+- Rich-text sanitisation.
+- Media upload validation.
+- Role-based access control.
+- Secure administrative notes.
+- Audit logging.
+- Protection against unpublished content disclosure.
+- Cache invalidation.
+- Safe email templates.
+- Personal data retention controls.
+
+Review the documented CSP exceptions.
+
+Reduce unsafe directives where feasible without breaking application functionality.
+
+Document any remaining accepted risks.
+
+Ensure sensitive enquiry information is never exposed through public APIs or public cache entries.
+
+Add a security.txt publishing mechanism using verified security contact information only.
+
+Do not publish invented security contact details.
+
+## 34. Testing Requirements
+
+Preserve all existing Sprint 1 tests.
+
+Add backend tests covering:
+
+- Successful enquiry submission.
+- Invalid submissions.
+- Rate limiting.
+- Spam handling.
+- Enquiry persistence.
+- Notification queue dispatch.
+- Email failure handling.
+- Duplicate submission handling.
+- Enquiry authorisation.
+- Administrator assignment.
+- Status updates.
+- Internal notes.
+- Published page retrieval.
+- Unpublished page exclusion.
+- Service management.
+- Service publication.
+- Media validation.
+- Content sanitisation.
+- Cache invalidation.
+
+Add frontend tests covering:
+
+- Homepage rendering.
+- Service page rendering.
+- About page rendering.
+- Partnerships page rendering.
+- Navigation.
+- Contact form validation.
+- Successful form submission.
+- Submission failure handling.
+- Service preselection.
+- Loading states.
+- Accessibility.
+- Responsive layouts.
+- Broken internal links.
+
+Execute production builds.
+
+Do not disable failing tests to achieve a successful result.
+
+## 35. Visual Quality Review
+
+Before marking Sprint 2 complete, conduct a full visual review.
+
+Evaluate:
+
+- Does the website look like an established technology consultancy?
+- Does it communicate a clear corporate identity?
+- Does it avoid generic AI-generated layouts?
+- Is the photography relevant and professional?
+- Is the homepage visually distinctive?
+- Are the service pages thoughtfully composed?
+- Is the typography consistent?
+- Is the mobile experience excellent?
+- Are CTAs meaningful and functional?
+- Is the content credible?
+- Are there unnecessary decorative elements?
+- Are there repetitive card grids?
+- Are there placeholder images or unfinished sections?
+- Are there broken links?
+
+Refine the implementation based on this review.
+
+Do not consider a page complete simply because it renders without errors.
+
+## 36. Sprint Boundaries
+
+Do not implement:
+
+- Complete case study management.
+- Full portfolio filtering.
+- Full product catalogue.
+- Complete industry-specific page system.
+- Procurement document library.
+- Capability statement PDF generator.
+- Tender opportunity management.
+- Advanced CRM.
+- Newsletter campaigns.
+- Advanced analytics.
+- Customer accounts.
+- Billing systems.
+- Production deployment.
+
+Prepare compatible foundations where necessary.
+
+Do not introduce speculative database tables or non-functional administration menus.
+
+## 37. Acceptance Criteria
+
+Sprint 2 is complete when:
+
+- Sprint 1 functionality remains operational.
+- Composer security has been addressed or explicitly blocked.
+- Outstanding infrastructure limitations are documented.
+- The existing logo is properly integrated.
+- The design system is refined.
+- A complete premium homepage exists.
+- The About Us page is complete.
+- The Services overview is complete.
+- Seven individual service pages are complete.
+- The Our Approach page is complete.
+- The Partnerships page is complete.
+- The Contact page is complete.
+- Enquiry forms work end to end.
+- Enquiries are stored securely.
+- Authorised administrators can manage enquiries.
+- Email notifications are implemented and tested.
+- CMS content renders correctly.
+- Unpublished content remains private.
+- Service content can be managed through Filament.
+- Website images are appropriately licensed.
+- The asset register is updated.
+- Navigation contains no broken links.
+- SEO metadata is implemented.
+- Responsive layouts are verified.
+- Accessibility testing is performed.
+- Lighthouse testing is performed.
+- Automated tests are executed.
+- Production builds succeed.
+- No fabricated company information is published.
+- The live production website remains unchanged.
+
+## 38. Required Documentation
+
+Create or update:
+
+- `README.md`
+- `docs/design/DESIGN_RESEARCH.md`
+- `docs/design/BRAND_GUIDELINES.md`
+- `docs/design/DESIGN_SYSTEM.md`
+- `docs/design/ASSET_REGISTER.md`
+- `docs/design/INFORMATION_ARCHITECTURE.md`
+- `docs/architecture/DATABASE_ARCHITECTURE.md`
+- `docs/architecture/ARCHITECTURE_DECISIONS.md`
+- `docs/api/OPENAPI.yaml`
+- `docs/security/SECURITY_BASELINE.md`
+- `docs/security/THREAT_MODEL.md`
+- `docs/security/ACCESS_CONTROL.md`
+- `docs/deployment/LOCAL_DEVELOPMENT.md`
+- `docs/deployment/LEGACY_REDIRECT_MAP.md`
+- `docs/content/CONTENT_GUIDELINES.md`
+- `docs/content/LEGAL_REVIEW_CHECKLIST.md`
+- `SPRINT_2_REPORT.md`
+
+Documentation must describe the actual implementation.
+
+## 39. Required Screenshots
+
+Capture real screenshots of the implemented website.
+
+Provide:
+
+### Desktop
+
+- Full homepage.
+- Homepage hero.
+- Desktop mega menu.
+- About page.
+- Services overview.
+- Software Engineering page.
+- Cloud Engineering page.
+- Cybersecurity page.
+- AI & Data page.
+- Our Approach page.
+- Partnerships page.
+- Contact page.
+
+### Mobile
+
+- Full homepage.
+- Mobile navigation.
+- Individual service page.
+- Contact form.
+- Successful enquiry confirmation.
+
+### Administration
+
+- Enquiries dashboard.
+- Enquiry list.
+- Enquiry details.
+- Service management.
+- Page content management.
+- Media management.
+
+### Testing
+
+- Lighthouse reports.
+- Accessibility test results.
+- Automated test summaries.
+
+Use actual browser captures.
+
+Do not generate mock screenshots.
+
+Redact personal information, credentials and authentication secrets.
+
+Store screenshots under:
+
+`docs/screenshots/sprint-2/`
+
+## 40. Sprint 2 Implementation Report
+
+Create:
+
+`SPRINT_2_REPORT.md`
+
+Include:
+
+1. Executive summary.
+2. Sprint 1 remediation results.
+3. Architecture changes.
+4. Design research findings.
+5. Brand identity decisions.
+6. Homepage implementation.
+7. Completed public pages.
+8. Photography and licensing.
+9. Database changes.
+10. API endpoints.
+11. Administration improvements.
+12. Enquiry workflow.
+13. Email notification results.
+14. SEO implementation.
+15. Accessibility results.
+16. Lighthouse results.
+17. Security improvements.
+18. Automated test results.
+19. Actual screenshots.
+20. Known issues.
+21. Deferred functionality.
+22. Outstanding business inputs.
+23. Sprint 3 readiness.
+
+Clearly distinguish:
+
+- Implemented and verified.
+- Implemented but not verified.
+- Partially implemented.
+- Deferred.
+- Blocked.
+
+Do not conceal failures or limitations.
+
+## 41. Final Execution Instructions
+
+Begin by reviewing the existing Sprint 1 implementation.
+
+Address the priority security issues before introducing additional dependencies.
+
+Prepare a concise Sprint 2 implementation plan.
+
+Conduct the design research.
+
+Develop the homepage visual direction and implement the actual working website.
+
+Continue systematically through the remaining pages and functional requirements.
+
+Use professional judgement for minor implementation decisions.
+
+Request approval before:
+
+- Irreversible changes.
+- Production modifications.
+- Paid infrastructure provisioning.
+- Destructive Docker resets.
+- Publishing sensitive company information.
+- Major architectural changes.
+- External repository publication.
+
+Do not ask unnecessary questions that can be resolved through reasonable development decisions.
+
+Where company facts remain unverified, keep them unpublished and continue development.
+
+Do not publish the website to production.
+
+Do not proceed automatically to Sprint 3.
+
+Complete Sprint 2, run the relevant tests, capture actual screenshots, generate SPRINT_2_REPORT.md and wait for further instructions.
+
+**Begin Sprint 2 now.**

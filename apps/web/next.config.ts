@@ -1,0 +1,65 @@
+import type { NextConfig } from "next"
+
+const isDev = process.env.NODE_ENV !== "production"
+const indexable = process.env.SITE_ENV === "production" && process.env.SITE_INDEXABLE === "true"
+
+/**
+ * Content Security Policy for the public site.
+ *
+ * The site is largely prerendered, so a per-request nonce (which forces dynamic rendering)
+ * isn't used. 'unsafe-inline' is allowed for scripts because Next.js injects inline
+ * bootstrap scripts. This is mitigated by: no user-generated HTML in Sprint 1, JSON-LD
+ * escaping, no third-party script origins, and strict object-src, base-uri, form-action and
+ * frame-ancestors. Moving to hashes or nonces is tracked in docs/security/SECURITY_BASELINE.md.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  `connect-src 'self'${isDev ? " ws: http://localhost:*" : ""}`,
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ")
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }]),
+  // Belt and braces with robots.txt and the <meta name="robots"> tag.
+  ...(indexable ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
+]
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+  output: "standalone",
+  poweredByHeader: false,
+  reactStrictMode: true,
+  images: {
+    // Only local images: production images are never hotlinked from photography sites.
+    remotePatterns: [],
+    formats: ["image/avif", "image/webp"],
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }]
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+}
+
+export default nextConfig

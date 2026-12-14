@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Modules\Identity;
+
+use App\Modules\Identity\Permission as P;
+
+/**
+ * The built-in administrative roles and the permissions each one gets by default.
+ *
+ * Super Administrator is granted every permission explicitly. There is deliberately no
+ * Gate::before bypass, so structural rules in policies (audit logs are immutable, you can't
+ * deactivate yourself) apply to everyone.
+ * Roles whose business modules don't exist yet (Business Development, Procurement, Marketing)
+ * get read-only access for now. They gain module permissions when those modules are built.
+ */
+enum Role: string
+{
+    case SuperAdministrator = 'super-administrator';
+    case Administrator = 'administrator';
+    case ContentManager = 'content-manager';
+    case BusinessDevelopmentManager = 'business-development-manager';
+    case ProcurementManager = 'procurement-manager';
+    case MarketingManager = 'marketing-manager';
+    case Viewer = 'viewer';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::SuperAdministrator => 'Super Administrator',
+            self::Administrator => 'Administrator',
+            self::ContentManager => 'Content Manager',
+            self::BusinessDevelopmentManager => 'Business Development Manager',
+            self::ProcurementManager => 'Procurement Manager',
+            self::MarketingManager => 'Marketing Manager',
+            self::Viewer => 'Viewer',
+        };
+    }
+
+    /** @return list<P> */
+    public function defaultPermissions(): array
+    {
+        $readOnly = [P::DashboardView, P::SettingsView, P::NavigationView, P::PagesView];
+
+        return match ($this) {
+            self::SuperAdministrator => P::cases(),
+            self::Administrator => array_values(array_filter(
+                P::cases(),
+                fn (P $p) => $p !== P::RolesManage,
+            )),
+            self::ContentManager => [
+                P::DashboardView, P::SettingsView,
+                P::NavigationView, P::NavigationManage,
+                P::PagesView, P::PagesCreate, P::PagesUpdate, P::PagesPublish,
+            ],
+            self::BusinessDevelopmentManager,
+            self::ProcurementManager,
+            self::MarketingManager,
+            self::Viewer => $readOnly,
+        };
+    }
+
+    /** @return list<string> */
+    public static function values(): array
+    {
+        return array_map(fn (self $r) => $r->value, self::cases());
+    }
+}

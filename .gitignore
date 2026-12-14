@@ -1,0 +1,19 @@
+# Secrets: never commit real environment files (examples are committed explicitly)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Test and tool output
+apps/web/test-results/
+apps/web/playwright-report/
+apps/backend/storage/framework/cache/phpstan/

@@ -1,0 +1,7 @@
+# Normalise line endings in the repository (Windows checkouts get LF too, matching CI and containers).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.bat text eol=crlf

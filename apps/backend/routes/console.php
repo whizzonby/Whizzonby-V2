@@ -1,0 +1,15 @@
+<?php
+
+use App\Modules\Audit\Models\AuditLog;
+use Illuminate\Support\Facades\Schedule;
+
+/*
+| Scheduled tasks. In Docker the `scheduler` service runs `php artisan schedule:work`.
+| In production, a single cron entry runs `php artisan schedule:run` every minute.
+*/
+
+// Prune audit logs older than AUDIT_LOG_RETENTION_DAYS (default 730 days).
+Schedule::command('model:prune', ['--model' => [AuditLog::class]])->dailyAt('02:30')->onOneServer();
+
+// Expired password reset tokens.
+Schedule::command('auth:clear-resets')->hourly();

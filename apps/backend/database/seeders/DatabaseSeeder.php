@@ -1,0 +1,20 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Structural data only (roles, permissions, empty navigation menus). Safe in production.
+     * Development sample content is in DevelopmentSeeder and refuses to run in production.
+     */
+    public function run(): void
+    {
+        $this->call([
+            RolesAndPermissionsSeeder::class,
+            NavigationMenusSeeder::class,
+        ]);
+    }
+}

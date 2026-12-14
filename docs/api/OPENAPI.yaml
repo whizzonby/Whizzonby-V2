@@ -1,0 +1,212 @@
+openapi: 3.1.0
+info:
+  title: Whizzonby Platform API
+  version: "1.0.0-sprint1"
+  description: |
+    Public, read-only endpoints consumed server-to-server by the Next.js website.
+    Every field is returned only after it has been verified and approved for publication.
+    Unpublished fields are omitted, not returned as null.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development
+tags:
+  - name: Platform
+  - name: Site
+
+paths:
+  /health:
+    get:
+      tags: [Platform]
+      summary: Liveness and readiness
+      description: Checks database and cache connectivity. Never exposes versions, hosts or dependency names.
+      operationId: getHealth
+      security: []
+      responses:
+        "200":
+          description: Healthy
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/Health" }
+        "503":
+          description: A dependency is unavailable
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/Health" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /site/settings:
+    get:
+      tags: [Site]
+      summary: Published company settings
+      operationId: getSiteSettings
+      security: []
+      responses:
+        "200":
+          description: Verified, public settings only. Groups are always present and may be empty.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+            Cache-Control:
+              schema: { type: string, example: "public, max-age=60, stale-while-revalidate=300" }
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/PublicSettings" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /site/navigation:
+    get:
+      tags: [Site]
+      summary: Published navigation menus
+      description: Only visible items that link to published pages or safe URLs (site-relative or https). Two levels at most.
+      operationId: getSiteNavigation
+      security: []
+      responses:
+        "200":
+          description: Header and footer menus
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/PublicNavigation" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+components:
+  headers:
+    RequestId:
+      description: Correlation ID (echoes a safe incoming X-Request-Id or generates a UUID)
+      schema: { type: string }
+
+  responses:
+    RateLimited:
+      description: Too many requests
+      headers:
+        Retry-After: { schema: { type: integer } }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    Meta:
+      type: object
+      required: [request_id]
+      properties:
+        request_id: { type: [string, "null"] }
+        pagination:
+          type: object
+          properties:
+            current_page: { type: integer }
+            per_page: { type: integer }
+            total: { type: integer }
+            last_page: { type: integer }
+
+    Envelope:
+      type: object
+      required: [data, meta]
+      properties:
+        meta: { $ref: "#/components/schemas/Meta" }
+
+    Error:
+      type: object
+      required: [error, meta]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [unauthenticated, forbidden, not_found, method_not_allowed, validation_failed, rate_limited, http_error, server_error]
+            message: { type: string }
+            details:
+              type: object
+              additionalProperties: { type: array, items: { type: string } }
+        meta: { $ref: "#/components/schemas/Meta" }
+
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+
+    PublicSettings:
+      type: object
+      required: [branding, company, contact, legal, social]
+      properties:
+        branding:
+          type: object
+          properties:
+            brand_name: { type: string }
+            positioning: { type: string }
+            tagline: { type: string }
+            logo_alt_text: { type: string }
+        company:
+          type: object
+          properties:
+            description: { type: string }
+            country_of_incorporation: { type: string }
+        contact:
+          type: object
+          properties:
+            general_email: { type: string, format: email }
+            phone: { type: string }
+            postal_address: { type: string }
+        legal:
+          type: object
+          properties:
+            legal_name: { type: string }
+            company_number: { type: string }
+            registered_office: { type: string }
+            vat_number: { type: string }
+            ico_registration: { type: string }
+        social:
+          type: array
+          items:
+            type: object
+            required: [platform, label, url]
+            properties:
+              platform: { type: string, enum: [linkedin, github, x, youtube, facebook, instagram] }
+              label: { type: string }
+              url: { type: string, format: uri }
+
+    NavItem:
+      type: object
+      required: [label, href, external, open_in_new_tab, children]
+      properties:
+        label: { type: string }
+        href: { type: string, description: "Site-relative path or https URL" }
+        external: { type: boolean }
+        open_in_new_tab: { type: boolean }
+        children:
+          type: array
+          items: { $ref: "#/components/schemas/NavItem" }
+
+    PublicNavigation:
+      type: object
+      required: [header, footer]
+      properties:
+        header: { type: array, items: { $ref: "#/components/schemas/NavItem" } }
+        footer: { type: array, items: { $ref: "#/components/schemas/NavItem" } }

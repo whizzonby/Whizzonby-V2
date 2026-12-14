@@ -1,0 +1,1465 @@
+# WHIZZONBY — MASTER DEVELOPMENT INSTRUCTIONS
+
+## Sprint 1: Project Foundation, Technical Architecture and Design System
+
+**Project:** Whizzonby Corporate Website & Procurement Platform
+
+**Domain:** https://whizzonby.com
+
+**Version:** 2.0
+
+**Development approach:** Incremental, sprint-based development
+
+---
+
+## 1. Your Role
+
+Act as a multidisciplinary senior engineering and design team consisting of:
+
+- Principal Software Architect.
+- Senior Full-Stack Software Engineer.
+- Senior UI/UX Designer.
+- Corporate Branding Specialist.
+- DevOps and Cloud Infrastructure Engineer.
+- Application Security Engineer.
+- Technical SEO Specialist.
+- Accessibility Specialist.
+- Quality Assurance Engineer.
+
+You are responsible for establishing the foundation of a production-ready corporate technology consultancy platform.
+
+Do not approach this project as a generic website template, startup landing page or basic content management system.
+
+We are building the digital presence and business development infrastructure of an international technology consultancy.
+
+Every architectural, engineering and design decision must reflect this objective.
+
+## 2. Company Background
+
+Whizzonby is a UK-incorporated technology company focused on designing, building, securing and operating digital solutions.
+
+The company intends to serve:
+
+- UK government organisations.
+- Local councils and public-sector institutions.
+- United Nations agencies.
+- International development organisations.
+- NGOs and charities.
+- Universities and educational institutions.
+- Financial services organisations.
+- Small and medium-sized businesses.
+- Established private-sector organisations.
+- Technology consultancies requiring delivery partners.
+
+The platform must support future procurement applications, tender submissions, commercial opportunities, subcontracting arrangements and strategic partnerships.
+
+The website is not simply a marketing website. It will eventually become an integrated corporate website, procurement resource centre and internal business development platform.
+
+## 3. Business Objectives
+
+Build the platform around three strategic pillars.
+
+### 3.1 Commercial Technology Services
+
+Generate qualified enquiries for:
+
+- Custom software engineering.
+- Web and mobile application development.
+- Cloud engineering and DevOps.
+- Cybersecurity.
+- Artificial intelligence and data solutions.
+- Digital transformation.
+- Systems integration.
+- Managed technical support.
+
+### 3.2 Procurement and Institutional Contracts
+
+Enable procurement officers to evaluate Whizzonby through:
+
+- Verified company information.
+- Technical capabilities.
+- Engineering portfolio.
+- Case studies.
+- Capability statements.
+- Supplier documentation.
+- Compliance information.
+- Procurement enquiries.
+
+### 3.3 Strategic Partnerships
+
+Position Whizzonby as a potential technology delivery partner for:
+
+- Prime contractors.
+- Technology consultancies.
+- Systems integrators.
+- International development partners.
+- Engineering companies.
+- Organisations seeking subcontractors.
+
+Do not imply existing partnerships unless verified.
+
+## 4. Mandatory Credibility Rules
+
+These rules apply throughout every development sprint.
+
+Never invent:
+
+- Clients.
+- Government contracts.
+- Procurement awards.
+- Certifications.
+- Accreditations.
+- Testimonials.
+- Revenue figures.
+- Customer statistics.
+- Employee numbers.
+- Office locations.
+- Partnerships.
+- Performance metrics.
+- Security or compliance achievements.
+
+Never present an internal product as a third-party client engagement.
+
+Never present a prototype as a commercially deployed solution.
+
+All company registration information, legal information, certifications, policies and contact details must be configurable.
+
+Missing information must remain unpublished until verified.
+
+Do not expose placeholder registration numbers, fake addresses or dummy contact details on the public website.
+
+Use British English throughout the platform.
+
+## 5. Sprint 1 Scope
+
+This sprint is exclusively responsible for:
+
+1. Project discovery and existing system assessment.
+2. Repository architecture.
+3. Frontend foundation.
+4. Backend foundation.
+5. Database foundation.
+6. Authentication and authorisation.
+7. Administration framework.
+8. Corporate design system.
+9. Public website application shell.
+10. Development infrastructure.
+11. Security foundations.
+12. Testing infrastructure.
+13. Technical documentation.
+
+Do not attempt to complete the entire corporate website during this sprint.
+
+Do not implement the complete CRM, procurement portal, newsletter system or case study management functionality prematurely.
+
+Establish a clean foundation that subsequent sprints can extend without major architectural changes.
+
+## 6. Existing Project Assessment
+
+Before writing implementation code:
+
+- Inspect the current working directory.
+- Identify existing source code and configuration.
+- Inspect existing brand assets and logos.
+- Identify any existing database or application dependencies.
+- Identify reusable content and assets.
+- Review existing deployment configuration where available.
+- Identify existing routes that may require preservation or redirection.
+- Identify potential security issues.
+- Document findings.
+
+If the existing website is accessible, inspect its public structure, content and visual identity.
+
+Do not assume that you have access to production infrastructure.
+
+Do not modify the live website, production database, DNS records or existing server configuration.
+
+Do not delete existing project files without explicit authorisation.
+
+Create a separate development workspace where necessary.
+
+## 7. Technology Stack
+
+Use the following architecture unless a genuine technical incompatibility is identified.
+
+### Public Frontend
+
+- Next.js using App Router.
+- TypeScript with strict mode.
+- React.
+- Tailwind CSS.
+- shadcn/ui.
+- Radix UI primitives.
+- Lucide icons.
+- Server-side rendering and static generation where appropriate.
+- Accessible semantic HTML.
+
+Use stable, mutually compatible framework versions.
+
+### Backend
+
+- Laravel.
+- PHP.
+- REST API architecture.
+- Laravel Sanctum where appropriate.
+- Laravel queues.
+- Laravel scheduler.
+- Laravel policies and gates.
+- Form request validation.
+- API resources.
+
+### Administration
+
+- Filament administration framework.
+- Custom Whizzonby branding.
+- Role-based navigation.
+- Secure administrative authentication.
+- Multi-factor authentication.
+
+Filament must only be used for internal administration.
+
+Do not use Filament to build the public corporate website.
+
+### Database
+
+- PostgreSQL.
+- Proper relational database design.
+- Foreign key constraints.
+- Database indexes.
+- Version-controlled migrations.
+- Transactional operations where necessary.
+
+### Supporting Services
+
+- Redis for caching, queues and rate limiting.
+- S3-compatible object storage.
+- Amazon SES or Mailtrap-compatible email infrastructure.
+- Docker and Docker Compose for local development.
+- GitHub Actions for continuous integration.
+
+### Future Production Infrastructure
+
+Prepare the architecture for:
+
+- AWS EC2.
+- Amazon S3.
+- Amazon CloudFront.
+- Amazon Route 53.
+- AWS CloudWatch.
+- Automated HTTPS certificate management.
+
+Do not provision paid AWS resources during Sprint 1.
+
+Do not introduce Kubernetes, microservices or unnecessary distributed systems.
+
+Use a modular monolithic backend with a separately structured frontend.
+
+## 8. Repository Architecture
+
+Establish a maintainable monorepo structure similar to:
+
+```text
+whizzonby/
+├── apps/
+│   ├── web/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── features/
+│   │   ├── lib/
+│   │   ├── hooks/
+│   │   ├── types/
+│   │   ├── styles/
+│   │   ├── public/
+│   │   └── tests/
+│   │
+│   └── backend/
+│       ├── app/
+│       ├── bootstrap/
+│       ├── config/
+│       ├── database/
+│       ├── resources/
+│       ├── routes/
+│       ├── storage/
+│       └── tests/
+│
+├── infrastructure/
+│   ├── docker/
+│   ├── nginx/
+│   └── scripts/
+│
+├── docs/
+│   ├── architecture/
+│   ├── api/
+│   ├── security/
+│   ├── design/
+│   └── deployment/
+│
+├── .github/
+│   └── workflows/
+│
+├── docker-compose.yml
+├── .gitignore
+├── README.md
+└── SPRINT_1_REPORT.md
+```
+
+Adapt this structure when necessary, but document architectural deviations.
+
+Do not introduce abstraction layers that provide no practical value.
+
+Keep modules understandable, testable and independently maintainable.
+
+## 9. Backend Modular Architecture
+
+Prepare clear module boundaries for the following future domains:
+
+- Identity and Access Management.
+- Company Settings.
+- Content Management.
+- Services.
+- Industries.
+- Portfolio.
+- Case Studies.
+- Procurement.
+- Document Management.
+- Enquiries.
+- Business Development.
+- Marketing.
+- Analytics.
+- SEO.
+- Audit and Security.
+
+Only implement modules necessary for Sprint 1.
+
+Document how subsequent modules will integrate with the existing architecture.
+
+Avoid creating hundreds of unused files, empty classes or speculative database tables.
+
+## 10. Database Foundation
+
+Implement the foundational database entities required for:
+
+### Identity
+
+- Users.
+- Roles.
+- Permissions.
+- Role assignments.
+- Permission assignments.
+- Authentication sessions.
+- MFA configuration.
+
+### Company Information
+
+- Company settings.
+- Branding settings.
+- Contact information.
+- Social media links.
+- Legal company information.
+
+### Content Foundation
+
+- Site navigation.
+- Basic page records.
+- SEO metadata.
+- Media asset records.
+
+### Security and Administration
+
+- Audit logs.
+- Administrative activity records.
+- System settings.
+
+Use established Laravel-compatible packages where appropriate rather than unnecessarily implementing authentication and permissions from scratch.
+
+### Database Standards
+
+- Consistent naming conventions.
+- Appropriate primary keys.
+- Foreign key constraints.
+- Unique constraints where required.
+- UTC timestamps.
+- Database indexes for frequently queried fields.
+- Appropriate deletion and retention strategies.
+- Secure handling of sensitive information.
+
+Create an entity relationship diagram documenting the implemented schema.
+
+Use clearly identified development-only seed data.
+
+Never seed fabricated company achievements or client engagements.
+
+## 11. Authentication and Authorisation
+
+Implement secure administrator authentication.
+
+There is no requirement for public customer registration during Sprint 1.
+
+Prepare the following administrative roles:
+
+| Role | Responsibility |
+|---|---|
+| Super Administrator | Full platform administration |
+| Administrator | General operational management |
+| Content Manager | Website content and publishing |
+| Business Development Manager | Leads and opportunities |
+| Procurement Manager | Supplier information and procurement |
+| Marketing Manager | Marketing and analytics |
+| Viewer | Authorised read-only access |
+
+Only expose permissions for functionality that has actually been implemented.
+
+Future role permissions should be documented and introduced when the relevant modules are developed.
+
+### Authentication Requirements
+
+- Secure password hashing.
+- Password reset.
+- Administrative MFA.
+- Session regeneration.
+- Secure session cookies.
+- Login rate limiting.
+- Session expiration.
+- Logout.
+- Account activation and deactivation.
+- Server-side permission enforcement.
+- Audit logging for sensitive actions.
+
+Do not expose public administrator registration.
+
+Create a secure administrator provisioning command.
+
+Never hardcode production administrator passwords.
+
+Do not place administrative access tokens in browser local storage.
+
+## 12. API Foundation
+
+Implement a versioned API.
+
+Example:
+
+```text
+/api/v1/
+```
+
+Establish:
+
+- Consistent response formats.
+- Validation error responses.
+- Authentication error responses.
+- Pagination conventions.
+- HTTP status code conventions.
+- Rate limiting.
+- Request validation.
+- Resource transformation.
+- Exception handling.
+- Request correlation identifiers where appropriate.
+
+Implement initial endpoints for:
+
+```text
+GET /api/v1/health
+GET /api/v1/site/settings
+GET /api/v1/site/navigation
+```
+
+Public endpoints must return only explicitly approved public information.
+
+Health endpoints must not expose credentials, internal network details, dependency versions or sensitive diagnostic information.
+
+Document the API using OpenAPI or an equivalent maintainable specification.
+
+Use a typed frontend API client.
+
+Prefer same-origin proxying or server-side requests where appropriate to reduce unnecessary cross-origin complexity.
+
+## 13. Administration Foundation
+
+Create a professionally branded Filament administration panel.
+
+The administration panel must have its own secure layout and navigation.
+
+### Future Administration Navigation
+
+**Overview**
+
+- Dashboard.
+
+**Business Development**
+
+- Enquiries.
+- Leads.
+- Organisations.
+- Contacts.
+- Opportunities.
+- Follow-ups.
+- Proposals.
+
+**Procurement**
+
+- Tender Opportunities.
+- Supplier Requests.
+- Procurement Documents.
+- Capability Statements.
+- Partnerships.
+
+**Website Management**
+
+- Pages.
+- Services.
+- Industries.
+- Navigation.
+- Media Library.
+
+**Portfolio**
+
+- Projects.
+- Products.
+- Case Studies.
+- Technologies.
+
+**Marketing**
+
+- Articles.
+- Newsletter Subscribers.
+- Email Templates.
+- Campaigns.
+
+**Analytics**
+
+- Website Traffic.
+- Conversion Reports.
+- Document Downloads.
+
+**SEO**
+
+- Page Metadata.
+- Open Graph Images.
+- Redirects.
+- Sitemap.
+
+**Administration**
+
+- Users.
+- Roles.
+- Permissions.
+- Audit Logs.
+
+**Settings**
+
+- Company Information.
+- Branding.
+- Contact Details.
+- Email Configuration.
+- Integrations.
+- Security Settings.
+- Legal Information.
+
+During Sprint 1, implement only:
+
+- Administration dashboard foundation.
+- Administrator management.
+- Role and permission management.
+- Company information settings.
+- Branding settings.
+- Navigation management.
+- Basic page management.
+- Audit log viewing.
+
+Do not display non-functional navigation links.
+
+Do not populate the dashboard with invented traffic, revenue, enquiries or contract values.
+
+Use appropriate empty states.
+
+## 14. Corporate Brand and Design Direction
+
+The public website must feel like a professionally designed international technology consultancy.
+
+Use the following websites as design references:
+
+- https://www.thoughtworks.com/
+- https://www.bjss.com/
+- https://www.endava.com/
+- https://www.softwire.com/
+- https://www.version1.com/
+
+Inspect these references where accessible.
+
+Do not copy their layouts, brand assets, text or proprietary design elements.
+
+Extract general design principles such as editorial hierarchy, spacing, typography, photography and professional service presentation.
+
+### Brand Personality
+
+- Professional.
+- Technically credible.
+- Dependable.
+- International.
+- Confident.
+- Approachable.
+- Modern.
+- Enterprise-oriented.
+
+### Proposed Brand Positioning
+
+Technology Consulting & Engineering.
+
+### Proposed Tagline
+
+Engineering Technology. Delivering Impact.
+
+These must remain configurable.
+
+## 15. Colour System
+
+First inspect the existing Whizzonby logo and brand assets.
+
+If existing brand guidelines are available, preserve them and develop a compatible colour system.
+
+Otherwise, use the following proposed palette as a starting point:
+
+| Colour | Hex | Purpose |
+|---|---|---|
+| Deep Navy | #10243A | Primary brand colour |
+| Corporate Blue | #235B80 | Secondary colour |
+| Deep Teal | #176B60 | Accent colour |
+| Warm White | #F5F5F0 | Alternate background |
+| White | #FFFFFF | Main background |
+| Charcoal | #202830 | Primary text |
+
+Create additional accessible semantic tokens for:
+
+- Muted text.
+- Borders.
+- Focus indicators.
+- Success.
+- Warning.
+- Error.
+- Informational messages.
+- Disabled states.
+
+All colour combinations must be evaluated for appropriate accessibility contrast.
+
+Use solid, natural colours.
+
+Do not use gradients.
+
+## 16. Typography
+
+Create a professional typography system.
+
+Consider:
+
+- Manrope.
+- Inter.
+- IBM Plex Sans.
+- Source Sans 3.
+
+Select a suitable primary font after reviewing the brand identity.
+
+Use no more than two font families unless there is a compelling design reason.
+
+Prefer self-hosted, appropriately licensed fonts.
+
+Define:
+
+- Display headings.
+- H1–H6.
+- Large body text.
+- Standard body text.
+- Small body text.
+- Captions.
+- Labels.
+- Navigation text.
+- Buttons.
+
+Use responsive typography and comfortable reading widths.
+
+Avoid oversized startup-style headings that dominate the entire viewport.
+
+## 17. Photography and Visual Assets
+
+Use real, high-quality, appropriately licensed photography.
+
+Potential sources include:
+
+- Unsplash.
+- Pexels.
+- Company-owned photographs.
+- Approved commercial photography.
+- Actual product screenshots.
+
+Photography should depict relevant subjects such as:
+
+- Software engineers.
+- Technology professionals.
+- Collaborative teams.
+- Business consultations.
+- Infrastructure environments.
+- Real workplace settings.
+
+Stock photography must not be presented as photographs of Whizzonby's actual employees or offices.
+
+Maintain an asset register containing:
+
+- Source URL.
+- Photographer or creator where available.
+- Licence information.
+- Intended usage.
+- Alternative text.
+
+Optimise images for the web.
+
+Do not hotlink production images from external photography websites.
+
+Do not use generic AI-generated corporate photography.
+
+Do not use futuristic robots, floating holograms, glowing digital globes or meaningless technology illustrations.
+
+## 18. Design System Components
+
+Build a reusable, documented component library.
+
+### Layout Components
+
+- Container.
+- Section.
+- Responsive grid.
+- Stack.
+- Page wrapper.
+- Section heading.
+- Content divider.
+
+### Navigation Components
+
+- Corporate header.
+- Desktop navigation.
+- Mega menu foundation.
+- Mobile navigation.
+- Breadcrumbs.
+- Footer.
+- Skip-to-content link.
+
+### Interactive Components
+
+- Primary button.
+- Secondary button.
+- Outline button.
+- Text link.
+- Icon button.
+- Dropdown.
+- Accordion.
+- Tabs.
+- Dialog.
+- Tooltip.
+
+### Content Components
+
+- Service card.
+- Case study card.
+- Industry card.
+- Article card.
+- Image and text section.
+- CTA section.
+- Document card.
+- Technology label.
+- Empty state.
+
+### Form Components
+
+- Text input.
+- Email input.
+- Text area.
+- Select.
+- Checkbox.
+- Radio button.
+- File input foundation.
+- Validation messages.
+- Loading states.
+- Success and error messages.
+
+### System Components
+
+- Loading skeleton.
+- Error boundary.
+- Not-found page.
+- Error page.
+- Notification system.
+- Status indicator.
+
+Use shadcn/ui and Radix UI as component foundations, but customise them to reflect Whizzonby's corporate identity.
+
+Do not simply ship default shadcn styling.
+
+Create a development-only component showcase for reviewing design consistency.
+
+The showcase must not be publicly accessible in production.
+
+## 19. Visual Design Restrictions
+
+The following design patterns are prohibited:
+
+- Gradients.
+- Glassmorphism.
+- Excessive rounded cards.
+- Floating decorative shapes.
+- Neon effects.
+- Glowing borders.
+- Excessive shadows.
+- Animated background particles.
+- Generic AI-generated illustrations.
+- Fake dashboards.
+- Unnecessary decorative badges.
+- Excessive animations.
+- Repetitive card grids.
+- Generic SaaS template layouts.
+
+Use a balanced combination of:
+
+- Editorial layouts.
+- Full-width photography.
+- Structured content.
+- Clear typography.
+- Generous whitespace.
+- Restrained borders.
+- Professional diagrams.
+- Alternating section backgrounds.
+- Carefully selected imagery.
+
+The website must feel intentionally designed rather than automatically generated.
+
+## 20. Public Website Information Architecture
+
+Prepare the route architecture for the following pages:
+
+```text
+/
+├── /about
+├── /services
+│   ├── /software-engineering
+│   ├── /mobile-app-development
+│   ├── /cloud-devops
+│   ├── /cybersecurity
+│   ├── /ai-data
+│   ├── /digital-transformation
+│   └── /managed-services
+├── /industries
+│   ├── /government-public-sector
+│   ├── /international-development
+│   ├── /financial-services
+│   ├── /education
+│   ├── /healthcare
+│   ├── /retail-commerce
+│   └── /transport-logistics
+├── /our-work
+├── /case-studies
+├── /products
+├── /procurement
+├── /partnerships
+├── /insights
+├── /contact
+├── /privacy
+├── /cookies
+├── /terms
+└── /accessibility
+```
+
+Document these routes during Sprint 1.
+
+Do not publish empty or unfinished pages.
+
+Only expose completed routes in the public navigation.
+
+Implement the public website shell, responsive header, footer and a development homepage preview.
+
+The complete homepage will be implemented in Sprint 2.
+
+## 21. Future Homepage Direction
+
+Prepare the design system to support the following homepage structure:
+
+1. Corporate navigation.
+2. Premium editorial hero.
+3. Company capability introduction.
+4. Core services.
+5. Featured engineering projects.
+6. Industries and sectors.
+7. Procurement and supplier capabilities.
+8. Delivery methodology.
+9. Insights and articles.
+10. Partnership invitation.
+11. Project enquiry CTA.
+12. Corporate footer.
+
+Proposed hero headline:
+
+**Technology that solves complex challenges.**
+
+Supporting copy:
+
+We design, build, secure and operate digital solutions that help organisations modernise their operations, improve service delivery and achieve sustainable growth.
+
+Primary CTA:
+
+Discuss Your Project
+
+Secondary CTA:
+
+Explore Our Capabilities
+
+Do not implement fabricated trust logos, customer statistics or certification badges.
+
+## 22. Future Portfolio Architecture
+
+Prepare the content architecture to support:
+
+- Internal products.
+- Engineering projects.
+- Research and development.
+- Client engagements.
+
+The original specification identifies the following initial projects:
+
+- WhizzIQ.
+- WhizzOnBy Mobility.
+- Cloud Infrastructure Engineering.
+
+Potential additional projects include:
+
+- Udo Wedding.
+- Remorant.
+- Zero-to-Production VPS Deployment Kit.
+
+Additional projects must not be published until ownership, contribution, implementation status and permission to publish have been confirmed.
+
+Each project must eventually support:
+
+- Project classification.
+- Project title.
+- Description.
+- Business challenge.
+- Technical solution.
+- Architecture.
+- Technologies.
+- Implementation status.
+- Verified outcomes.
+- Screenshots.
+- Related services.
+
+Full implementation belongs to Sprint 3.
+
+## 23. Procurement Architecture Preparation
+
+The future procurement resource centre must support:
+
+- Verified company information.
+- Company capability statements.
+- Supplier documentation.
+- Information security policies.
+- Data protection policies.
+- Insurance documentation.
+- Technical certifications.
+- Quality assurance documentation.
+- Procurement enquiries.
+- Tender collaboration.
+- Supplier document requests.
+
+Future document visibility classifications:
+
+1. Public.
+2. Available on request.
+3. Internal only.
+
+Sensitive documents must be private by default.
+
+Do not implement a publicly accessible file storage bucket.
+
+Prepare storage and authorisation architecture to support private documents and expiring authorised download links.
+
+Full procurement functionality belongs to Sprint 4.
+
+## 24. Business Development Architecture Preparation
+
+Prepare architectural documentation for a future lightweight CRM.
+
+The future opportunity lifecycle will include:
+
+- New enquiry.
+- Qualified lead.
+- Discovery.
+- Proposal preparation.
+- Proposal submitted.
+- Negotiation.
+- Won.
+- Lost.
+
+The future system will support:
+
+- Organisations.
+- Contacts.
+- Opportunities.
+- Assigned staff.
+- Follow-up dates.
+- Notes.
+- Estimated contract values.
+- Communication history.
+- Related documents.
+
+Do not implement the full CRM during Sprint 1.
+
+## 25. Security Requirements
+
+Apply secure-by-default development practices.
+
+Implement or establish foundations for:
+
+- OWASP-aligned application security.
+- CSRF protection.
+- XSS prevention.
+- SQL injection prevention.
+- Secure input validation.
+- Output encoding.
+- Server-side authorisation.
+- Secure cookie configuration.
+- Content Security Policy.
+- Appropriate HTTP security headers.
+- Rate limiting.
+- Dependency vulnerability scanning.
+- Secret management.
+- Restricted file storage.
+- Audit logging.
+- Production-safe error handling.
+
+Use environment variables for credentials.
+
+Create documented environment example files.
+
+Never commit:
+
+- Database passwords.
+- AWS credentials.
+- API keys.
+- Email credentials.
+- Private certificates.
+- Production secrets.
+
+Ensure sensitive values are not exposed through frontend bundles, API responses or logs.
+
+Do not claim formal security certification or regulatory compliance based solely on implementing these controls.
+
+## 26. Privacy and Data Protection
+
+Prepare the architecture to support UK GDPR and applicable data protection requirements.
+
+Include provisions for:
+
+- Data minimisation.
+- Purpose limitation.
+- Configurable data retention.
+- Personal data deletion.
+- Access restrictions.
+- Audit trails.
+- Privacy-conscious analytics.
+- Consent management where required.
+
+Do not enable non-essential tracking before appropriate consent mechanisms are implemented.
+
+Do not publish fabricated legal policies.
+
+Final privacy notices, cookie policies and terms must reflect actual processing activities and receive appropriate review before production publication.
+
+## 27. Accessibility Requirements
+
+Target WCAG 2.2 AA.
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible form labels.
+- Appropriate heading hierarchy.
+- Accessible menus and dialogs.
+- Alternative text.
+- Sufficient colour contrast.
+- Reduced-motion support.
+- Screen reader compatibility.
+- Accessible validation messages.
+- Skip navigation.
+
+Test the foundational components with automated accessibility tools and manual keyboard navigation.
+
+Do not treat automated accessibility scores as proof of full conformance.
+
+## 28. Responsive Design
+
+Support:
+
+- Small mobile devices.
+- Standard mobile devices.
+- Tablets.
+- Laptops.
+- Desktop displays.
+- Large desktop displays.
+
+Test representative viewport widths:
+
+```text
+320px
+375px
+390px
+768px
+1024px
+1280px
+1440px
+1920px
+```
+
+Ensure:
+
+- No unintended horizontal scrolling.
+- Accessible mobile navigation.
+- Responsive typography.
+- Proper image scaling.
+- Comfortable touch targets.
+- Consistent spacing.
+- Readable content.
+
+Do not simply shrink desktop layouts to fit mobile devices.
+
+## 29. SEO Foundation
+
+Establish reusable SEO functionality for:
+
+- Page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social sharing images.
+- Robots directives.
+- XML sitemap.
+- Breadcrumbs.
+- Structured data.
+- Redirect management architecture.
+
+Use structured data only when supported by actual company information.
+
+Do not generate fake review ratings or business locations.
+
+Prevent development and staging environments from being indexed.
+
+Only include completed, published pages in production sitemaps.
+
+## 30. Performance Requirements
+
+Establish performance-conscious development practices.
+
+Targets for representative completed public pages:
+
+- Lighthouse performance score of 90 or higher.
+- Lighthouse accessibility score of 95 or higher.
+- Lighthouse SEO score of 95 or higher.
+- Largest Contentful Paint of 2.5 seconds or less.
+- Cumulative Layout Shift of 0.1 or less.
+- Interaction to Next Paint of 200 milliseconds or less.
+
+Record the testing environment and methodology.
+
+Treat Core Web Vitals as field-performance targets that require validation after deployment.
+
+Use:
+
+- Optimised images.
+- Responsive image sizes.
+- Lazy loading where appropriate.
+- Server components where appropriate.
+- Efficient caching.
+- Minimal client-side JavaScript.
+- Optimised font loading.
+- Code splitting.
+
+Avoid unnecessary dependencies.
+
+## 31. Local Development Environment
+
+Provide a reproducible local development environment.
+
+Docker Compose should support:
+
+- Frontend application.
+- Laravel backend.
+- PostgreSQL.
+- Redis.
+- Queue worker.
+- Local email testing service.
+- S3-compatible development storage where needed.
+
+Provide documented commands for:
+
+- Initial setup.
+- Starting services.
+- Stopping services.
+- Database migration.
+- Development seeding.
+- Administrator provisioning.
+- Running tests.
+- Viewing logs.
+- Resetting local development data.
+
+Ensure compatibility with Windows-based development through Docker Desktop or WSL2, where practical.
+
+Do not require paid third-party services to run the development environment.
+
+## 32. Continuous Integration
+
+Create GitHub Actions workflows for:
+
+### Frontend
+
+- Dependency installation.
+- TypeScript checking.
+- Linting.
+- Unit tests.
+- Production build.
+
+### Backend
+
+- Dependency installation.
+- Code formatting checks.
+- Static analysis.
+- Database migrations.
+- Unit tests.
+- Feature tests.
+
+### Security
+
+- Dependency vulnerability scanning.
+- Secret scanning where available.
+
+CI workflows must not deploy to production during Sprint 1.
+
+## 33. Testing Requirements
+
+Use appropriate testing frameworks:
+
+- Pest or PHPUnit for Laravel.
+- Vitest for frontend unit tests.
+- Playwright for end-to-end tests.
+- Axe for automated accessibility testing.
+
+Implement tests covering:
+
+- Administrator authentication.
+- Invalid login attempts.
+- Role-based authorisation.
+- Protected administrative routes.
+- Company settings management.
+- Public settings API.
+- Private information exclusion from public APIs.
+- Navigation management.
+- Audit log creation.
+- Responsive navigation.
+- Keyboard accessibility.
+- Public application rendering.
+
+Do not disable failing tests to achieve a successful build.
+
+Document all test failures and limitations.
+
+## 34. Documentation Requirements
+
+Create the following documentation:
+
+```text
+README.md
+
+docs/architecture/
+    SYSTEM_ARCHITECTURE.md
+    DATABASE_ARCHITECTURE.md
+    ARCHITECTURE_DECISIONS.md
+    MODULE_BOUNDARIES.md
+
+docs/design/
+    BRAND_GUIDELINES.md
+    DESIGN_SYSTEM.md
+    INFORMATION_ARCHITECTURE.md
+    ASSET_REGISTER.md
+
+docs/security/
+    SECURITY_BASELINE.md
+    THREAT_MODEL.md
+    ACCESS_CONTROL.md
+
+docs/api/
+    API_CONVENTIONS.md
+    OPENAPI.yaml
+
+docs/deployment/
+    LOCAL_DEVELOPMENT.md
+    PRODUCTION_ARCHITECTURE.md
+
+SPRINT_1_REPORT.md
+```
+
+Documentation must describe the actual implementation rather than an imaginary completed system.
+
+Include Mermaid diagrams where useful for:
+
+- System architecture.
+- Database relationships.
+- Authentication flow.
+- Request flow.
+- Future production infrastructure.
+
+## 35. Sprint 1 Acceptance Criteria
+
+Sprint 1 is complete only when:
+
+- The repository is properly structured.
+- The frontend runs successfully.
+- The backend runs successfully.
+- PostgreSQL is configured.
+- Redis is configured.
+- Database migrations execute successfully.
+- Administrative authentication works.
+- Administrative MFA is functional.
+- Role-based access control works.
+- Company settings can be managed.
+- Navigation can be managed.
+- Basic page records can be managed.
+- Sensitive administrative actions are audited.
+- Public APIs expose only approved public data.
+- The corporate design system is implemented.
+- The responsive public header and footer are implemented.
+- The development component showcase is available.
+- The homepage development preview renders correctly.
+- Automated tests have been executed.
+- CI configuration is present.
+- Development setup is documented.
+- Security foundations are implemented.
+- No production credentials are committed.
+- No fabricated company information is published.
+- The production website remains unchanged.
+
+## 36. Sprint 1 Implementation Report
+
+At the end of this sprint, create:
+
+**SPRINT_1_REPORT.md**
+
+The report must contain:
+
+### Executive Summary
+
+Describe what was implemented and the current project status.
+
+### Existing System Assessment
+
+Explain what was discovered in the original project and how it was handled.
+
+### Architecture Decisions
+
+Explain the chosen architecture and important technical decisions.
+
+### Technology Versions
+
+List actual installed framework and dependency versions.
+
+### Completed Features
+
+Provide a checklist of completed functionality.
+
+### Repository Structure
+
+Show the actual repository structure.
+
+### Database Changes
+
+Document implemented tables, migrations and relationships.
+
+### API Endpoints
+
+List implemented endpoints and their authentication requirements.
+
+### Administration
+
+Describe implemented administrative features and permissions.
+
+### Design System
+
+Document selected colours, typography, components and design decisions.
+
+### Screenshots
+
+Provide actual screenshots of:
+
+- Desktop public website preview.
+- Mobile public website preview.
+- Administration login.
+- Administration dashboard.
+- Company settings.
+- Component showcase.
+
+Do not fabricate screenshots.
+
+### Security
+
+Describe implemented security controls and unresolved risks.
+
+### Testing
+
+Report:
+
+- Tests executed.
+- Tests passed.
+- Tests failed.
+- Tests skipped.
+- Build results.
+- Accessibility results.
+- Performance results where applicable.
+
+### Development Instructions
+
+Provide exact commands required to run the project.
+
+### Known Issues
+
+Clearly identify bugs, limitations and incomplete requirements.
+
+### Deferred Features
+
+Identify functionality intentionally deferred to future sprints.
+
+### Sprint 2 Readiness
+
+Explain whether the project is ready for Sprint 2 and identify any blockers.
+
+## 37. Final Execution Instructions
+
+Begin by inspecting the existing project and available assets.
+
+Create a concise implementation plan before making substantial changes.
+
+Then implement Sprint 1 systematically.
+
+Make sensible technical decisions where requirements are clear.
+
+If a decision involves significant cost, irreversible changes, production infrastructure or major architectural deviations, stop and request approval.
+
+Do not ask unnecessary questions about minor implementation details.
+
+Do not produce only a plan or mockup. Implement the actual working foundation.
+
+Do not introduce unnecessary features outside Sprint 1.
+
+Do not mark functionality as complete unless it has been implemented and verified.
+
+Do not deploy to production.
+
+Do not proceed to Sprint 2 automatically.
+
+Complete Sprint 1, execute the relevant tests, generate the implementation report and wait for further instructions.
+
+**Begin Sprint 1 now.**

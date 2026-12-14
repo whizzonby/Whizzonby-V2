@@ -1,0 +1,33 @@
+import { defineConfig, devices } from "@playwright/test"
+
+/**
+ * End-to-end and accessibility tests for the public site.
+ *
+ * These expect the Laravel API at API_INTERNAL_URL (default http://127.0.0.1:8000), seeded with
+ * `php artisan db:seed --class=DevelopmentSeeder`, so that dev navigation exists. Locally,
+ * Playwright reuses a running `pnpm dev`. In CI it builds and starts the production server
+ * (SITE_ENV=development, so the showcase stays available).
+ */
+const PORT = Number(process.env.E2E_PORT ?? 3000)
+
+export default defineConfig({
+  testDir: "./tests/e2e",
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    trace: "retain-on-failure",
+  },
+  projects: [
+    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
+  ],
+  webServer: {
+    command: process.env.CI ? `pnpm build && pnpm start --port ${PORT}` : `pnpm dev --port ${PORT}`,
+    url: `http://localhost:${PORT}`,
+    reuseExistingServer: !process.env.CI,
+    timeout: 180_000,
+  },
+})
