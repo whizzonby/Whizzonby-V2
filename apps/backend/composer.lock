@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c642353ce3696ba89f9c364682d54e5a",
+    "content-hash": "ae39fb93871aead7ee0fc9871b06a123",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -6729,7 +6729,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-08T17:54:48+00:00"
+            "time": "2026-12-08T17:54:48+00:00",
+            "published-time": "2026-12-10T12:10:27+00:00"
         },
         {
             "name": "symfony/http-foundation",

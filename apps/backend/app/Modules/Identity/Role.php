@@ -39,7 +39,9 @@ enum Role: string
     /** @return list<P> */
     public function defaultPermissions(): array
     {
-        $readOnly = [P::DashboardView, P::SettingsView, P::NavigationView, P::PagesView];
+        // Read-only content access. Deliberately excludes enquiries (personal data).
+        $readOnly = [P::DashboardView, P::SettingsView, P::NavigationView, P::PagesView, P::ServicesView, P::MediaView];
+        $enquiries = [P::EnquiriesView, P::EnquiriesUpdate];
 
         return match ($this) {
             self::SuperAdministrator => P::cases(),
@@ -51,11 +53,11 @@ enum Role: string
                 P::DashboardView, P::SettingsView,
                 P::NavigationView, P::NavigationManage,
                 P::PagesView, P::PagesCreate, P::PagesUpdate, P::PagesPublish,
+                P::ServicesView, P::ServicesManage,
+                P::MediaView, P::MediaManage,
             ],
-            self::BusinessDevelopmentManager,
-            self::ProcurementManager,
-            self::MarketingManager,
-            self::Viewer => $readOnly,
+            self::BusinessDevelopmentManager, self::ProcurementManager => [...$readOnly, ...$enquiries],
+            self::MarketingManager, self::Viewer => $readOnly,
         };
     }
 

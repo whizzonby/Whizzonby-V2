@@ -85,7 +85,7 @@ export default function ComponentShowcase() {
             <p className="type-small">Small body text for supporting information.</p>
             <p className="type-caption">Caption text for image credits and metadata.</p>
             <p className="type-label">Form label</p>
-            <p className="type-eyebrow text-teal">Eyebrow / overline</p>
+            <p className="type-eyebrow text-accent-ink">Eyebrow / overline</p>
             <p className="type-nav">Navigation text</p>
             <p className="type-button">Button text</p>
           </Stack>

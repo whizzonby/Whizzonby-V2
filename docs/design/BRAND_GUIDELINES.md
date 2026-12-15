@@ -21,7 +21,8 @@ The existing logo, downloaded from the live site on 14 Dec 2026, is used **uncha
 | `brand-assets/source/whizzonby-logo-light-text.png` (414×100) | Dark (navy) backgrounds |
 
 - The mark is violet `#7C4DFF`, the wordmark black or white.
-- **Decision (product owner, 14 Dec 2026):** keep the logo as-is. It is the only violet element; the UI uses the navy palette.
+- **Decision (product owner, 14 Dec 2026):** keep the logo as-is; the UI uses the navy palette.
+- **Sprint 2 refinement:** restrained violet accents that echo the mark (see *Brand Violet* below). The favicon is a crop of the mark, unaltered.
 - **Recommendations for a future logo review:** supply an SVG master (the current PNGs are 100 px tall, which is soft on high-density screens and in print); confirm whether the "W" mark contains a gradient (the PNG analysis found a flat `#7C4DFF`); provide a single-colour version for monochrome use.
 - Minimum height on screen: 28 px. Clear space: at least the height of the "W" mark on every side.
 - Never recolour, stretch or add effects to the logo.
@@ -37,6 +38,16 @@ The existing logo, downloaded from the live site on 14 Dec 2026, is used **uncha
 | White | `#FFFFFF` | Main background |
 | Charcoal | `#202830` | Primary text |
 
+### Brand Violet (Sprint 2)
+
+| Token | Hex | Use | Contrast |
+|---|---|---|---|
+| `--wz-violet` | `#7C4DFF` | **Decorative only:** accent rules, list markers, numbered stage markers, the active-nav underline. Never body text. | Not used for text |
+| `--wz-violet-ink` | `#5B2EE0` | Small accent text (eyebrows) on white or warm white | ≥ 4.5:1 (checked by `scripts/check-contrast.mjs`) |
+| `--wz-violet-light` | `#B9A2FF` | Accent text and rules on navy surfaces | 7.24:1 on navy |
+
+`text-accent-ink` switches between the two automatically inside `.surface-dark`. Limit: violet should cover well under 5% of any screen. It is never used for buttons, large fills or backgrounds; primary actions stay navy.
+
 Rules: **solid colours only, no gradients**, no neon or glow, no glassmorphism. Semantic tokens and measured contrast are in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
 ## Typography
@@ -50,7 +61,7 @@ Rationale: Manrope's geometric, slightly technical forms suit an engineering con
 
 ## Photography (Sprint 2 onwards)
 
-- Real, licensed photography only (Unsplash, Pexels, company-owned, approved commercial). Every image goes in [ASSET_REGISTER.md](ASSET_REGISTER.md) before use.
+- Real, licensed photography only (Unsplash, Pexels, company-owned, approved commercial). Every image goes in [ASSET_REGISTER.md](ASSET_REGISTER.md) (build-time) or the media library (uploaded) before use. Sprint 2 uses 13 Unsplash photographs.
 - Subjects: engineers at work, collaborative teams, consultations, infrastructure, real workplaces.
 - Stock photography must never be captioned or implied to show Whizzonby staff or offices.
 - Prohibited: AI-generated corporate imagery, robots, holograms, glowing globes, abstract "tech" illustrations.

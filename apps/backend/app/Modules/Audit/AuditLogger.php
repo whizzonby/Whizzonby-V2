@@ -35,17 +35,24 @@ class AuditLogger
         ?int $userId = null,
     ): AuditLog {
         $request = app()->runningInConsole() && ! app()->runningUnitTests() ? null : request();
+        $actorId = $userId ?? Auth::id();
+
+        // Data minimisation: IP address and user agent are recorded only for administrator
+        // actions and authentication security events, never for anonymous public activity
+        // (such as website enquiries, whose submitters' IPs must not be kept long-term).
+        $withClientContext = $actorId !== null || str_starts_with($event, 'auth.');
+        $clientRequest = $withClientContext ? $request : null;
 
         return AuditLog::create([
-            'user_id' => $userId ?? Auth::id(),
+            'user_id' => $actorId,
             'event' => $event,
             'auditable_type' => $subject?->getMorphClass(),
             'auditable_id' => $subject?->getKey(),
             'description' => $description ? Str::limit($description, 497) : null,
             'old_values' => $this->redact($old, $redact),
             'new_values' => $this->redact($new, $redact),
-            'ip_address' => $request?->ip(),
-            'user_agent' => $request ? Str::limit((string) $request->userAgent(), 509) : null,
+            'ip_address' => $clientRequest?->ip(),
+            'user_agent' => $clientRequest ? Str::limit((string) $clientRequest->userAgent(), 509) : null,
             'request_id' => $request?->attributes->get(AssignRequestId::ATTRIBUTE),
         ]);
     }

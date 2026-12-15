@@ -1,9 +1,9 @@
 openapi: 3.1.0
 info:
   title: Whizzonby Platform API
-  version: "1.0.0-sprint1"
+  version: "1.1.0-sprint2"
   description: |
-    Public, read-only endpoints consumed server-to-server by the Next.js website.
+    Public endpoints consumed server-to-server by the Next.js website (read-only, plus the enquiry submission).
     Every field is returned only after it has been verified and approved for publication.
     Unpublished fields are omitted, not returned as null.
 servers:
@@ -12,6 +12,8 @@ servers:
 tags:
   - name: Platform
   - name: Site
+  - name: Content
+  - name: Enquiries
 
 paths:
   /health:
@@ -89,6 +91,119 @@ paths:
                       data: { $ref: "#/components/schemas/PublicNavigation" }
         "429": { $ref: "#/components/responses/RateLimited" }
 
+  /site/security-contact:
+    get:
+      tags: [Site]
+      summary: Verified public security contact (for /.well-known/security.txt)
+      description: 404 unless `contact.security_email` is verified **and** public. The website fails closed.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - properties:
+                      data:
+                        type: object
+                        properties:
+                          contact: { type: string, example: "mailto:security@example.test" }
+                          verified_at: { type: [string, "null"], format: date-time }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /site/sitemap:
+    get:
+      tags: [Site]
+      summary: Published CMS pages and services for the XML sitemap
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - properties:
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            path: { type: string, example: "/services/cloud-devops" }
+                            updated_at: { type: string, format: date-time }
+  /services:
+    get:
+      tags: [Content]
+      summary: Published services, in display order (summary fields)
+      responses:
+        "200": { description: "Envelope with `data`: array of ServiceSummary (title, slug, summary, eyebrow, featured image)" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /services/{slug}:
+    get:
+      tags: [Content]
+      summary: One published service with structured content, related services and SEO
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$" } }
+      responses:
+        "200": { description: "Envelope with `data`: Service (challenges, capabilities, deliverables, technologies, engagement_models, faqs, related, seo)" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /pages/{slug}:
+    get:
+      tags: [Content]
+      summary: One published CMS page (typed sections; rich text already sanitised)
+      description: Draft pages, and legal pages without an approved review, return 404.
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "Envelope with `data`: Page (title, type, introduction, sections[], featured image, seo)" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /enquiries:
+    post:
+      tags: [Enquiries]
+      summary: Submit a project enquiry (called by the Next.js server action only)
+      description: |
+        Rate limited per client IP (hourly and daily). `X-Client-IP` is honoured only together with a valid
+        `X-Internal-Token`. New, duplicate (same fingerprint within 10 minutes) and silently discarded spam
+        submissions return the same shape, so nothing internal is revealed. Duplicates return 200 with the
+        original reference and send no new email.
+      parameters:
+        - { name: X-Internal-Token, in: header, required: false, schema: { type: string } }
+        - { name: X-Client-IP, in: header, required: false, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [full_name, email, country, category, description, privacy_acknowledged]
+              properties:
+                full_name: { type: string, minLength: 2, maxLength: 120 }
+                organisation: { type: [string, "null"], maxLength: 160 }
+                email: { type: string, format: email, maxLength: 254 }
+                phone: { type: [string, "null"], maxLength: 40, pattern: "^[0-9+()\\-.\\s]{6,40}$" }
+                country: { type: string, description: "ISO 3166-1 alpha-2", minLength: 2, maxLength: 2 }
+                category: { type: string, enum: [general, software-engineering, mobile-app-development, cloud-devops, cybersecurity, ai-data, digital-transformation, managed-services, procurement, partnership] }
+                budget: { type: [string, "null"], enum: [not_determined, under_5k, 5k_15k, 15k_50k, 50k_100k, 100k_plus, prefer_to_discuss, null] }
+                expected_start: { type: [string, "null"], format: date, description: "Today or later, within 5 years" }
+                description: { type: string, minLength: 20, maxLength: 5000 }
+                privacy_acknowledged: { type: boolean, const: true }
+                source: { type: [string, "null"], enum: [website_contact, service_page, partnerships_page, null] }
+                website: { type: [string, "null"], description: "Honeypot. Must be empty." }
+                form_elapsed_ms: { type: [integer, "null"], description: "Time since the form rendered; under 3 s is treated as automated." }
+      responses:
+        "201":
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - properties:
+                      data: { type: object, properties: { reference: { type: string, example: "WZ-A9ZH8KZV" } } }
+        "200": { description: "Duplicate of a recent submission; same body with the original reference" }
+        "422": { description: "Validation failed; `error.details` maps field names to messages" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { description: "Could not be stored; generic message only" }
 components:
   headers:
     RequestId:

@@ -19,6 +19,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property bool $is_visible
  * @property bool $open_in_new_tab
  * @property-read ?Page $page
+ * @property-read ?Service $service
+ * @property ?int $service_id
+ * @property string $style
  */
 class NavigationItem extends Model
 {
@@ -28,7 +31,14 @@ class NavigationItem extends Model
 
     public const LINK_URL = 'url';
 
-    protected $fillable = ['navigation_menu_id', 'parent_id', 'label', 'link_type', 'page_id', 'url', 'sort_order', 'is_visible', 'open_in_new_tab'];
+    public const LINK_SERVICE = 'service';
+
+    public const STYLE_LINK = 'link';
+
+    /** Rendered as the header's call-to-action button (e.g. "Contact us"). */
+    public const STYLE_CTA = 'cta';
+
+    protected $fillable = ['navigation_menu_id', 'parent_id', 'label', 'link_type', 'page_id', 'service_id', 'url', 'sort_order', 'is_visible', 'open_in_new_tab', 'style'];
 
     protected function casts(): array
     {
@@ -59,6 +69,12 @@ class NavigationItem extends Model
         return $this->belongsTo(Page::class);
     }
 
+    /** @return BelongsTo<Service, $this> */
+    public function service(): BelongsTo
+    {
+        return $this->belongsTo(Service::class);
+    }
+
     /**
      * The link target, or null if the item can't be shown publicly (hidden,
      * links to an unpublished or deleted page, or has a disallowed URL).
@@ -71,6 +87,10 @@ class NavigationItem extends Model
 
         if ($this->link_type === self::LINK_PAGE) {
             return $this->page?->isPublished() ? $this->page->publicPath() : null;
+        }
+
+        if ($this->link_type === self::LINK_SERVICE) {
+            return $this->service?->isPublished() ? $this->service->publicPath() : null;
         }
 
         return self::isSafeUrl($this->url) ? $this->url : null;

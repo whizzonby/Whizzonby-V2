@@ -51,7 +51,9 @@ Site: http://localhost:3000 · Admin: http://localhost:8000/admin · Mail: http:
 ## Documentation
 
 - Architecture: [system](docs/architecture/SYSTEM_ARCHITECTURE.md) · [database](docs/architecture/DATABASE_ARCHITECTURE.md) · [decisions](docs/architecture/ARCHITECTURE_DECISIONS.md) · [modules](docs/architecture/MODULE_BOUNDARIES.md)
-- Design: [brand](docs/design/BRAND_GUIDELINES.md) · [design system](docs/design/DESIGN_SYSTEM.md) · [information architecture](docs/design/INFORMATION_ARCHITECTURE.md) · [asset register](docs/design/ASSET_REGISTER.md)
+- Design: [brand](docs/design/BRAND_GUIDELINES.md) · [design system](docs/design/DESIGN_SYSTEM.md) · [information architecture](docs/design/INFORMATION_ARCHITECTURE.md) · [asset register](docs/design/ASSET_REGISTER.md) · [design research](docs/design/DESIGN_RESEARCH.md)
+- Content: [guidelines](docs/content/CONTENT_GUIDELINES.md) · [legal review checklist](docs/content/LEGAL_REVIEW_CHECKLIST.md)
 - Security: [baseline](docs/security/SECURITY_BASELINE.md) · [threat model](docs/security/THREAT_MODEL.md) · [access control](docs/security/ACCESS_CONTROL.md)
 - API: [conventions](docs/api/API_CONVENTIONS.md) · [OpenAPI](docs/api/OPENAPI.yaml)
-- Deployment: [local development](docs/deployment/LOCAL_DEVELOPMENT.md) · [production architecture](docs/deployment/PRODUCTION_ARCHITECTURE.md)
+- Deployment: [local development](docs/deployment/LOCAL_DEVELOPMENT.md) · [production architecture](docs/deployment/PRODUCTION_ARCHITECTURE.md) · [legacy redirect map](docs/deployment/LEGACY_REDIRECT_MAP.md)
+- Sprint reports: [Sprint 1](SPRINT_1_REPORT.md) · [Sprint 2](SPRINT_2_REPORT.md)

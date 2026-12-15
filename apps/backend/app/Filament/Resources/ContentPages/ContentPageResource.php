@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\ContentPages;
 
+use App\Filament\Forms\PageSectionsField;
+use App\Filament\Resources\Services\ServiceResource;
 use App\Modules\Content\Models\Page;
 use App\Modules\Identity\Permission;
 use BackedEnum;
@@ -9,6 +11,7 @@ use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\RestoreAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
@@ -16,6 +19,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -63,18 +67,25 @@ class ContentPageResource extends Resource
                 TextInput::make('slug')
                     ->required()->maxLength(160)
                     ->prefix('/')
-                    ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/')
+                    ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/')
                     ->notIn(Page::RESERVED_SLUGS)
                     ->unique(ignoreRecord: true)
-                    ->helperText('Lowercase letters, numbers and hyphens. Use "/" for nested paths, e.g. services/cloud-devops.'),
-                Textarea::make('summary')->rows(2)->maxLength(500),
-                RichEditor::make('body')
+                    ->helperText('The page address. Lowercase letters, numbers and hyphens. Addresses used by built-in pages (about, services, contact…) are reserved.'),
+                Select::make('type')->options([Page::TYPE_STANDARD => 'Standard page', Page::TYPE_LEGAL => 'Legal notice'])
+                    ->default(Page::TYPE_STANDARD)->required()->native(false)->live(),
+                Textarea::make('introduction')->rows(3)->maxLength(1000)->helperText('Shown under the page heading.'),
+                Textarea::make('summary')->rows(2)->maxLength(500)->helperText('Used in listings and as the default meta description.'),
+                Select::make('featured_image_id')->label('Featured image')
+                    ->options(fn () => ServiceResource::imageOptions())->searchable()->nullable(),
+                RichEditor::make('body')->label('Body text (optional)')
+                    ->helperText('Simple pages can use this text. Structured sections below are rendered after it.')
                     ->toolbarButtons([
                         ['bold', 'italic', 'link'],
                         ['h2', 'h3'],
                         ['bulletList', 'orderedList', 'blockquote'],
                         ['undo', 'redo'],
                     ]),
+                PageSectionsField::make(),
             ]),
             Section::make('Publishing')->columnSpan(1)->schema([
                 Select::make('status')
@@ -82,12 +93,28 @@ class ContentPageResource extends Resource
                     ->default(Page::STATUS_DRAFT)
                     ->required()->native(false)
                     ->disabled(fn () => ! static::canPublish())
-                    ->helperText(fn () => static::canPublish() ? null : 'You need the publish permission to change this.'),
+                    ->helperText(fn (Get $get) => match (true) {
+                        ! static::canPublish() => 'You need the publish permission to change this.',
+                        $get('type') === Page::TYPE_LEGAL => 'Legal notices can only be published once the legal review below is approved.',
+                        default => null,
+                    }),
                 DateTimePicker::make('published_at')
                     ->label('Publish date')
                     ->seconds(false)
                     ->disabled(fn () => ! static::canPublish())
                     ->helperText('Leave blank to publish immediately.'),
+                Select::make('legal_review_status')->label('Legal review')
+                    ->options([Page::LEGAL_DRAFT => 'Draft: not reviewed', Page::LEGAL_IN_REVIEW => 'In review', Page::LEGAL_APPROVED => 'Approved for publication'])
+                    ->default(Page::LEGAL_DRAFT)->native(false)
+                    ->visible(fn (Get $get) => $get('type') === Page::TYPE_LEGAL)
+                    ->disabled(fn () => ! static::canPublish()),
+                TextInput::make('legal_reviewed_by')->label('Reviewed by')->maxLength(160)
+                    ->visible(fn (Get $get) => $get('type') === Page::TYPE_LEGAL)
+                    ->required(fn (Get $get) => $get('legal_review_status') === Page::LEGAL_APPROVED)
+                    ->helperText('Name and role of the person who approved the notice.'),
+                DatePicker::make('legal_reviewed_on')->label('Review date')
+                    ->visible(fn (Get $get) => $get('type') === Page::TYPE_LEGAL)
+                    ->required(fn (Get $get) => $get('legal_review_status') === Page::LEGAL_APPROVED),
             ]),
             Section::make('Search engine metadata')->columnSpan(2)->collapsible()
                 ->relationship('seo')
@@ -108,6 +135,15 @@ class ContentPageResource extends Resource
             ->columns([
                 TextColumn::make('title')->searchable()->sortable()->weight('medium'),
                 TextColumn::make('slug')->prefix('/')->searchable()->color('gray'),
+                TextColumn::make('type')->badge()
+                    ->state(fn (Page $record) => $record->isLegal()
+                        ? 'Legal: '.match ($record->legal_review_status) {
+                            Page::LEGAL_APPROVED => 'approved',
+                            Page::LEGAL_IN_REVIEW => 'in review',
+                            default => 'DRAFT, not reviewed',
+                        }
+                        : 'Standard')
+                    ->color(fn (Page $record) => $record->isLegal() && $record->legal_review_status !== Page::LEGAL_APPROVED ? 'warning' : 'gray'),
                 TextColumn::make('status')->badge()
                     ->color(fn (string $state) => $state === Page::STATUS_PUBLISHED ? 'success' : 'gray')
                     ->formatStateUsing(fn (string $state) => ucfirst($state)),

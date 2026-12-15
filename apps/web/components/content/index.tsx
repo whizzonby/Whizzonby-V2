@@ -43,7 +43,7 @@ function MoreLink({ label }: { label: string }) {
 export function ServiceCard({ title, summary, href, index, as: H = "h3" }: { title: string; summary: string; href?: string; index?: number; as?: HeadingLevel }) {
   const body = (
     <>
-      {index !== undefined ? <span className="type-eyebrow text-teal [.surface-dark_&]:text-[#8fd3c6]" aria-hidden>{String(index).padStart(2, "0")}</span> : null}
+      {index !== undefined ? <span className="type-eyebrow text-accent-ink" aria-hidden>{String(index).padStart(2, "0")}</span> : null}
       <H className="type-h4 mt-2 group-hover:underline group-hover:underline-offset-4">{title}</H>
       <p className="mt-3 type-body text-muted-foreground">{summary}</p>
       {href ? <MoreLink label="Learn more" /> : null}
@@ -76,7 +76,7 @@ export function CaseStudyCard({
         </div>
       ) : null}
       <div className="flex flex-col gap-3">
-        <p className="type-eyebrow text-teal">{classification}</p>
+        <p className="type-eyebrow text-accent-ink">{classification}</p>
         <H className="type-h4 group-hover:underline group-hover:underline-offset-4">{title}</H>
         <p className="type-body text-muted-foreground">{summary}</p>
         {technologies.length > 0 ? (

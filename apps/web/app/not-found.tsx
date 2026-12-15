@@ -17,7 +17,7 @@ export default function GlobalNotFound() {
       <PageWrapper className="py-20">
         <Container size="prose">
           <Stack gap="md">
-            <p className="type-eyebrow text-teal">Error 404</p>
+            <p className="type-eyebrow text-accent-ink">Error 404</p>
             <h1 className="type-h1">Page not found</h1>
             <p className="type-lead text-muted-foreground">The page you were looking for doesn&apos;t exist or may have moved.</p>
             <div><Button asChild><Link href="/">Go to the homepage</Link></Button></div>

@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache"
 import { PageWrapper } from "@/components/layout"
 import { SiteFooter } from "@/components/navigation/site-footer"
 import { SiteHeader } from "@/components/navigation/site-header"
-import { brandName, getNavigation, getSiteSettings } from "@/lib/site-data"
+import { brandName, getNavigation, getServices, getSiteSettings } from "@/lib/site-data"
 
 /** Copyright year, cached daily so prerendering doesn't read the clock on every request. */
 async function currentYear(): Promise<number> {
@@ -14,14 +14,15 @@ async function currentYear(): Promise<number> {
 
 /** Public website shell: header, main content and footer. */
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
-  const [settings, navigation, year] = await Promise.all([getSiteSettings(), getNavigation(), currentYear()])
+  const [settings, navigation, services, year] = await Promise.all([getSiteSettings(), getNavigation(), getServices(), currentYear()])
   const brand = brandName(settings)
+  const descriptions = Object.fromEntries(services.map((s) => [`/services/${s.slug}`, s.summary]))
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <SiteHeader items={navigation.header} brand={brand} />
+      <SiteHeader items={navigation.header} brand={brand} descriptions={descriptions} />
       <PageWrapper>{children}</PageWrapper>
-      <SiteFooter settings={settings} items={navigation.footer} brand={brand} year={year} />
+      <SiteFooter settings={settings} items={navigation.footer} services={services} brand={brand} year={year} />
     </div>
   )
 }

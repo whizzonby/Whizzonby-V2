@@ -81,6 +81,7 @@ class AdminPanelProvider extends PanelProvider
             ->databaseTransactions()
             ->navigationGroups([
                 NavigationGroup::make('Overview'),
+                NavigationGroup::make('Business Development'),
                 NavigationGroup::make('Website Management'),
                 NavigationGroup::make('Administration'),
                 NavigationGroup::make('Settings'),

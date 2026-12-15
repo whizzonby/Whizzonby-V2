@@ -16,8 +16,8 @@ describe("Button", () => {
   })
 
   it("renders as its child element when asChild is set", () => {
-    render(<Button asChild><a href="/x">Go</a></Button>)
-    expect(screen.getByRole("link", { name: "Go" })).toHaveAttribute("href", "/x")
+    render(<Button asChild><a href="https://example.org/x">Go</a></Button>)
+    expect(screen.getByRole("link", { name: "Go" })).toHaveAttribute("href", "https://example.org/x")
   })
 })
 

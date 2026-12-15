@@ -43,6 +43,10 @@ const pairs = [
   ["Error text on error surface", "#B3261E", "#FCEBEA", 4.5],
   ["Info text on info surface", "#1D4E6E", "#E8F0F6", 4.5],
   ["Logo violet mark on white (non-text, logo)", "#7C4DFF", "#FFFFFF", 3],
+  ["Brand violet accent rule on warm white (non-text)", "#7C4DFF", "#F5F5F0", 3],
+  ["Violet ink text on white", "#5B2EE0", "#FFFFFF", 4.5],
+  ["Violet ink text on warm white", "#5B2EE0", "#F5F5F0", 4.5],
+  ["Light violet text on navy", "#B9A2FF", "#10243A", 4.5],
   // Disabled controls are exempt from WCAG contrast (1.4.3); reported for information.
   ["Disabled text on disabled surface (exempt)", "#6B7580", "#EEF0F2", 0],
 ]

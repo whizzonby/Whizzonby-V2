@@ -94,7 +94,7 @@ export function SectionHeading({
   const size = Heading === "h1" ? "type-h1" : Heading === "h2" ? "type-h2" : "type-h3"
   return (
     <header className={cn("flex max-w-3xl flex-col gap-4", align === "center" && "mx-auto items-center text-center", className)}>
-      {eyebrow ? <p className="type-eyebrow text-teal [.surface-dark_&]:text-[#8fd3c6]">{eyebrow}</p> : null}
+      {eyebrow ? <p className="type-eyebrow text-accent-ink">{eyebrow}</p> : null}
       <Heading id={id} className={size}>{title}</Heading>
       {intro ? <div className="type-lead text-muted-foreground">{intro}</div> : null}
     </header>

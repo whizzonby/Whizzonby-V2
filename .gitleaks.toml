@@ -8,6 +8,7 @@ description = "Documented local-development placeholder credentials"
 regexes = [
   '''local-dev-only(-minio)?''',
   '''ci-only''',
+  '''ci-internal-token''',             # CI-only shared secret between the test API and web server
   '''Test-Password-123!''',
   '''JBSWY3DPEHPK3PXP''',            # RFC 6238 example TOTP secret used in tests
   '''base64:dGVzdGluZy1rZXktdGVzdGluZy1rZXktdGVzdGluZzE=''', # phpunit.xml test-only APP_KEY

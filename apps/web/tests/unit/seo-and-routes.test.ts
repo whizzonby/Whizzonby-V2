@@ -10,12 +10,16 @@ describe("information architecture", () => {
     for (const p of ["/", "/about", "/services/cloud-devops", "/industries/transport-logistics", "/procurement", "/accessibility"]) {
       expect(paths).toContain(p)
     }
-    expect(paths).toHaveLength(29)
+    expect(paths).toHaveLength(30)
   })
 
-  it("has no live routes in Sprint 1, so nothing unfinished reaches the sitemap", () => {
-    expect(liveRoutes()).toEqual([])
-    expect(SITE_ROUTES.find((r) => r.path === "/")?.status).toBe("preview")
+  it("publishes only completed Sprint 2 routes; future sections stay planned", () => {
+    const live = liveRoutes().map((r) => r.path)
+    expect(live).toContain("/")
+    expect(live).toContain("/our-approach")
+    for (const future of ["/industries", "/our-work", "/procurement", "/insights", "/case-studies"]) {
+      expect(SITE_ROUTES.find((r) => r.path === future)?.status).toBe("planned")
+    }
   })
 })
 

@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v5.1.2 E:/whizzonby new/apps/web
+
+
+ Test Files  3 passed (3)
+      Tests  28 passed (28)
+   Start at  00:34:03
+   Duration  3.65s (environment 54%, import 20%, setup 20%, tests 4%, transform 2%)
+

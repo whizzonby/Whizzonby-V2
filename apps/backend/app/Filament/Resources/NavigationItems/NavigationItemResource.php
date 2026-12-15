@@ -5,6 +5,7 @@ namespace App\Filament\Resources\NavigationItems;
 use App\Modules\Content\Models\NavigationItem;
 use App\Modules\Content\Models\NavigationMenu;
 use App\Modules\Content\Models\Page;
+use App\Modules\Content\Models\Service;
 use BackedEnum;
 use Closure;
 use Filament\Actions\DeleteAction;
@@ -59,7 +60,11 @@ class NavigationItemResource extends Resource
                 TextInput::make('label')->required()->maxLength(64),
                 TextInput::make('sort_order')->numeric()->minValue(0)->maxValue(65535)->default(0),
                 Radio::make('link_type')->label('Links to')
-                    ->options([NavigationItem::LINK_PAGE => 'A page managed here', NavigationItem::LINK_URL => 'A specific URL'])
+                    ->options([
+                        NavigationItem::LINK_SERVICE => 'A service',
+                        NavigationItem::LINK_PAGE => 'A CMS page',
+                        NavigationItem::LINK_URL => 'A specific URL',
+                    ])
                     ->default(NavigationItem::LINK_PAGE)->required()->live()->inline(),
                 Select::make('page_id')->label('Page')
                     ->options(fn () => Page::query()->orderBy('title')->get()
@@ -68,6 +73,12 @@ class NavigationItemResource extends Resource
                     ->visible(fn (Get $get) => $get('link_type') === NavigationItem::LINK_PAGE)
                     ->required(fn (Get $get) => $get('link_type') === NavigationItem::LINK_PAGE)
                     ->helperText('Links to unpublished pages are hidden on the public site automatically.'),
+                Select::make('service_id')->label('Service')
+                    ->options(fn () => Service::query()->orderBy('display_order')->get()
+                        ->mapWithKeys(fn (Service $s) => [$s->id => $s->title.($s->isPublished() ? '' : ' (not published)')]))
+                    ->visible(fn (Get $get) => $get('link_type') === NavigationItem::LINK_SERVICE)
+                    ->required(fn (Get $get) => $get('link_type') === NavigationItem::LINK_SERVICE)
+                    ->helperText('Links to unpublished services are hidden on the public site automatically.'),
                 TextInput::make('url')->label('URL')->maxLength(2048)
                     ->placeholder('/contact or https://…')
                     ->visible(fn (Get $get) => $get('link_type') === NavigationItem::LINK_URL)
@@ -80,6 +91,8 @@ class NavigationItemResource extends Resource
                     ->helperText('Only link to routes that are complete. Unfinished pages must not be published in navigation.'),
                 Toggle::make('is_visible')->label('Visible on public website')->default(false),
                 Toggle::make('open_in_new_tab')->label('Open in a new tab'),
+                Select::make('style')->options([NavigationItem::STYLE_LINK => 'Normal link', NavigationItem::STYLE_CTA => 'Call-to-action button (header)'])
+                    ->default(NavigationItem::STYLE_LINK)->required()->native(false),
             ]),
         ]);
     }
@@ -94,14 +107,16 @@ class NavigationItemResource extends Resource
                 TextColumn::make('label')->weight('medium')
                     ->description(fn (NavigationItem $record) => $record->parent ? 'Under: '.$record->parent->label : null),
                 TextColumn::make('target')->label('Destination')->color('gray')
-                    ->state(fn (NavigationItem $record) => $record->link_type === NavigationItem::LINK_PAGE
-                        ? ($record->page ? $record->page->publicPath() : '(page removed)')
-                        : $record->url),
+                    ->state(fn (NavigationItem $record) => match ($record->link_type) {
+                        NavigationItem::LINK_PAGE => $record->page ? $record->page->publicPath() : '(page removed)',
+                        NavigationItem::LINK_SERVICE => $record->service ? $record->service->publicPath() : '(service removed)',
+                        default => $record->url,
+                    }),
                 IconColumn::make('is_visible')->label('Visible')->boolean(),
                 TextColumn::make('public_status')->label('Public status')->badge()
                     ->state(fn (NavigationItem $record) => $record->resolvedHref() !== null ? 'Live' : 'Hidden')
                     ->color(fn (string $state) => $state === 'Live' ? 'success' : 'gray')
-                    ->tooltip('Live only when the item is visible and its page is published.'),
+                    ->tooltip('Live only when the item is visible and its page or service is published.'),
             ])
             ->filters([
                 SelectFilter::make('navigation_menu_id')->label('Menu')->relationship('menu', 'name'),
@@ -113,7 +128,7 @@ class NavigationItemResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['menu', 'parent', 'page']);
+        return parent::getEloquentQuery()->with(['menu', 'parent', 'page', 'service']);
     }
 
     public static function getPages(): array

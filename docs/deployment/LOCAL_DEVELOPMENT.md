@@ -85,3 +85,23 @@ All ports bind to `127.0.0.1` only. PostgreSQL creates `whizzonby` and `whizzonb
 | MFA browser verification + report screenshots | `node scripts/capture-sprint1.mjs` | both servers; the dev Super Administrator's MFA must be unset (it is enabled by the run) |
 
 The test suite refuses to run against any database other than `whizzonby_test`.
+
+## Sprint 2 additions
+
+**Backend `.env`** (see `.env.example` for all values):
+
+| Variable | Purpose |
+|---|---|
+| `INTERNAL_API_TOKEN` | Shared secret: lets the Next.js server forward the visitor IP (`X-Client-IP`). Same value in `apps/web/.env.local`. |
+| `FRONTEND_INTERNAL_URL`, `FRONTEND_REVALIDATE_SECRET` | Optional: instant cache refresh on content edits. Same secret as `REVALIDATE_SECRET` in the web app. Leave empty to rely on the one-minute cache lifetime. |
+| `DEV_SEED_PASSWORD` | Password for the `[DEV]` accounts. If unset, `DevelopmentSeeder` generates and prints one. |
+| `RATE_LIMIT_ENQUIRIES_PER_HOUR` / `_PER_DAY` | Enquiry limits per IP (production defaults 5 and 20). Raise locally for testing. |
+| `ENQUIRY_*_RETENTION_DAYS`, `ENQUIRY_PRIVACY_NOTICE_VERSION` | Retention and privacy-notice versioning |
+
+**Seed content:** `php artisan db:seed --class=ContentSeeder` (services, draft legal pages, navigation). `DevelopmentSeeder` calls it and adds seven `[DEV]` sample enquiries.
+
+**Queue worker (needed for enquiry emails):** `php artisan queue:work database --tries=5`. Mail goes to the `log` mailer (`storage/logs/laravel.log`) or Mailpit. The team notification is only sent once **Settings → Company Information → System → Enquiry notification recipient** is set **and verified**. Never point it at a real third-party address during testing.
+
+**Images:** `pnpm build` needs `sharp` (a direct dependency). The standalone server copies its native libraries via `outputFileTracingIncludes`. For a local production run, copy `public/` and `.next/static/` into `.next/standalone/` (as the Dockerfile does).
+
+**Screenshots:** `DEV_ADMIN_PASSWORD=... node scripts/capture-sprint2.mjs` (writes to `docs/screenshots/sprint-2/`; sets up and masks MFA for the dev Super Administrator). Reset that account's MFA first if it was already set up.

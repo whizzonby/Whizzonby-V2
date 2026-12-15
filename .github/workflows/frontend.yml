@@ -79,7 +79,7 @@ jobs:
         run: |
           composer install --no-interaction --prefer-dist --no-progress
           cp .env.example .env
-          sed -i 's/^DB_PASSWORD=.*/DB_PASSWORD=ci-only/; s/^CACHE_STORE=.*/CACHE_STORE=database/; s/^QUEUE_CONNECTION=.*/QUEUE_CONNECTION=database/' .env
+          sed -i 's/^DB_PASSWORD=.*/DB_PASSWORD=ci-only/; s/^CACHE_STORE=.*/CACHE_STORE=database/; s/^QUEUE_CONNECTION=.*/QUEUE_CONNECTION=database/; s/^MAIL_MAILER=.*/MAIL_MAILER=log/; s/^RATE_LIMIT_ENQUIRIES_PER_HOUR=.*/RATE_LIMIT_ENQUIRIES_PER_HOUR=200/; s/^INTERNAL_API_TOKEN=.*/INTERNAL_API_TOKEN=ci-internal-token/' .env
           php artisan key:generate --no-interaction
           php artisan migrate --force --no-interaction
           php artisan db:seed --class=DevelopmentSeeder --force --no-interaction
@@ -101,6 +101,7 @@ jobs:
           SITE_ENV: development
           SITE_URL: http://localhost:3000
           API_INTERNAL_URL: http://127.0.0.1:8000
+          INTERNAL_API_TOKEN: ci-internal-token
         run: |
           pnpm install --frozen-lockfile
           pnpm exec playwright install --with-deps chromium

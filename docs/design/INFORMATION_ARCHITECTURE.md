@@ -1,50 +1,51 @@
 # Information Architecture
 
-Source of truth: `apps/web/lib/routes.ts` (each route has a `status`: `planned`, `preview` or `live`, plus its owning sprint).
-**Exposure rule:** only `live` routes may appear in navigation or the sitemap. Navigation itself is managed in the CMS and only shows published pages and safe URLs. **In Sprint 1, no route is live.**
+Source of truth: `apps/web/lib/routes.ts`. Each route has a `status` (`live`, `cms`, `preview`, `planned`) and its owning sprint.
+**Exposure rule:** only `live` routes, and `cms` routes whose page is published, appear in navigation and the sitemap. Navigation is managed in the CMS, links to services by ID, and hides anything unpublished.
+
+## Sprint 2 status
 
 | Path | Title | Status | Sprint |
 |---|---|---|---|
-| `/` | Home | **preview** (noindex, development banner) | 2 |
-| `/about` | About | planned | 2 |
-| `/services` | Services | planned | 2 |
-| `/services/software-engineering` | Software Engineering | planned | 2 |
-| `/services/mobile-app-development` | Mobile App Development | planned | 2 |
-| `/services/cloud-devops` | Cloud & DevOps | planned | 2 |
-| `/services/cybersecurity` | Cybersecurity | planned | 2 |
-| `/services/ai-data` | AI & Data | planned | 2 |
-| `/services/digital-transformation` | Digital Transformation | planned | 2 |
-| `/services/managed-services` | Managed Services | planned | 2 |
-| `/industries` | Industries | planned | 2 |
-| `/industries/government-public-sector` | Government & Public Sector | planned | 2 |
-| `/industries/international-development` | International Development | planned | 2 |
-| `/industries/financial-services` | Financial Services | planned | 2 |
-| `/industries/education` | Education | planned | 2 |
-| `/industries/healthcare` | Healthcare | planned | 2 |
-| `/industries/retail-commerce` | Retail & Commerce | planned | 2 |
-| `/industries/transport-logistics` | Transport & Logistics | planned | 2 |
-| `/our-work` | Our Work | planned | 3 |
-| `/case-studies` | Case Studies | planned | 3 |
+| `/` | Home | **live** | 2 |
+| `/about` | About | **live** | 2 |
+| `/services` | Services | **live** | 2 |
+| `/services/software-engineering` | Software Engineering | **live** | 2 |
+| `/services/mobile-app-development` | Mobile App Development | **live** | 2 |
+| `/services/cloud-devops` | Cloud & DevOps | **live** | 2 |
+| `/services/cybersecurity` | Cybersecurity | **live** | 2 |
+| `/services/ai-data` | AI & Data | **live** | 2 |
+| `/services/digital-transformation` | Digital Transformation | **live** | 2 |
+| `/services/managed-services` | Managed Services | **live** | 2 |
+| `/our-approach` | Our Approach | **live** | 2 |
+| `/partnerships` | Partnerships | **live** | 2 |
+| `/contact` | Contact | **live** | 2 |
+| `/privacy` | Privacy Notice | cms (draft; legal review) | 2 |
+| `/cookies` | Cookie Policy | cms (draft; legal review) | 2 |
+| `/terms` | Terms of Use | cms (draft; legal review) | 2 |
+| `/accessibility` | Accessibility Statement | cms (draft) | 2 |
+| `/industries + 7 sector pages` | Industries | planned | 3 |
+| `/our-work, /case-studies` | Our Work / Case Studies | planned | 3 |
 | `/products` | Products | planned | 3 |
 | `/procurement` | Procurement | planned | 4 |
-| `/partnerships` | Partnerships | planned | 4 |
 | `/insights` | Insights | planned | 5 |
-| `/contact` | Contact | planned | 2 |
-| `/privacy` | Privacy Notice | planned | 2 (needs legal review) |
-| `/cookies` | Cookie Policy | planned | 2 (needs legal review) |
-| `/terms` | Terms of Use | planned | 2 (needs legal review) |
-| `/accessibility` | Accessibility Statement | planned | 2 |
 
-Utility routes: `/dev/components` (development and staging only), `/robots.txt`, `/sitemap.xml` (empty until routes go live).
+Utility routes: `/dev/components` (development and staging only), `/robots.txt`, `/sitemap.xml` (13 coded live URLs plus published CMS pages), `/.well-known/security.txt` (404 until a verified, public security contact exists), `/media/*` (public media library files, served by Laravel), `/api/revalidate` (internal webhook).
 
-## Future homepage structure (Sprint 2)
+**Industries** was moved from Sprint 2 to Sprint 3. Sector pages would need sector-specific evidence that doesn't exist yet; the homepage and About instead describe sectors as audiences ("designed for").
 
-1. Corporate navigation · 2. Editorial hero · 3. Capability introduction · 4. Core services · 5. Featured engineering projects · 6. Industries · 7. Procurement and supplier capabilities · 8. Delivery methodology · 9. Insights · 10. Partnership invitation · 11. Project enquiry CTA · 12. Footer.
-The design system already supplies the building blocks: `Section` surfaces, `SectionHeading`, `ServiceCard`, `CaseStudyCard`, `IndustryCard`, `ArticleCard`, `ImageTextSection`, `CtaSection` and `DocumentCard`.
+## Header navigation (seeded, editable)
+
+Services (mega menu: the 7 services with descriptions, plus "All services") · Company (About, Our Approach, Partnerships) · **Contact us** (button style). Hidden until their sprints: Industries, Our Work, Procurement, Insights.
+
+## Homepage structure (as built; numbering follows spec §12)
+
+1. Hero (headline, two actions, photograph) · 2. Corporate introduction · 3. Core capabilities (seven numbered service rows) · 5. Industries (as target audiences, "designed for") · 6. Delivery methodology (stage timeline) · 7. Security and engineering quality · 8. Procurement and partnerships · 10. Final conversion band · 11. Footer.
+**Omitted until there is approved content:** §4 Engineering experience (no verified projects; Sprint 3) and §9 Insights (no approved articles; Sprint 5). Showing them empty or with placeholder projects would break the no-fabrication rule.
 
 ## Existing site routes: preservation and redirects
 
-The live site (a Laravel "Digital Agency & Creative Portfolio" template, Apache) currently serves the routes below. **Nothing has been changed on the live site.** When the new site launches, the following 301s are recommended (to be implemented in the SEO redirects module):
+The live site (a Laravel "Digital Agency & Creative Portfolio" template, Apache) currently serves the routes below. **Nothing has been changed on the live site.** When the new site launches, the redirects in [../deployment/LEGACY_REDIRECT_MAP.md](../deployment/LEGACY_REDIRECT_MAP.md) apply (that file supersedes this summary):
 
 | Existing URL | Recommended target |
 |---|---|

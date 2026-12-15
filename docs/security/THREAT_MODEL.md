@@ -1,4 +1,4 @@
-# Threat Model (Sprint 1 scope)
+# Threat Model (Sprints 1–2)
 
 Method: STRIDE over the components that exist today. To be revisited when enquiries (Sprint 2) and document uploads (Sprint 4) add new trust boundaries.
 
@@ -7,7 +7,8 @@ Method: STRIDE over the components that exist today. To be revisited when enquir
 1. Administrator accounts and sessions (highest value: control of published company information)
 2. Company facts and their verification status (credibility and procurement trust)
 3. Audit trail integrity
-4. Future: procurement documents, enquiry personal data (UK GDPR)
+4. Enquiry personal data (UK GDPR), since Sprint 2
+5. Future: procurement documents
 
 ## Trust boundaries
 
@@ -38,6 +39,22 @@ flowchart LR
 | **E**levation of privilege | Administrator grants self Super Administrator | Can't change own roles; Administrators can't assign Administrator or Super Administrator; server-side re-check | Low |
 | **E**levation of privilege | Deactivated admin keeps a session | Sessions deleted on deactivation; `EnsureAdminIsActive` on every request | Low |
 
-## Out of scope in Sprint 1 (no code yet)
+## Sprint 2 additions
 
-File uploads (malware scanning, content-type sniffing), public forms (spam, PII), payment, multi-tenant data. Each will extend this model in its sprint.
+New boundary **TB5:** anonymous visitors submit enquiries (Internet → Next.js server action → Laravel `POST /api/v1/enquiries`). Staff upload images (admin → media disk).
+
+| Threat | Example | Controls | Residual |
+|---|---|---|---|
+| **S**poofing | Attacker forges `X-Client-IP` to dodge rate limits | Header trusted only with a valid internal token | Low |
+| **T**ampering | Stored XSS through CMS rich text or enquiry text | Server-side HTML sanitiser for CMS; enquiry text rendered escaped in admin and email; React escaping | Low |
+| **T**ampering | Polyglot or script-bearing image upload | Content sniffing, GD re-encode, private disk, `nosniff`, served with its stored MIME type only | Low |
+| **R**epudiation | Staff deny changing an enquiry's status | Audit log for every change; append-only notes with author | Low |
+| **I**nformation disclosure | Enquiry PII leaks via logs or audit | PII excluded from audit diffs; IP only as an HMAC; mail logged locally only | Low |
+| **I**nformation disclosure | Unpublished or private media fetched by URL guessing | UUID names; 404 unless the asset is public | Low |
+| **I**nformation disclosure | Draft legal pages exposed | Publish guard; API returns published pages only | Low |
+| **D**enial of service | Form flooding, mailbox flooding | Honeypot, timing, per-IP hourly and daily limits, duplicate suppression, queued mail with retries | Medium, until WAF/bot protection in production |
+| **E**levation of privilege | Content Manager reads enquiries | `enquiries.*` not granted; policies tested per role | Low |
+
+## Still out of scope
+
+Document uploads for procurement (malware scanning; Sprint 4), payment, multi-tenant data.

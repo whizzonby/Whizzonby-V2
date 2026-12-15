@@ -40,6 +40,8 @@ final class SettingsRegistry
 
             // Contact
             ['contact', 'general_email', 'General enquiries email', 'email', true, null, 254],
+            ['contact', 'procurement_email', 'Procurement enquiries email', 'email', true, 'For buyers and procurement teams. Leave empty if procurement enquiries use the general address.', 254],
+            ['contact', 'security_email', 'Security contact email', 'email', true, 'Published in /.well-known/security.txt for vulnerability reports once verified and public.', 254],
             ['contact', 'phone', 'Telephone number', 'tel', true, null, 32],
             ['contact', 'postal_address', 'Postal address', 'textarea', true, 'Only publish an address you can verify and are allowed to use.', 300],
 
@@ -51,7 +53,7 @@ final class SettingsRegistry
             ['legal', 'ico_registration', 'ICO data protection registration number', 'text', true, null, 20],
 
             // System (never public)
-            ['system', 'security_contact_email', 'Security contact email (internal)', 'email', false, 'Where vulnerability reports are routed. Never shown publicly.', 254],
+            ['system', 'enquiry_notification_email', 'Enquiry notification recipient (internal)', 'email', false, 'New website enquiries are emailed here, but only once this address is verified. Never shown publicly.', 254],
             ['system', 'admin_notice', 'Administration notice banner', 'text', false, 'Shown to signed-in administrators only.', 200],
         ];
 
@@ -70,6 +72,14 @@ final class SettingsRegistry
     public static function get(string $group, string $key): ?array
     {
         return self::definitions()["{$group}.{$key}"] ?? null;
+    }
+
+    /** A verified, non-empty value regardless of public visibility (for internal routing such as email recipients). */
+    public static function verifiedValue(string $group, string $key): mixed
+    {
+        $setting = Models\SiteSetting::query()->where(['group' => $group, 'key' => $key, 'is_verified' => true])->first();
+
+        return filled($setting?->value) ? $setting->value : null;
     }
 
     public static function isPublishable(string $group, string $key): bool

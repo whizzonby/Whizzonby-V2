@@ -2,7 +2,7 @@
 
 PostgreSQL. All timestamps are `timestamp(0) without time zone` holding **UTC** (`APP_TIMEZONE=UTC`). Primary keys are `bigint` identity (`id()`). `media_assets` also has a public-safe `uuid`.
 
-## Implemented schema (Sprint 1)
+## Implemented schema (Sprint 1; Sprint 2 tables in the table list below)
 
 ```mermaid
 erDiagram
@@ -78,11 +78,16 @@ erDiagram
 | `roles`, `permissions`, `model_has_roles`, `model_has_permissions`, `role_has_permissions` | spatie/laravel-permission 8 | Package-defined FKs and uniques | Permissions synced from code by `RolesAndPermissionsSeeder` |
 | `site_settings` | Company, branding, contact, legal and system settings | unique (`group`,`key`); index (`is_public`,`is_verified`); FKs → users **nullOnDelete** | Kept; changes audited |
 | `social_links` | Company social profiles | `platform` unique; `is_published` index | Hard delete (audited) |
-| `pages` | Basic CMS page records | `slug` unique; index (`status`,`published_at`) | **Soft delete** (restorable); force delete disabled by policy |
+| `pages` | CMS pages. Sprint 2 adds `type` (standard/legal), `introduction`, `sections` (**jsonb**, typed and validated), `featured_image_id`, and `legal_review_status`/`legal_reviewed_by`/`legal_reviewed_on` | `slug` unique; index (`status`,`published_at`) | **Soft delete** (restorable); force delete disabled by policy. Legal pages can't be published without an approved review. |
 | `seo_metadata` | Per-record SEO overrides (polymorphic) | unique (`seoable_type`,`seoable_id`); FK `og_image_id` **nullOnDelete** | Follows its owner |
-| `media_assets` | File metadata plus licence/source (asset register) | `uuid` unique; unique (`disk`,`path`); `visibility` index (default **private**) | Soft delete. No upload UI in Sprint 1. |
+| `media_assets` | File metadata plus licence/source (asset register) | `uuid` unique; unique (`disk`,`path`); `visibility` index (default **private**) | Soft delete. Upload UI since Sprint 2 (re-encoded; served via `/media/{uuid}.{ext}` only when public). |
 | `navigation_menus` | `header`, `footer` | `key` unique | Structural (seeded) |
-| `navigation_items` | Menu entries (two levels) | FK menu **cascade**; parent **cascade**; page **nullOnDelete**; index (menu, parent, sort) | Hard delete (audited) |
+| `navigation_items` | Menu entries (two levels). Sprint 2 adds `service_id` and `style` (`link`/`cta`) | FK menu **cascade**; parent **cascade**; page **nullOnDelete**; service **restrictOnDelete** (a linked service can't be deleted); index (menu, parent, sort) | Hard delete (audited) |
+| `site_settings` (Sprint 2 column) | `verification_reset_at`: when an edit cleared verification | — | — |
+| `services` | The seven service pages (structured **jsonb** lists: challenges, capabilities, deliverables, technologies, engagement models, FAQs) | `slug` unique (code allowlist); FK `featured_image_id` **nullOnDelete**; `updated_by` **nullOnDelete** | Soft delete; blocked while navigation links to it |
+| `service_related` | Related-service pivot | FKs **cascade** both ways; `sort_order` | Follows services |
+| `enquiries` | Website project enquiries (**personal data**) | `reference` unique (`WZ-XXXXXXXX`); indexes `category`, `assigned_to`, `email`, (`status`,`created_at`); `fingerprint` for duplicate detection; FK `assigned_to` **nullOnDelete** | `ip_hash` nulled after 30 days; spam deleted after 30 days; closed/answered deleted after 730 days (`enquiries:prune`, daily). Admin "Erase" for data-subject requests. |
+| `enquiry_notes` | Internal notes on an enquiry | FK enquiry **cascade**; FK user **nullOnDelete** | **Append-only** (no edit or delete in the app); removed with the enquiry |
 | `audit_logs` | Append-only security and admin trail | indexes `event`, `created_at`, (`user_id`,`created_at`); FK user **nullOnDelete** | Immutable in the application; pruned after `AUDIT_LOG_RETENTION_DAYS` (default 730) by scheduled `model:prune` |
 | `cache`, `jobs`, `job_batches`, `failed_jobs` | Laravel framework tables (database drivers for hosts without Redis) | framework defaults | framework defaults |
 
@@ -93,12 +98,14 @@ erDiagram
 - Audit records **redact** passwords, tokens and MFA material (`AuditLogger::ALWAYS_REDACT` plus per-model `auditRedacted()`).
 - Failed logins store only `sha256(lowercased email)`, never the typed email or password.
 - Sessions are encrypted (`SESSION_ENCRYPT=true`).
+- Enquiries never store a raw IP address: `ip_hash` is an HMAC-SHA256 keyed with `APP_KEY`, used only for abuse correlation, and nulled after 30 days. Enquiry personal fields are excluded from audit diffs (only status and assignment changes are audited).
 
 ## Seeding
 
 | Seeder | Environments | Content |
 |---|---|---|
 | `DatabaseSeeder` → `RolesAndPermissionsSeeder`, `NavigationMenusSeeder` | All (production-safe) | Roles, permissions, empty header and footer menus |
+| `ContentSeeder` | All (idempotent; doesn't overwrite edits) | The seven services (proposed copy), four **draft** legal pages, header and footer navigation with future sections hidden |
 | `DevelopmentSeeder` | **Refuses to run in production** | One `[DEV]` account per role on `@example.test`; the spec's *proposed* branding stored **unverified**; a `[DEV]` draft page; navigation fixtures pointing only at dev routes. **No company facts.** |
 
 ## Migrations
@@ -107,4 +114,4 @@ Version-controlled in `apps/backend/database/migrations`. Verified on PostgreSQL
 
 ## Future tables (not created, documented only)
 
-Created by the sprint that needs them, never speculatively: `enquiries`, `organisations`, `contacts`, `opportunities`, `follow_ups`, `proposals` (Business Development); `procurement_documents`, `document_requests`, `capability_statements` (Procurement); `projects`, `case_studies`, `technologies` (Portfolio); `articles`, `newsletter_subscribers` (Marketing); `redirects` (SEO). See [MODULE_BOUNDARIES.md](MODULE_BOUNDARIES.md).
+Created by the sprint that needs them, never speculatively: `organisations`, `contacts`, `opportunities`, `follow_ups`, `proposals` (Business Development); `procurement_documents`, `document_requests`, `capability_statements` (Procurement); `projects`, `case_studies`, `technologies` (Portfolio); `articles`, `newsletter_subscribers` (Marketing); `redirects` (SEO). See [MODULE_BOUNDARIES.md](MODULE_BOUNDARIES.md).

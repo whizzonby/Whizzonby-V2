@@ -30,7 +30,7 @@ class PublicNavigation
     private function build(): array
     {
         $menus = NavigationMenu::query()
-            ->with(['items' => fn ($q) => $q->with('page')])
+            ->with(['items' => fn ($q) => $q->with(['page', 'service'])])
             ->get();
 
         $out = [NavigationMenu::HEADER => [], NavigationMenu::FOOTER => []];
@@ -65,6 +65,7 @@ class PublicNavigation
                 'href' => $href,
                 'external' => str_starts_with($href, 'https://'),
                 'open_in_new_tab' => $item->open_in_new_tab,
+                'style' => $item->style,
                 // Two levels is enough for the planned mega menu; anything deeper is ignored.
                 'children' => $depth < 1 ? $this->branch($byParent, $item->id, $depth + 1) : [],
             ];

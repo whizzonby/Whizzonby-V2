@@ -45,7 +45,25 @@ Short ADRs. Status values: *Accepted* or *Superseded*.
 **Accepted.** Sessions live in PostgreSQL, so deactivating an administrator can delete their sessions immediately. Redis is the cache and queue backend in Docker and production. For a local Herd setup without Redis, `.env` may use the `database` cache and queue drivers (done on the author's machine in Sprint 1; see the report).
 
 ### ADR-013: Existing logo retained; navy UI palette
-**Accepted (product owner decision, 14 Dec 2026).** The UI uses the spec palette. The existing violet and black logo is used unchanged and is the only violet element. A formal logo review is recommended. See [../design/BRAND_GUIDELINES.md](../design/BRAND_GUIDELINES.md).
+**Accepted (product owner decision, 14 Dec 2026).** The UI uses the spec palette. The existing violet and black logo is used unchanged. *Amended in Sprint 2:* restrained violet accents (decorative rules and markers; accessible ink shades for small text) echo the mark. A formal logo review is recommended. See [../design/BRAND_GUIDELINES.md](../design/BRAND_GUIDELINES.md).
 
 ### ADR-014: Fonts: Manrope (headings) and Inter (body)
 **Accepted.** Both are SIL OFL. They are self-hosted through `next/font` (downloaded at build, served from our origin). Two families only. Filament keeps its bundled local Inter, so no external font CDN is used.
+
+### ADR-015: Services as a dedicated module, not generic CMS pages (Sprint 2)
+**Accepted.** Seven services with structured fields (challenges, capabilities, deliverables, technologies, FAQs, related services) power the service pages, mega menu, footer, JSON-LD and the enquiry categories. A fixed slug allowlist (`Service::APPROVED_SLUGS`) keeps URLs stable; navigation items link to services by ID (`restrictOnDelete`).
+
+### ADR-016: Typed page sections instead of free-form HTML (Sprint 2)
+**Accepted.** CMS pages store a JSONB array of eight section types validated against a schema (`ContentSections`). Rich text is sanitised on save. This keeps layouts on-brand and accessible, and removes a stored-XSS vector. Bespoke editorial pages (Home, About, Approach, Partnerships, Contact) stay in code.
+
+### ADR-017: Enquiries through a server action and internal token (Sprint 2)
+**Accepted.** The browser posts to a Next.js server action, which calls Laravel server-to-server, forwarding the visitor IP in `X-Client-IP` with `X-Internal-Token`. The form works without JavaScript (progressive enhancement), and there is still no public CORS API.
+
+### ADR-018: Media served by Laravel from a private disk (Sprint 2)
+**Accepted.** Uploads are re-encoded, stored privately under UUID names, and exposed only when marked public via `/media/{uuid}.{ext}` (Next.js rewrite locally; Nginx location in production). Lets the same code serve from local disk or S3 without a public bucket.
+
+### ADR-019: Two-layer cache invalidation (Sprint 2)
+**Accepted.** Laravel bumps a content version key (`PublicContent::bump()`) on any content change, and optionally queues a call to Next.js `/api/revalidate` with a tag allowlist and shared secret. Without the webhook, pages refresh within the `cacheLife("minutes")` window.
+
+### ADR-020: `sharp` as an explicit dependency with traced native libraries (Sprint 2)
+**Accepted.** Lighthouse testing found the standalone server silently serving unoptimised JPEGs because sharp's native libvips DLLs weren't copied by file tracing. `sharp` is now a direct dependency and `outputFileTracingIncludes` copies `@img/*`. Result: hero images went from about 116 KB JPEG to about 5–30 KB AVIF.

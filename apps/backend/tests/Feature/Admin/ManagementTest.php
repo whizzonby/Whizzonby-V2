@@ -16,6 +16,7 @@ use App\Modules\Content\Models\Page;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Role;
 use App\Modules\Settings\Models\SiteSetting;
+use App\Modules\Settings\SettingsRegistry;
 use Database\Seeders\DevelopmentSeeder;
 use Filament\Facades\Filament;
 use Livewire\Livewire;
@@ -27,12 +28,17 @@ describe('company settings', function () {
     it('lets an Administrator update and verify company settings', function () {
         $this->actingAs(adminWithMfa(Role::Administrator));
 
+        // Step 1: enter the value (cannot be verified in the same save).
         Livewire::test(ContactDetails::class)
             ->set('data.contact.general_email.value', 'hello@example.test')
-            ->set('data.contact.general_email.is_verified', true)
             ->set('data.contact.general_email.is_public', true)
             ->call('save')
             ->assertNotified();
+
+        // Step 2: after review, verify it.
+        Livewire::test(ContactDetails::class)
+            ->set('data.contact.general_email.is_verified', true)
+            ->call('save');
 
         $s = SiteSetting::where(['group' => 'contact', 'key' => 'general_email'])->firstOrFail();
         expect($s->value)->toBe('hello@example.test')->and($s->isPublished())->toBeTrue()
@@ -74,16 +80,93 @@ describe('company settings', function () {
     });
 });
 
+describe('settings re-verification workflow (Sprint 2 §3.5)', function () {
+    function verifiedEmail(string $value = 'hello@example.test'): SiteSetting
+    {
+        return SiteSetting::create(['group' => 'contact', 'key' => 'general_email', 'value' => $value, 'is_public' => true, 'is_verified' => true]);
+    }
+
+    it('removes verification, records the reset and warns when a verified value is changed', function () {
+        $this->actingAs(adminWithMfa(Role::Administrator));
+        verifiedEmail();
+
+        Livewire::test(ContactDetails::class)
+            ->assertSet('statuses', fn ($st) => $st['contact.general_email'] === 'published')
+            ->set('data.contact.general_email.value', 'changed@example.test')
+            // Verified toggle is still on from before: it must NOT keep the new value verified.
+            ->call('save')
+            ->assertNotified('Verification removed for 1 changed value(s)')
+            ->assertSet('statuses', fn ($st) => $st['contact.general_email'] === 'needs_reverification')
+            ->assertSee('changed since they were verified');
+
+        $s = SiteSetting::where('key', 'general_email')->firstOrFail();
+        expect($s->is_verified)->toBeFalse()
+            ->and($s->verification_reset_at)->not->toBeNull()
+            ->and($this->getJson('/api/v1/site/settings')->json('data.contact'))->toBe([]);
+    });
+
+    it('refuses to verify a value in the same save that changes it, then allows a separate verification', function () {
+        $this->actingAs(adminWithMfa(Role::Administrator));
+        verifiedEmail();
+
+        Livewire::test(ContactDetails::class)
+            ->set('data.contact.general_email.value', 'changed@example.test')
+            ->set('data.contact.general_email.is_verified', true)
+            ->call('save');
+        expect(SiteSetting::where('key', 'general_email')->first()->is_verified)->toBeFalse();
+
+        Livewire::test(ContactDetails::class)
+            ->set('data.contact.general_email.is_verified', true)
+            ->call('save')
+            ->assertSet('statuses', fn ($st) => $st['contact.general_email'] === 'published');
+
+        $s = SiteSetting::where('key', 'general_email')->first();
+        expect($s->is_verified)->toBeTrue()->and($s->verification_reset_at)->toBeNull()
+            ->and($this->getJson('/api/v1/site/settings')->json('data.contact.general_email'))->toBe('changed@example.test');
+    });
+
+    it('enforces the rule at model level, not just in the UI', function () {
+        $s = verifiedEmail();
+        $s->update(['value' => 'x@example.test', 'is_verified' => true]);
+
+        expect($s->fresh()->is_verified)->toBeFalse()->and($s->fresh()->verification_reset_at)->not->toBeNull();
+    });
+
+    it('keeps the separate verify permission: an editor change unpublishes but cannot re-verify', function () {
+        verifiedEmail();
+        $this->actingAs($user = adminWithMfa(Role::ContentManager));
+        $user->givePermissionTo('settings.update');
+
+        Livewire::test(ContactDetails::class)
+            ->set('data.contact.general_email.value', 'editor@example.test')
+            ->call('save');
+        Livewire::test(ContactDetails::class)
+            ->set('data.contact.general_email.is_verified', true)
+            ->call('save');
+
+        expect(SiteSetting::where('key', 'general_email')->first()->is_verified)->toBeFalse();
+    });
+
+    it('lets internal keys be verified but never published', function () {
+        $this->actingAs(adminWithMfa(Role::Administrator));
+        Livewire::test(CompanyInformation::class)->set('data.system.enquiry_notification_email.value', 'team@example.test')->call('save');
+        Livewire::test(CompanyInformation::class)->set('data.system.enquiry_notification_email.is_verified', true)->call('save');
+
+        expect(SettingsRegistry::verifiedValue('system', 'enquiry_notification_email'))->toBe('team@example.test')
+            ->and($this->getJson('/api/v1/site/settings')->getContent())->not->toContain('team@example.test');
+    });
+});
+
 describe('pages and navigation', function () {
     it('creates a draft page and audits it', function () {
         $this->actingAs($user = adminWithMfa(Role::ContentManager));
 
         Livewire::test(CreateContentPage::class)
-            ->fillForm(['title' => 'About us', 'slug' => 'about', 'status' => 'draft'])
+            ->fillForm(['title' => 'Company history', 'slug' => 'company-history', 'status' => 'draft'])
             ->call('create')
             ->assertHasNoFormErrors();
 
-        $page = Page::where('slug', 'about')->firstOrFail();
+        $page = Page::where('slug', 'company-history')->firstOrFail();
         expect($page->created_by)->toBe($user->id)
             ->and(AuditLog::where('event', 'page.created')->where('auditable_id', $page->id)->exists())->toBeTrue();
     });

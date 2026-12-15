@@ -2,8 +2,11 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Widgets\EnquiriesByServiceWidget;
+use App\Filament\Widgets\EnquiryStatsWidget;
 use App\Filament\Widgets\PlatformStatusWidget;
 use App\Filament\Widgets\RecentActivityWidget;
+use App\Filament\Widgets\RecentEnquiriesWidget;
 use App\Modules\Identity\Permission;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Filament\Widgets\AccountWidget;
@@ -25,6 +28,9 @@ class Dashboard extends BaseDashboard
     {
         return [
             AccountWidget::class,
+            EnquiryStatsWidget::class,
+            RecentEnquiriesWidget::class,
+            EnquiriesByServiceWidget::class,
             PlatformStatusWidget::class,
             RecentActivityWidget::class,
         ];

@@ -35,6 +35,9 @@ Checked by `pnpm check:contrast` (runs in CI). Text pairs need at least 4.5:1, U
 | info | `#1D4E6E` on `#E8F0F6` | | 7.70 | AA ✔ |
 | disabled | `#6B7580` on `#EEF0F2` | | 4.10 | exempt (1.4.3) |
 | `--border` (decorative dividers) | `#DDE1E5` | | n/a | decorative only |
+| `--wz-violet` (Sprint 2) | `#7C4DFF` | accent rule on white / warm white | 4.81 / 4.40 | 1.4.11 ✔ (non-text only) |
+| `--wz-violet-ink` (Sprint 2) | `#5B2EE0` | small accent text on white / warm white | 7.21 / 6.59 | AA ✔ |
+| `--wz-violet-light` (Sprint 2) | `#B9A2FF` | accent text on navy | 7.24 | AA ✔ |
 
 Dark surfaces (`.surface-dark`) re-map `--background`, `--foreground`, `--muted-foreground`, `--border` and `--ring` locally, so every component works on navy without variants.
 
@@ -74,6 +77,17 @@ The display size tops out at 56 px, deliberately modest (spec: avoid oversized s
 | Content | `ServiceCard`, `CaseStudyCard` (classification mandatory), `IndustryCard`, `ArticleCard`, `ImageTextSection`, `CtaSection`, `DocumentCard` (won't render `internal`), `TechnologyLabel`, `EmptyState` | `components/content` |
 | Forms | `TextField`, `EmailField`, `TextAreaField`, `SelectField`, `CheckboxField`, `RadioField`, `FileField` (foundation), `ValidationMessage`, `SubmitButton` (loading) | `components/forms` |
 | System | `Message` (success, warning, error, info with live-region roles), `StatusIndicator` (text + colour), `LoadingSkeleton`, `ErrorBoundary`, notification system (`Toaster`), `not-found`, `error`, `global-error` | `components/system`, `app/` |
+
+| Editorial (Sprint 2) | `Eyebrow`, `AccentRule`, `Photograph` (next/image, focal point, LCP preload), `PageHero`, `DirectoryList` (numbered service rows), `StageTimeline`, `SplitFeature`, `PrincipleList`, `RuleList`, `ConversionBand`, `Prose`, `FaqList` | `components/editorial` |
+| CMS (Sprint 2) | `SectionRenderer`: renders the eight typed page sections (hero, rich text, image and text, feature list, service overview, process steps, FAQ, CTA) | `components/cms` |
+
+### Sprint 2 patterns
+
+- **Editorial over templated:** service lists are ruled, numbered directory rows, not three-column card grids; process is a timeline. Service pages use three compositions (split, full-bleed band, editorial sidebar) so the seven pages don't look identical.
+- **Violet is an accent, never a surface:** rules, markers and eyebrow text only. `text-accent-ink` switches shade automatically on navy.
+- **Only the hero image is preloaded** (`preload` + `fetchPriority="high"`); the logo loads eagerly without a preload so it never competes with the LCP image.
+- **Buttons wrap** (`whitespace-normal`, `min-h-12`) rather than overflow at 320 px.
+- **Enquiry form:** works without JavaScript (server action), an error summary that takes focus and links to each field, inline messages tied with `aria-describedby`, and a confirmation that shows the reference.
 
 ### Design decisions worth knowing
 

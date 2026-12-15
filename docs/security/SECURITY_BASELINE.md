@@ -41,7 +41,26 @@
 | R-3 | `TRUSTED_PROXIES` misconfiguration would let clients spoof IPs in audit logs and rate limits | Defaults to `127.0.0.1` | Set to the load-balancer CIDR in production |
 | R-4 | Password reset emails need real mail delivery | Mail goes to Mailpit/log in dev | Configure Amazon SES (SPF/DKIM/DMARC) before production |
 | R-5 | No automated backup or restore yet | n/a (no production) | RDS/pg_dump backups plus a restore drill before go-live |
-| R-6 | Herd's Composer on the author's machine runs with TLS verification disabled | Lockfile hashes; CI uses a clean Composer | Owner to re-enable `secure-http`/TLS in the global Composer config |
-| R-7 | Local PostgreSQL 18 on the author's machine listens on `0.0.0.0` | Dev-only credentials | Owner to set `listen_addresses = 'localhost'` |
+| R-6 | ~~Herd's Composer ran with TLS verification disabled~~ | **Resolved in Sprint 2:** insecure keys removed (backup kept), Composer 2.11.4 | — |
+| R-7 | Local PostgreSQL 18 listens on `0.0.0.0` and `pg_hba.conf` uses `trust` for local connections | Windows Firewall blocks inbound 5432 (checked Sprint 2); dev-only data | **Owner (admin rights):** `listen_addresses = 'localhost'`, `scram-sha-256` in `pg_hba.conf`, restart the service |
+| R-8 | Enquiry endpoint abuse (spam, mail bombing) | Honeypot, minimum fill time, hourly and daily per-IP limits, duplicate suppression, acknowledgement only to the submitter's own address, queued mail | Add CAPTCHA/Turnstile only if spam is observed (would need a privacy review) |
+| R-9 | `X-Client-IP` spoofing | Trusted only with a valid `X-Internal-Token` (constant-time compare); otherwise the TCP peer is used | Rotate `INTERNAL_API_TOKEN` with other secrets |
+| R-10 | Public CSP still `'unsafe-inline'` (R-1 re-reviewed in Sprint 2) | Unchanged reasoning: no third-party scripts; CMS HTML sanitised server-side; JSON-LD escaped | Revisit with nonces when pages become dynamic |
 
-Reporting a vulnerability: set **Settings → Company Information → Security contact email** (internal) and publish a `security.txt` once a verified contact exists (Sprint 2).
+## Controls added in Sprint 2
+
+| Area | Control | Where | Verified by |
+|---|---|---|---|
+| Enquiries: anti-abuse | Honeypot (`website`), minimum elapsed time (3 s), rate limits per IP (hourly/daily, configurable), duplicate fingerprint within 10 minutes (returns the original reference, sends no new mail) | `StoreEnquiryRequest`, `EnquiryService`, `AppServiceProvider` | `EnquiryApiTest` |
+| Enquiries: data minimisation | No raw IP stored: keyed HMAC `ip_hash`, deleted after 30 days; retention pruning (`enquiries:prune`, scheduled); PII excluded from audit diffs; privacy-notice version recorded per enquiry; admin "Erase" for data-subject requests | `Enquiry`, `PruneEnquiries` | `EnquiryApiTest`, `Sprint2AdminTest` |
+| Enquiries: email safety | Plain-text and HTML mail with escaped user content; no user-supplied headers; team notification only to a **verified** settings address; idempotent queued jobs (`ShouldBeUnique`, sent-at markers) | `Mail/*`, `Jobs/*` | tests and a real local submission |
+| Trusted client IP | `X-Client-IP` honoured only with a valid `X-Internal-Token` from the Next.js server | `ResolveClientIp` | `EnquiryApiTest` |
+| CMS content | Typed section schema with validation; rich text sanitised with symfony/html-sanitizer (allowlist of tags; links limited to `https:`, `mailto:`, relative) on save | `ContentSections`, `HtmlSanitizer` | `ContentApiTest`, `Sprint2AdminTest` |
+| Legal pages | Can't be published without an approved legal review, reviewer and date (model guard) | `Page` | `Sprint2AdminTest` |
+| Media uploads | Type checked by content, not extension (JPEG/PNG/WebP only); size and pixel limits; **re-encoded with GD** (strips metadata and polyglot payloads); random UUID names; private disk; served only when public, via `/media/{uuid}.{ext}` with `nosniff` and a restrictive CSP | `MediaUploader`, `MediaController` | `Sprint2AdminTest` |
+| Revalidation webhook | Shared secret compared in constant time; tag allowlist; no-op when unset | `app/api/revalidate/route.ts` | Vitest, manual |
+| Settings | Changing a value clears verification and records `verification_reset_at`; a value can't be verified in the same save that changes it | `SiteSetting` | `ManagementTest` |
+| Disclosure | `/.well-known/security.txt` published **only** when a verified, public security contact exists (fails closed; 404 now) | `security.txt/route.ts`, `ContentController` | Vitest, E2E |
+| Toolchain | Composer TLS verification restored (R-6) | global Composer config | `composer diagnose` |
+
+Reporting a vulnerability: `security.txt` appears automatically once **Settings → Contact Details → Security contact email** is verified and made public.

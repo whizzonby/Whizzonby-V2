@@ -55,7 +55,7 @@ describe('GET /api/v1/site/settings', function () {
     });
 
     it('never exposes internal-only (non-publishable) keys even if flagged public', function () {
-        $s = new SiteSetting(['group' => 'system', 'key' => 'security_contact_email', 'value' => 'secret@example.test']);
+        $s = new SiteSetting(['group' => 'system', 'key' => 'enquiry_notification_email', 'value' => 'secret@example.test']);
         $s->is_public = true;
         $s->is_verified = true;
         $s->save();
@@ -66,7 +66,7 @@ describe('GET /api/v1/site/settings', function () {
         PublicSettings::forget();
 
         $raw = $this->getJson('/api/v1/site/settings')->assertOk()->getContent();
-        expect($raw)->not->toContain('secret@example.test')->not->toContain('security_contact_email');
+        expect($raw)->not->toContain('secret@example.test')->not->toContain('enquiry_notification_email');
     });
 
     it('removes verification when a value changes, unpublishing it', function () {

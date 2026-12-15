@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Modules\Content\Models\NavigationItem;
 use App\Modules\Content\Models\NavigationMenu;
 use App\Modules\Content\Models\Page;
+use App\Modules\Enquiries\EnquiryStatus;
+use App\Modules\Enquiries\Models\Enquiry;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Role;
 use App\Modules\Settings\Models\SiteSetting;
@@ -34,7 +36,7 @@ class DevelopmentSeeder extends Seeder
 
         // No password is committed to the repository. Set DEV_SEED_PASSWORD in your local .env,
         // or a random one is generated for this run and printed once.
-        $password = (string) env('DEV_SEED_PASSWORD', '');
+        $password = (string) config('whizzonby.dev_seed_password', '');
         $generated = $password === '';
         if ($generated) {
             $password = Str::password(20);
@@ -74,33 +76,25 @@ class DevelopmentSeeder extends Seeder
             'status' => Page::STATUS_DRAFT,
         ]);
 
-        $header = NavigationMenu::where('key', NavigationMenu::HEADER)->firstOrFail();
-        $footer = NavigationMenu::where('key', NavigationMenu::FOOTER)->firstOrFail();
+        // Remove Sprint 1 development navigation fixtures: Sprint 2 has real navigation.
+        NavigationItem::query()->where('label', 'like', '[DEV]%')->orWhere(fn ($q) => $q->where('label', 'Capabilities')->where('url', '/#capabilities'))->get()
+            ->each(fn (NavigationItem $i) => $i->delete());
+
+        // Real website content (services, draft legal notices, navigation).
+        $this->call(ContentSeeder::class);
 
         // Visible but linked to a DRAFT page, so it must NOT appear publicly (shows the publish gate working).
+        $header = NavigationMenu::where('key', NavigationMenu::HEADER)->firstOrFail();
         NavigationItem::firstOrCreate(
             ['navigation_menu_id' => $header->id, 'label' => '[DEV] Sample page'],
-            ['link_type' => NavigationItem::LINK_PAGE, 'page_id' => $page->id, 'is_visible' => true, 'sort_order' => 10],
+            ['link_type' => NavigationItem::LINK_PAGE, 'page_id' => $page->id, 'is_visible' => true, 'sort_order' => 95],
         );
 
-        // Links only to routes that exist in development, to exercise the header, mega menu and mobile navigation.
-        NavigationItem::firstOrCreate(
-            ['navigation_menu_id' => $header->id, 'label' => 'Capabilities'],
-            ['link_type' => NavigationItem::LINK_URL, 'url' => '/#capabilities', 'is_visible' => true, 'sort_order' => 20],
-        );
-        $ds = NavigationItem::firstOrCreate(
-            ['navigation_menu_id' => $header->id, 'label' => '[DEV] Design system'],
-            ['link_type' => NavigationItem::LINK_URL, 'url' => '/dev/components', 'is_visible' => true, 'sort_order' => 30],
-        );
-        foreach ([['Colour', '#colour'], ['Typography', '#type'], ['Buttons', '#buttons'], ['Forms', '#forms']] as $i => [$label, $anchor]) {
-            NavigationItem::firstOrCreate(
-                ['navigation_menu_id' => $header->id, 'parent_id' => $ds->id, 'label' => $label],
-                ['link_type' => NavigationItem::LINK_URL, 'url' => "/dev/components{$anchor}", 'is_visible' => true, 'sort_order' => $i],
-            );
+        // A few clearly labelled sample enquiries so the dashboard and enquiry screens can be exercised.
+        if (Enquiry::query()->count() === 0) {
+            Enquiry::factory()->count(4)->create();
+            Enquiry::factory()->status(EnquiryStatus::UnderReview)->count(2)->create();
+            Enquiry::factory()->status(EnquiryStatus::Responded)->create();
         }
-        NavigationItem::firstOrCreate(
-            ['navigation_menu_id' => $footer->id, 'label' => '[DEV] Component showcase'],
-            ['link_type' => NavigationItem::LINK_URL, 'url' => '/dev/components', 'is_visible' => true],
-        );
     }
 }

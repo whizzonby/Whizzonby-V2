@@ -5,6 +5,7 @@ namespace App\Filament\Pages\Settings;
 use App\Modules\Identity\Permission;
 use App\Modules\Settings\Models\SiteSetting;
 use App\Modules\Settings\SettingsRegistry;
+use App\Modules\Settings\SettingStatus;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -18,6 +19,7 @@ use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -55,13 +57,18 @@ abstract class ManageSettings extends Page
         return (bool) auth()->user()?->can(Permission::SettingsVerify->value);
     }
 
+    /** @var array<string, string> current status per "group.key", shown next to each field */
+    public array $statuses = [];
+
     public function mount(): void
     {
         $existing = SiteSetting::query()->whereIn('group', static::$groups)->get()->keyBy(fn ($s) => "{$s->group}.{$s->key}");
         $state = [];
+        $this->statuses = [];
 
         foreach ($this->definitions() as $id => $def) {
             $s = $existing->get($id);
+            $this->statuses[$id] = ($s?->status() ?? SettingStatus::NotSet)->value;
             $state[$def['group']][$def['key']] = [
                 'value' => $s?->value,
                 'is_verified' => (bool) $s?->is_verified,
@@ -94,8 +101,12 @@ abstract class ManageSettings extends Page
 
         return $schema->statePath('data')->components([
             Callout::make('Only publish information you have verified')
-                ->description('Settings stay off the public website until someone with the verify permission marks them as verified and public. Editing a value removes its verification. Never enter placeholder registration numbers, addresses or contact details.')
+                ->description('Settings stay off the public website until someone with the verify permission marks them as verified and public. Editing a value removes its verification immediately, and a changed value can only be verified in a separate, later save, after it has been reviewed. Never enter placeholder registration numbers, addresses or contact details.')
                 ->info(),
+            Callout::make(fn () => $this->needsReverificationCount().' setting(s) changed since they were verified')
+                ->description('These values are no longer published. Review each one marked "needs re-verification", then turn on Verified and save again.')
+                ->danger()
+                ->visible(fn () => $this->needsReverificationCount() > 0),
             ...$sections,
         ]);
     }
@@ -112,18 +123,32 @@ abstract class ManageSettings extends Page
             default => TextInput::make("{$path}.value"),
         };
 
+        $statusFor = fn () => SettingStatus::from($this->statuses[$path] ?? SettingStatus::NotSet->value);
+
         $input->label($def['label'])
             ->helperText($def['help'] ?? null)
+            ->hint(fn () => $statusFor()->label())
+            ->hintColor(fn () => $statusFor()->color())
+            ->hintIcon(fn () => match ($statusFor()) {
+                SettingStatus::Published => Heroicon::OutlinedGlobeAlt,
+                SettingStatus::NeedsReverification => Heroicon::OutlinedExclamationTriangle,
+                SettingStatus::VerifiedNotPublic, SettingStatus::VerifiedInternal => Heroicon::OutlinedCheckBadge,
+                default => null,
+            })
             ->maxLength($def['max'] ?? 255)
             ->disabled(! static::canUpdate())
             ->columnSpan(['md' => 2]);
 
-        $controls = $def['publishable']
-            ? [
-                Toggle::make("{$path}.is_verified")->label('Verified')->disabled(! static::canVerify()),
-                Toggle::make("{$path}.is_public")->label('Show on public website')->disabled(! static::canVerify()),
-            ]
-            : [];
+        // Every key can be verified (internal keys such as email recipients are only used once
+        // verified). Only publishable keys can be shown publicly.
+        $controls = [
+            Toggle::make("{$path}.is_verified")->label('Verified')->disabled(! static::canVerify())
+                ->helperText('Turn on only after checking the saved value against an authoritative source.'),
+        ];
+        if ($def['publishable']) {
+            $controls[] = Toggle::make("{$path}.is_public")->label('Show on public website')->disabled(! static::canVerify())
+                ->helperText('Shown only while the value is also verified.');
+        }
 
         return Grid::make(['md' => 3])->schema([
             $input,
@@ -153,21 +178,37 @@ abstract class ManageSettings extends Page
         $canUpdate = static::canUpdate();
         $canVerify = static::canVerify();
 
-        DB::transaction(function () use ($state, $canUpdate, $canVerify) {
+        /** @var list<string> $reset labels of facts whose verification was removed by this save */
+        $reset = [];
+        /** @var list<string> $verificationIgnored labels where "Verified" was ticked on a value changed in this save */
+        $verificationIgnored = [];
+
+        DB::transaction(function () use ($state, $canUpdate, $canVerify, &$reset, &$verificationIgnored) {
             foreach ($this->definitions() as $def) {
                 $incoming = $state[$def['group']][$def['key']] ?? [];
                 $setting = SiteSetting::query()->firstOrNew(['group' => $def['group'], 'key' => $def['key']]);
+                $wasVerified = $setting->exists && $setting->is_verified;
 
                 if ($canUpdate && array_key_exists('value', $incoming)) {
                     $value = is_string($incoming['value']) ? trim($incoming['value']) : $incoming['value'];
                     $setting->value = $value === '' ? null : $value;
                 }
+                $valueChanged = ! $setting->exists ? filled($setting->value) : $setting->isDirty('value');
 
-                if ($canVerify && $def['publishable']) {
-                    // An unchanged value keeps the verification the user chose. A changed value
-                    // stays unverified unless it is explicitly re-verified in this same save.
-                    $setting->is_verified = (bool) ($incoming['is_verified'] ?? false) && filled($setting->value);
-                    $setting->is_public = (bool) ($incoming['is_public'] ?? false);
+                if ($canVerify) {
+                    $wantsVerified = (bool) ($incoming['is_verified'] ?? false) && filled($setting->value);
+                    // A new or changed value is never verified in the same save (it needs review first).
+                    $setting->is_verified = $wantsVerified && ! $valueChanged;
+                    if ($wantsVerified && $valueChanged && ! $wasVerified) {
+                        $verificationIgnored[] = $def['label'];
+                    }
+                    if ($def['publishable']) {
+                        $setting->is_public = (bool) ($incoming['is_public'] ?? false);
+                    }
+                }
+
+                if ($wasVerified && $valueChanged) {
+                    $reset[] = $def['label'];
                 }
 
                 if (! $setting->exists && blank($setting->value) && ! $setting->is_public) {
@@ -184,5 +225,23 @@ abstract class ManageSettings extends Page
         $this->mount();
 
         Notification::make()->title('Settings saved')->success()->send();
+
+        if ($reset !== []) {
+            Notification::make()
+                ->title('Verification removed for '.count($reset).' changed value(s)')
+                ->body('These are no longer published until they are reviewed and verified again: '.implode(', ', $reset).'.')
+                ->danger()->persistent()->send();
+        }
+        if ($verificationIgnored !== []) {
+            Notification::make()
+                ->title('New values saved as unverified')
+                ->body('A value cannot be verified in the same save that enters or changes it. Review and verify it in a separate step: '.implode(', ', $verificationIgnored).'.')
+                ->warning()->persistent()->send();
+        }
+    }
+
+    public function needsReverificationCount(): int
+    {
+        return count(array_filter($this->statuses, fn (string $s) => $s === SettingStatus::NeedsReverification->value));
     }
 }

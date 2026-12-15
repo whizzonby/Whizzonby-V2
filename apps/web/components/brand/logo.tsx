@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils"
 
 /**
  * The existing Whizzonby logo (violet mark and wordmark), used as supplied.
- * Per the brand decision recorded in docs/design/BRAND_GUIDELINES.md, it is the only violet element.
+ * Brand decisions: docs/design/BRAND_GUIDELINES.md (Sprint 2 adds restrained violet accents that echo the mark).
  * Source files: brand-assets/source/. The intrinsic size is 414×100.
+ * "priority" loads the logo eagerly without a preload hint, so it never competes with a page's hero (LCP) image.
  */
 export function Logo({
   variant = "dark-text",
@@ -25,7 +26,7 @@ export function Logo({
       alt={alt}
       width={414}
       height={100}
-      priority={priority}
+      loading={priority ? "eager" : undefined}
       className={cn("h-8 w-auto", className)}
     />
   )

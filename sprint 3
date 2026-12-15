@@ -1,0 +1,2035 @@
+# WHIZZONBY — SPRINT 3 DEVELOPMENT SPECIFICATION
+
+## Engineering Portfolio, Products, Technical Case Studies and Industry Solutions
+
+**Project:** Whizzonby Corporate Website & Procurement Platform
+
+**Domain:** https://whizzonby.com
+
+**Previous sprint:** Sprint 2 — Corporate Website and Lead Generation
+
+**Current sprint:** Sprint 3
+
+**Development approach:** Incremental implementation using the existing architecture.
+
+---
+
+## 1. Your Role
+
+Act as a multidisciplinary senior technology delivery team consisting of:
+
+- Principal Software Architect.
+- Senior Full-Stack Engineer.
+- Senior Corporate UI/UX Designer.
+- Creative Director.
+- Technical Documentation Specialist.
+- B2B Technology Marketing Strategist.
+- Procurement and Supplier Capability Specialist.
+- Technical SEO Specialist.
+- Application Security Engineer.
+- Accessibility Engineer.
+- Quality Assurance Engineer.
+
+Your responsibility is to develop a credible, visually compelling and technically detailed engineering portfolio for Whizzonby.
+
+The portfolio must demonstrate actual engineering capabilities and support future commercial enquiries, procurement evaluations, tender submissions and strategic partnerships.
+
+Do not create a generic agency portfolio containing fictional projects, decorative screenshots and unsupported success metrics.
+
+## 2. Review Existing Implementation
+
+Before making changes, review:
+
+- Original Whizzonby master specification.
+- SPRINT_1_REPORT.md.
+- SPRINT_2_REPORT.md.
+- Existing source code.
+- Existing architecture decisions.
+- Database architecture.
+- Existing design system.
+- Services module.
+- Content management module.
+- Media management implementation.
+- Enquiry module.
+- Security documentation.
+- Access control matrix.
+- Existing tests.
+- Existing photography and asset register.
+
+Preserve the existing architecture:
+
+- Next.js 16.
+- TypeScript.
+- Tailwind CSS.
+- Customised shadcn/ui and Radix UI.
+- Laravel 13.
+- Filament 5.
+- PostgreSQL.
+- Existing Redis integration architecture.
+- Modular monolith.
+- Same-origin server-to-server API.
+- Existing content publication and verification controls.
+
+Do not reinitialise the project.
+
+Do not replace working components without a documented reason.
+
+Do not unnecessarily upgrade dependencies.
+
+## 3. Sprint 2 Remediation
+
+### 3.1 Version Control
+
+Review the uncommitted Sprint 2 changes.
+
+Run secret scanning and inspect the proposed commit contents.
+
+Prepare a clean Sprint 2 baseline commit.
+
+Request approval before committing if it has not already been granted.
+
+Do not push to an external repository without approval.
+
+### 3.2 PostgreSQL Security
+
+The previous report identified PostgreSQL listening on all interfaces and local trust authentication.
+
+Prepare a safe remediation procedure covering:
+
+- Configuration backups.
+- Existing database users.
+- Password authentication readiness.
+- Restricting listening interfaces.
+- SCRAM-SHA-256 authentication.
+- Updating application credentials securely.
+- Service restart.
+- Connection verification.
+- Rollback procedure.
+
+Do not change machine-wide PostgreSQL settings without authorisation.
+
+Do not disrupt unrelated applications.
+
+### 3.3 Docker and Redis
+
+Preserve the existing Docker configuration.
+
+If Windows virtualisation has been repaired, validate the complete Compose stack.
+
+Verify:
+
+- PostgreSQL.
+- Redis.
+- Queue workers.
+- Scheduler.
+- Mailpit.
+- MinIO.
+- Frontend and backend connectivity.
+
+If Docker remains unavailable, continue native development and document the limitation.
+
+Do not falsely mark container infrastructure as verified.
+
+### 3.4 Mobile Performance
+
+Investigate the reported mobile LCP of 3.3–3.7 seconds.
+
+Measure the LCP breakdown before making changes.
+
+Investigate:
+
+- Time to first byte.
+- Resource discovery delay.
+- Image loading duration.
+- Element render delay.
+- Hydration overhead.
+- Font loading.
+- Main-thread execution.
+- Responsive image sizes.
+- Image optimisation cache.
+- Hero image cropping.
+
+Consider:
+
+- Smaller mobile-specific image crops.
+- Correct image sizes attributes.
+- Preloading only the actual LCP resource.
+- Reducing unnecessary client components.
+- Moving non-critical JavaScript below the critical rendering path.
+- Optimising font subsets.
+- Reducing unnecessary API calls.
+- Avoiding animation delays on above-the-fold content.
+
+Do not remove meaningful content or degrade visual quality merely to improve Lighthouse scores.
+
+Target mobile LCP of 2.5 seconds or less under documented laboratory conditions.
+
+If the target remains unmet, report the actual results and remaining causes.
+
+Do not assume a future CDN will automatically resolve the issue.
+
+### 3.5 Accessibility
+
+Perform manual screen-reader testing if an appropriate tool is available.
+
+Preserve automated accessibility coverage.
+
+Document any remaining limitations.
+
+## 4. Sprint 3 Objectives
+
+Deliver:
+
+1. Our Work landing page.
+2. Engineering portfolio.
+3. Portfolio filtering and search.
+4. Case studies landing page.
+5. Detailed technical case study pages.
+6. Products landing page.
+7. Individual product presentation pages.
+8. Industry solutions overview.
+9. Seven dedicated industry pages.
+10. Portfolio and case study administration.
+11. Product administration.
+12. Industry administration.
+13. Technical architecture diagram support.
+14. Project media and screenshot management.
+15. Evidence and publication approval workflows.
+16. Homepage engineering experience section.
+17. Related services and contextual enquiry integration.
+18. SEO, accessibility, performance and automated testing.
+
+Do not implement the full procurement resource centre during this sprint.
+
+## 5. Mandatory Credibility Rules
+
+These requirements override all marketing and visual design considerations.
+
+Never invent:
+
+- Clients.
+- Client engagements.
+- Government contracts.
+- Partnerships.
+- Procurement awards.
+- Project budgets.
+- Revenue.
+- User counts.
+- Transaction volumes.
+- Performance improvements.
+- Security certifications.
+- Project completion dates.
+- Testimonials.
+- Commercial deployment status.
+- Technical architecture details.
+- Technologies that were not actually used.
+
+Distinguish between:
+
+- Internal products.
+- Client engagements.
+- Engineering projects.
+- Research and development.
+- Prototypes.
+- Third-party technology adaptations.
+
+Do not describe a purchased or adapted source-code project as an entirely original implementation.
+
+Clearly distinguish original engineering contributions from third-party components.
+
+Do not publish confidential information or third-party intellectual property without permission.
+
+Do not publish a project merely because a draft record exists.
+
+## 6. Project Evidence and Verification
+
+Introduce a structured project evidence and approval workflow.
+
+Every project must have an internal verification record covering:
+
+- Project ownership.
+- Whizzonby's role.
+- Engineering contribution.
+- Implementation status.
+- Technologies used.
+- Deployment status.
+- Permission to publish.
+- Permission to use screenshots.
+- Permission to disclose client identity, if applicable.
+- Supporting evidence.
+- Approved public description.
+- Reviewer.
+- Review date.
+
+Supporting evidence may include:
+
+- Source repositories.
+- Actual application screenshots.
+- Deployment records.
+- Technical documentation.
+- Product websites.
+- Application store listings.
+- Owner confirmation.
+- Client publication approval.
+- Engineering implementation reports.
+
+Evidence must remain private by default.
+
+Do not expose internal evidence URLs, private repositories or confidential documents through public APIs.
+
+A project can be published only after the required verification and approval conditions have been satisfied.
+
+Changing material project claims must trigger re-review.
+
+## 7. Initial Portfolio Candidates
+
+Create private draft records for the following potential projects.
+
+These are candidates for verification, not automatically approved public content.
+
+### Project 1: WhizzIQ
+
+Category:
+
+Business Management SaaS / Software Engineering.
+
+Potential overview:
+
+A business management platform designed to bring operational workflows into an integrated digital environment.
+
+Potential capabilities to verify:
+
+- Appointment management.
+- Invoicing and quotations.
+- Receipts and transaction records.
+- Customer management.
+- Business management.
+- Sales pipeline management.
+- Business dashboards.
+- AI-assisted functionality.
+- Authentication and authorisation.
+- Database architecture.
+- Cloud deployment.
+
+Potential technology stack:
+
+- Laravel.
+- PHP.
+- MySQL.
+- Filament.
+- Tailwind CSS.
+- AWS.
+
+Distinguish the existing WhizzIQ product from the ongoing WhizzIQ v2 redevelopment.
+
+Do not present planned v2 features as existing functionality.
+
+Do not invent adoption, revenue or business outcomes.
+
+### Project 2: Udo Wedding
+
+Category:
+
+Mobile Applications / Digital Product Engineering.
+
+Potential overview:
+
+A digital wedding planning platform designed to simplify wedding organisation.
+
+Potential capabilities to verify:
+
+- Guest management.
+- Budget management.
+- Seating management.
+- Wedding timelines.
+- Galleries.
+- Mobile application development.
+- Backend services.
+- Application deployment.
+- App Store distribution.
+
+Verify:
+
+- Whizzonby's engineering contribution.
+- Actual implemented features.
+- Current platform availability.
+- Ownership and publication permissions.
+- Actual technology stack.
+
+Use actual application screenshots.
+
+Do not invent downloads, active users or customer satisfaction figures.
+
+### Project 3: Remorant
+
+Category:
+
+Financial Technology / Fraud Intelligence.
+
+Potential overview:
+
+A financial technology engineering initiative exploring fraud intelligence and secure financial technology integrations.
+
+Potential capabilities to verify:
+
+- Fraud detection architecture.
+- Machine learning experimentation.
+- Transaction analysis.
+- API development.
+- Developer playground.
+- Security-conscious engineering.
+- Financial data processing.
+
+Distinguish implemented functionality from proposed capabilities and ongoing research.
+
+Do not claim partnerships with Visa, Mastercard, banks or payment processors unless formally verified.
+
+Do not claim PCI DSS certification or financial regulatory approval.
+
+Do not invent fraud detection accuracy or transaction processing volumes.
+
+### Project 4: WhizzOnBy Mobility
+
+Category:
+
+Mobility Technology / Mobile Engineering.
+
+Potential overview:
+
+A transport technology initiative exploring digital coordination of passengers, drivers and transport operations.
+
+Potential capabilities to verify:
+
+- Passenger-facing mobile applications.
+- Driver-facing mobile applications.
+- Backend application services.
+- Journey management.
+- Location integrations.
+- Transport tracking.
+- Administrative interfaces.
+- Firebase integrations.
+
+Potential technologies:
+
+- Flutter.
+- Laravel.
+- PHP.
+- MySQL.
+- Firebase.
+
+Verify which features originate from third-party source code and which were implemented or adapted by Whizzonby.
+
+Do not imply an operational commercial transport network unless verified.
+
+Clearly distinguish the mobility concept from the proposed logistics network.
+
+### Project 5: Cloud Infrastructure Engineering
+
+Category:
+
+Cloud Engineering / DevOps.
+
+Potential overview:
+
+Engineering work involving cloud-hosted application environments and production software operations.
+
+Potential capabilities to verify:
+
+- AWS EC2 provisioning.
+- DNS management.
+- Apache configuration.
+- Linux administration.
+- PHP application deployment.
+- Database administration.
+- Background workers.
+- Application monitoring.
+- Health checks.
+- CloudWatch.
+- Incident recovery workflows.
+- Infrastructure optimisation.
+
+Potential technologies:
+
+- AWS EC2.
+- Route 53.
+- CloudWatch.
+- Lambda.
+- SNS.
+- Linux.
+- Apache.
+- PHP.
+- MySQL.
+- Supervisor.
+
+Verify actual implemented components.
+
+Do not publish real infrastructure identifiers, IP addresses, credentials or sensitive configuration details.
+
+Do not claim uptime percentages or cost savings without supporting evidence.
+
+### Project 6: Zero-to-Production VPS Deployment Kit
+
+Category:
+
+Infrastructure Automation / Developer Tools.
+
+Potential overview:
+
+An engineering initiative to simplify secure, repeatable application infrastructure deployment for small development teams.
+
+Potential capabilities to verify:
+
+- Terraform provisioning.
+- Cloud-init configuration.
+- Server hardening.
+- Docker Compose.
+- Automated HTTPS.
+- PostgreSQL.
+- Redis.
+- Encrypted backups.
+- Restore workflows.
+- GitHub Actions deployment.
+- Monitoring and alerting.
+
+Review the actual implementation reports before describing completed functionality.
+
+Do not claim production readiness solely because the original specification requested it.
+
+### Project 7: Sentriq AI
+
+Category:
+
+Cybersecurity Research and Development.
+
+Potential overview:
+
+A cybersecurity engineering initiative exploring machine learning for cloud security monitoring and threat detection.
+
+Potential capabilities to verify:
+
+- CloudTrail ingestion.
+- Security event processing.
+- Behavioural baselining.
+- Anomaly detection.
+- Machine learning evaluation.
+- Security monitoring.
+- Controlled attack simulation environments.
+
+Treat this project as research and development unless a different status is verified.
+
+Do not invent detection accuracy, commercial deployments, enterprise customers or security certifications.
+
+## 8. Project Classification and Status
+
+Support the following project classifications:
+
+- Internal Product.
+- Client Engagement.
+- Engineering Project.
+- Research & Development.
+- Technology Prototype.
+- Technology Adaptation.
+
+Support implementation statuses:
+
+- Concept.
+- Research.
+- Prototype.
+- In Development.
+- Beta.
+- Implemented.
+- Production Deployed.
+- Archived.
+
+Support independent publication statuses:
+
+- Draft.
+- In Review.
+- Approved.
+- Published.
+- Archived.
+
+Implementation status and publication status must remain separate.
+
+For example, a prototype may be approved for public presentation while still being accurately labelled as a prototype.
+
+A production-deployed project may remain private.
+
+Do not automatically infer commercial success from production deployment.
+
+## 9. Public Information Architecture
+
+Implement:
+
+```text
+/our-work
+/our-work/[slug]
+/case-studies
+/case-studies/[slug]
+/products
+/products/[slug]
+/industries
+/industries/government-public-sector
+/industries/international-development
+/industries/financial-services
+/industries/education
+/industries/healthcare
+/industries/retail-commerce
+/industries/transport-logistics
+```
+
+Avoid duplicate public content across project, product and case study routes.
+
+Define a canonical route strategy.
+
+If a project has a detailed case study, the project listing should link to the canonical case study or a genuinely distinct project overview.
+
+Do not generate multiple nearly identical indexable pages.
+
+Only expose published content.
+
+Draft records must return 404 through public routes and APIs.
+
+Do not expose private content through sitemap entries, metadata or Open Graph images.
+
+## 10. Our Work Landing Page
+
+Route:
+
+`/our-work`
+
+Suggested headline:
+
+**Engineering technology in practice.**
+
+Supporting copy:
+
+Explore the products, engineering initiatives and technical solutions that demonstrate our approach to software development, cloud infrastructure and digital innovation.
+
+The page should contain:
+
+### Hero
+
+A professional editorial introduction.
+
+Use actual project imagery where available.
+
+Do not use unrelated stock photography as evidence of engineering work.
+
+### Featured Work
+
+Present approved featured projects using large editorial layouts.
+
+Each project should display:
+
+- Project name.
+- Project classification.
+- Short description.
+- Relevant capabilities.
+- Implementation status.
+- Approved project image.
+- Link to detailed content.
+
+### Portfolio Directory
+
+Support filtering by:
+
+- Service category.
+- Industry.
+- Project classification.
+- Technology.
+- Implementation status, where useful.
+
+Include search by project title and approved description.
+
+Filters should be accessible, responsive and reflected in shareable URL parameters where appropriate.
+
+Do not build an unnecessarily complex filtering interface for a small portfolio.
+
+### Empty States
+
+If no projects are approved:
+
+- Do not fabricate projects.
+- Do not publish a misleading empty portfolio.
+- Keep the page unpublished or noindexed until meaningful content is available.
+
+Provide an administrative preview for reviewing draft layouts.
+
+### Final CTA
+
+Invite organisations to discuss similar engineering requirements.
+
+## 11. Portfolio Visual Design
+
+The portfolio must feel like an editorial engineering showcase.
+
+Use:
+
+- Large product screenshots.
+- Carefully composed device mockups.
+- Real application interfaces.
+- Professional typography.
+- Clear project metadata.
+- Alternating editorial layouts.
+- Generous whitespace.
+- Restrained borders.
+- Consistent image aspect ratios.
+- Accessible project filters.
+
+Avoid:
+
+- Identical small project cards.
+- Generic stock images representing completed projects.
+- Decorative technology logos without context.
+- Excessive badges.
+- Fake dashboard screenshots.
+- Artificial performance counters.
+- Gradients.
+- Glassmorphism.
+- Excessive animation.
+
+Do not introduce a separate visual identity that conflicts with the Sprint 2 website.
+
+## 12. Case Studies Landing Page
+
+Route:
+
+`/case-studies`
+
+Suggested headline:
+
+**A closer look at our engineering work.**
+
+Present approved technical case studies.
+
+Each entry should communicate:
+
+- Project name.
+- Project type.
+- Challenge addressed.
+- Engineering approach.
+- Demonstrated capabilities.
+- Implementation status.
+
+Provide appropriate filtering by service and industry.
+
+Use a featured case study layout where approved content is available.
+
+Do not present case studies as client success stories unless they are verified client engagements.
+
+## 13. Detailed Case Study Template
+
+Route:
+
+`/case-studies/[slug]`
+
+Create a reusable, professionally designed technical case study template.
+
+### Section 1: Case Study Hero
+
+Include:
+
+- Project title.
+- Project classification.
+- Concise summary.
+- Relevant service category.
+- Verified implementation status.
+- Approved project visual.
+
+### Section 2: Project Facts
+
+Display verified information only:
+
+- Project type.
+- Industry or intended industry.
+- Whizzonby's role.
+- Technologies.
+- Delivery status.
+- Project duration, if verified.
+- Client identity, if disclosure is permitted.
+
+Omit missing information.
+
+### Section 3: Project Overview
+
+Explain the project's purpose and context.
+
+### Section 4: The Challenge
+
+Describe the actual business or technical problem addressed.
+
+### Section 5: Engineering Objectives
+
+Explain the intended technical and business objectives.
+
+Distinguish objectives from achieved outcomes.
+
+### Section 6: Technical Solution
+
+Explain the implemented solution.
+
+Include relevant application features, engineering decisions and integrations.
+
+### Section 7: Architecture and Implementation
+
+Present actual architecture where verified.
+
+Potential content:
+
+- Frontend architecture.
+- Backend architecture.
+- Database design.
+- API integrations.
+- Infrastructure.
+- Security architecture.
+- Application deployment.
+- Operational workflows.
+
+Use professional architecture diagrams where available.
+
+### Section 8: Technologies
+
+Explain why technologies were selected where that information is available.
+
+Do not simply display an excessive wall of technology logos.
+
+### Section 9: Engineering Considerations
+
+Discuss relevant challenges and decisions:
+
+- Scalability.
+- Maintainability.
+- Security.
+- Accessibility.
+- Reliability.
+- Data management.
+- Integration.
+- Deployment.
+- Operational support.
+
+Only describe measures actually implemented or clearly label proposed measures.
+
+### Section 10: Product Screenshots
+
+Display approved screenshots and product visuals.
+
+Support:
+
+- Image galleries.
+- Captions.
+- Accessible image enlargement.
+- Desktop and mobile screenshots.
+- Architecture diagrams.
+
+### Section 11: Implementation Status
+
+Clearly explain what has been built, what is operational and what remains under development.
+
+### Section 12: Outcomes and Demonstrated Capabilities
+
+Use verified qualitative outcomes where numerical evidence is unavailable.
+
+Acceptable example:
+
+The implementation demonstrates experience in building integrated application workflows, backend services and relational data models.
+
+Unacceptable example:
+
+The solution increased customer productivity by 70%.
+
+Unless the figure is supported by approved evidence.
+
+### Section 13: Related Services
+
+Link to relevant published service pages.
+
+### Section 14: Related Projects
+
+Display relevant approved projects.
+
+### Section 15: Conversion CTA
+
+Suggested heading:
+
+**Have a similar technology challenge?**
+
+Link to the existing enquiry form with validated project and service context.
+
+## 14. Architecture Diagram Support
+
+Introduce a controlled method for presenting technical architecture diagrams.
+
+Support:
+
+- Approved SVG diagrams generated from trusted sources.
+- Optimised PNG or WebP diagrams.
+- Accessible text descriptions.
+- Diagram titles.
+- Captions.
+- Version information where appropriate.
+
+Do not allow unrestricted executable SVG or arbitrary JavaScript uploads.
+
+If Mermaid is used, render approved diagrams through a secure build or server-side process.
+
+Do not execute untrusted diagram content in the public browser.
+
+Diagrams must not disclose:
+
+- Production IP addresses.
+- Internal hostnames.
+- Credentials.
+- API secrets.
+- Sensitive security configurations.
+- Private infrastructure identifiers.
+- Customer information.
+
+If an actual architecture diagram is unavailable, keep the diagram unpublished.
+
+Do not generate fictional diagrams and present them as implemented systems.
+
+## 15. Products Landing Page
+
+Route:
+
+`/products`
+
+Create a dedicated product showcase for approved products that Whizzonby owns, operates or is authorised to present.
+
+Suggested headline:
+
+**Technology products built around real challenges.**
+
+Each product should support:
+
+- Product name.
+- Product logo.
+- Product category.
+- Description.
+- Intended audience.
+- Actual implementation status.
+- Approved screenshots.
+- Verified product website.
+- Verified App Store link.
+- Verified Google Play link.
+- Related case study.
+
+Do not display install, purchase or visit buttons for unverified destinations.
+
+Do not imply that research projects are commercially available.
+
+Where a product is still under development, clearly communicate that status.
+
+## 16. Individual Product Pages
+
+Route:
+
+`/products/[slug]`
+
+Include:
+
+- Product hero.
+- Product overview.
+- Problem addressed.
+- Intended audience.
+- Verified features.
+- Product screenshots.
+- Supported platforms.
+- Current availability.
+- Engineering highlights.
+- Related case study.
+- Verified external links.
+- Appropriate enquiry CTA.
+
+Do not duplicate the technical case study.
+
+Product pages should focus on what the product does.
+
+Case studies should focus on how the technology was engineered.
+
+## 17. Industry Solutions Overview
+
+Route:
+
+`/industries`
+
+Suggested headline:
+
+**Technology solutions for complex organisational needs.**
+
+Present the following target industries:
+
+1. Government and Public Sector.
+2. International Development and NGOs.
+3. Financial Services.
+4. Education.
+5. Healthcare and Social Impact.
+6. Retail and Commerce.
+7. Transport and Logistics.
+
+Clearly distinguish intended markets from verified previous industry experience.
+
+An industry page may explain relevant capabilities without claiming that Whizzonby has completed projects in that industry.
+
+Use real, appropriately licensed sector photography.
+
+Do not imply that stock photography depicts actual clients.
+
+## 18. Industry Page Template
+
+Each industry page must include:
+
+1. Sector-specific hero.
+2. Introduction.
+3. Common organisational challenges.
+4. Relevant technology opportunities.
+5. Potential solutions.
+6. Relevant Whizzonby services.
+7. Security and data protection considerations.
+8. Delivery approach.
+9. Relevant approved projects, if available.
+10. Frequently asked questions.
+11. Sector-specific enquiry CTA.
+
+Use language such as:
+
+- We can help organisations explore.
+- Our capabilities are relevant to.
+- Potential technology solutions include.
+- We welcome opportunities to support.
+
+Avoid claiming previous sector engagements unless verified.
+
+## 19. Government and Public Sector
+
+Route:
+
+`/industries/government-public-sector`
+
+Discuss technology needs such as:
+
+- Digital public services.
+- Legacy system modernisation.
+- Workflow automation.
+- Accessible web applications.
+- Data management.
+- Systems integration.
+- Secure cloud infrastructure.
+- Reporting systems.
+- Application maintenance.
+
+Discuss accessibility, security, procurement requirements and long-term maintainability.
+
+Do not claim government framework membership, government contract awards or compliance certifications.
+
+Prepare a future connection to the procurement resource centre.
+
+## 20. International Development and NGOs
+
+Route:
+
+`/industries/international-development`
+
+Discuss:
+
+- Programme management systems.
+- Monitoring and evaluation platforms.
+- Data collection.
+- Reporting dashboards.
+- Beneficiary management.
+- Mobile data collection.
+- Workflow automation.
+- Secure information management.
+- Low-bandwidth application design.
+- Multilingual systems where required.
+
+Discuss data protection, safeguarding considerations and appropriate access controls.
+
+Do not claim UN agency partnerships or NGO engagements without evidence.
+
+## 21. Financial Services
+
+Route:
+
+`/industries/financial-services`
+
+Discuss:
+
+- Financial technology applications.
+- Secure APIs.
+- Transaction monitoring.
+- Fraud intelligence.
+- Data analytics.
+- Workflow automation.
+- Customer-facing applications.
+- Cloud security.
+- Systems integration.
+
+Clearly explain that financial technology engagements may involve specific regulatory and security requirements.
+
+Do not claim financial licences, PCI DSS certification, regulatory authorisation or banking partnerships.
+
+## 22. Education
+
+Route:
+
+`/industries/education`
+
+Discuss:
+
+- Student information systems.
+- Learning platforms.
+- Administrative workflow automation.
+- Digital learning tools.
+- Institutional websites.
+- Reporting dashboards.
+- Application integrations.
+- Cloud infrastructure.
+- Accessibility.
+
+Address student data protection and appropriate safeguarding considerations.
+
+Do not claim completed university or school contracts unless verified.
+
+## 23. Healthcare and Social Impact
+
+Route:
+
+`/industries/healthcare`
+
+Discuss:
+
+- Administrative workflow systems.
+- Appointment management.
+- Secure information systems.
+- Reporting and analytics.
+- Patient-facing digital experiences.
+- Application integration.
+- Cloud infrastructure.
+- Accessibility.
+
+Distinguish administrative software from regulated medical devices and clinical decision-making systems.
+
+Do not claim HIPAA compliance, NHS supplier approval, clinical validation or medical device certification.
+
+## 24. Retail and Commerce
+
+Route:
+
+`/industries/retail-commerce`
+
+Discuss:
+
+- E-commerce platforms.
+- Inventory systems.
+- Business management software.
+- Customer management.
+- Sales reporting.
+- Payment integrations.
+- Workflow automation.
+- Mobile applications.
+- Operational dashboards.
+
+Discuss practical solutions for SMEs and established businesses.
+
+Do not claim sales improvements without evidence.
+
+## 25. Transport and Logistics
+
+Route:
+
+`/industries/transport-logistics`
+
+Discuss:
+
+- Transport management systems.
+- Delivery coordination.
+- Mobile applications.
+- Location services.
+- Tracking systems.
+- Dispatch workflows.
+- Fleet management integrations.
+- Operational dashboards.
+- Logistics workflow automation.
+
+Do not imply that Whizzonby operates a commercial transport fleet or logistics network unless verified.
+
+## 26. Database Architecture
+
+Introduce maintainable data models for:
+
+- Projects.
+- Project classifications.
+- Project evidence.
+- Case studies.
+- Products.
+- Industries.
+- Technologies.
+- Project media.
+- Content approval history.
+
+Suggested relational structures:
+
+```text
+projects
+project_service
+project_industry
+project_technology
+project_media
+project_evidence
+case_studies
+products
+industries
+technologies
+content_approvals
+```
+
+Adapt the schema to existing content and media models.
+
+Reuse the existing SEO metadata architecture.
+
+Avoid duplicating fields unnecessarily across projects, products and case studies.
+
+Use:
+
+- Foreign keys.
+- Unique constraints.
+- Indexed slugs.
+- Appropriate publication indexes.
+- Explicit relationship deletion policies.
+- Transactional approval operations.
+- Soft deletion where appropriate.
+- Secure evidence storage.
+- Audit timestamps.
+
+Ensure unpublished relationships cannot leak private content.
+
+Document the implemented schema and ER diagram.
+
+## 27. Project Administration
+
+Add:
+
+**Portfolio → Projects**
+
+Provide:
+
+- Project listing.
+- Search.
+- Classification filters.
+- Implementation status filters.
+- Publication status filters.
+- Featured project management.
+- Project creation.
+- Project editing.
+- Media management.
+- Related services.
+- Related industries.
+- Related technologies.
+- Evidence management.
+- Approval workflow.
+- Private preview.
+- Publication history.
+
+Allow authorised administrators to manage projects without editing source code.
+
+Do not expose approval controls to users without appropriate permissions.
+
+## 28. Case Study Administration
+
+Add:
+
+**Portfolio → Case Studies**
+
+Support:
+
+- Case study title.
+- Slug.
+- Related project.
+- Introduction.
+- Structured content sections.
+- Architecture diagrams.
+- Screenshot galleries.
+- Engineering considerations.
+- Verified outcomes.
+- Related services.
+- SEO metadata.
+- Draft and review workflow.
+- Private preview.
+- Publication.
+
+Reuse existing typed content section infrastructure.
+
+Extend it only where necessary.
+
+Do not implement arbitrary executable HTML or JavaScript.
+
+## 29. Product Administration
+
+Add:
+
+**Portfolio → Products**
+
+Support:
+
+- Product name.
+- Slug.
+- Product logo.
+- Description.
+- Intended audience.
+- Verified features.
+- Product status.
+- Supported platforms.
+- Product website.
+- App Store link.
+- Google Play link.
+- Media gallery.
+- Related project.
+- Related case study.
+- Publication status.
+- SEO metadata.
+
+Validate external URLs.
+
+Restrict URL schemes.
+
+Do not allow unsafe redirects or executable URLs.
+
+## 30. Industry Administration
+
+Add:
+
+**Website Management → Industries**
+
+Support:
+
+- Industry title.
+- Slug.
+- Description.
+- Hero image.
+- Common challenges.
+- Technology opportunities.
+- Potential solutions.
+- Relevant services.
+- Related approved projects.
+- FAQs.
+- CTA configuration.
+- Display order.
+- Publication status.
+- SEO metadata.
+
+Seed the seven industry pages as editable proposed content.
+
+Use capability-oriented language rather than invented sector experience.
+
+## 31. Technology Management
+
+Add:
+
+**Portfolio → Technologies**
+
+Support:
+
+- Technology name.
+- Slug.
+- Category.
+- Short description.
+- Optional approved logo.
+- Official website.
+- Related projects.
+
+Potential categories:
+
+- Programming Languages.
+- Frontend Frameworks.
+- Backend Frameworks.
+- Databases.
+- Cloud Infrastructure.
+- DevOps.
+- Mobile Development.
+- AI and Machine Learning.
+- Security.
+- Integration.
+
+Do not publish technology certifications or partnership status without evidence.
+
+Do not create technology landing pages solely for keyword stuffing.
+
+## 32. Publication and Approval Workflow
+
+Implement:
+
+```text
+Draft → In Review → Approved → Published
+```
+
+Support returning content for revision.
+
+Separate permissions for:
+
+- Creating content.
+- Editing content.
+- Reviewing content.
+- Approving claims.
+- Publishing content.
+- Archiving content.
+- Viewing private evidence.
+
+Enforce required approval conditions server-side.
+
+Do not rely only on disabled buttons or hidden interface controls.
+
+When material claims change:
+
+- Reset the relevant approval.
+- Prevent the changed claims from becoming publicly visible before re-approval.
+- Record the change in the audit history.
+
+Prefer preserving the last approved public version while new revisions are reviewed, where practical.
+
+Otherwise, safely unpublish the changed record and document the chosen behaviour.
+
+Test direct database and API bypass scenarios.
+
+## 33. Secure Draft Preview
+
+Provide authenticated administrative previews for unpublished projects, products and case studies.
+
+Requirements:
+
+- Authorised access only.
+- Expiring preview credentials where necessary.
+- No indexing.
+- No public caching.
+- No exposure through public APIs.
+- No inclusion in sitemaps.
+- No leakage through social metadata.
+- No access after authorisation expires.
+
+Do not make draft previews accessible merely through predictable URLs.
+
+## 34. Public API Requirements
+
+Extend the existing versioned API.
+
+Potential endpoints:
+
+```text
+GET /api/v1/projects
+GET /api/v1/projects/{slug}
+GET /api/v1/case-studies
+GET /api/v1/case-studies/{slug}
+GET /api/v1/products
+GET /api/v1/products/{slug}
+GET /api/v1/industries
+GET /api/v1/industries/{slug}
+```
+
+Support:
+
+- Pagination.
+- Validated filtering.
+- Search.
+- Featured content.
+- Related published content.
+- Consistent response envelopes.
+- Request identifiers.
+- Appropriate caching.
+- Rate limiting.
+
+Public API resources must explicitly allowlist public fields.
+
+Do not expose:
+
+- Private evidence.
+- Internal notes.
+- Reviewer identities.
+- Unapproved claims.
+- Confidential client information.
+- Internal storage paths.
+- Unpublished media.
+- Administrative metadata.
+
+Update the OpenAPI specification.
+
+## 35. Homepage Integration
+
+Implement the previously deferred Engineering Experience section.
+
+Suggested heading:
+
+**Technology in practice.**
+
+Display up to three approved featured projects.
+
+Use a visually distinctive editorial layout.
+
+Each project should include:
+
+- Actual approved image.
+- Project title.
+- Classification.
+- Short description.
+- Relevant capabilities.
+- Link to detailed content.
+
+If no approved projects exist, keep the section unpublished.
+
+Do not display placeholders on the public homepage.
+
+Update the Industries section to link to completed industry pages.
+
+Update relevant navigation and footer links.
+
+Do not redesign the entire Sprint 2 homepage unnecessarily.
+
+## 36. Service Page Integration
+
+Extend existing service pages to display relevant approved case studies and projects.
+
+Examples:
+
+- Software Engineering → WhizzIQ.
+- Mobile Application Development → Udo Wedding or Mobility.
+- Cloud Engineering → Cloud Infrastructure Engineering.
+- Cybersecurity → Sentriq AI, where approved.
+- AI & Data → Remorant, where approved.
+
+These relationships are proposed and must be verified.
+
+Hide related-work sections when no approved projects exist.
+
+Ensure all internal links remain functional.
+
+## 37. Enquiry Context Integration
+
+Extend the existing enquiry workflow to accept optional validated context:
+
+- Related project.
+- Related product.
+- Related case study.
+- Related industry.
+- Related service.
+
+Example:
+
+```text
+/contact?service=software-engineering&project=whizziq
+```
+
+Validate all references server-side.
+
+Do not accept unpublished or unauthorised references.
+
+Show relevant context in:
+
+- Contact form.
+- Administrative enquiry details.
+- Internal notification emails.
+- Future CRM integration.
+
+Do not collect unnecessary personal information.
+
+Preserve existing anti-spam, retention and erasure controls.
+
+## 38. Media and Screenshot Management
+
+Extend the existing media library to support:
+
+- Project screenshots.
+- Product screenshots.
+- Product logos.
+- Architecture diagrams.
+- Desktop images.
+- Mobile images.
+- Gallery ordering.
+- Captions.
+- Alternative text.
+- Publication permissions.
+- Source attribution.
+
+Use actual screenshots.
+
+Do not create fictional interfaces to represent existing products.
+
+Before publishing screenshots, check for:
+
+- Personal information.
+- Customer names.
+- Email addresses.
+- Credentials.
+- API keys.
+- Internal URLs.
+- Financial records.
+- Sensitive operational data.
+
+Redact or exclude sensitive information.
+
+Use responsive image delivery.
+
+Preserve original files privately where appropriate.
+
+## 39. Procurement Readiness
+
+Although the full procurement resource centre belongs to Sprint 4, design case studies so they can later be reused in:
+
+- Capability statements.
+- Supplier profiles.
+- Tender responses.
+- Technical proposals.
+- Procurement document packages.
+- Partnership presentations.
+
+Provide structured fields for:
+
+- Engineering capabilities.
+- Project classification.
+- Verified project summary.
+- Technologies.
+- Implementation status.
+- Approved outcomes.
+- Approved project imagery.
+
+Do not implement the PDF capability statement generator during this sprint.
+
+Document the intended integration.
+
+## 40. SEO Requirements
+
+Implement:
+
+- Unique page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social sharing images.
+- Breadcrumbs.
+- Appropriate structured data.
+- Internal linking.
+- Sitemap integration.
+
+Use structured data types only where semantically appropriate.
+
+Potential types include:
+
+- CreativeWork.
+- Article.
+- SoftwareApplication.
+- Service.
+- BreadcrumbList.
+
+Do not invent ratings, pricing, availability or software download counts.
+
+Prevent duplicate indexing of project and case study content.
+
+Do not index empty portfolio directories.
+
+Filtered URLs should follow a documented canonical and indexing strategy.
+
+## 41. Security Requirements
+
+Preserve all existing security controls.
+
+Add or verify:
+
+- Project and case study authorisation.
+- Evidence access restrictions.
+- Secure publication workflow.
+- Private preview security.
+- Safe media validation.
+- Rich-text sanitisation.
+- External URL validation.
+- API field allowlisting.
+- Cache invalidation.
+- Audit logging.
+- Protection against insecure direct object references.
+- Unpublished content exclusion.
+- Protection against cross-site scripting.
+- Sensitive metadata exclusion.
+
+Do not publish private evidence through public media routes.
+
+Test whether unpublished content can be accessed through direct URLs, search results, related-content endpoints or cached responses.
+
+## 42. Performance Requirements
+
+Run Lighthouse against representative completed pages:
+
+- Homepage.
+- Our Work.
+- Case Studies.
+- Individual case study.
+- Products.
+- Individual product.
+- Industries.
+- Individual industry page.
+
+Only test publicly complete pages for release acceptance.
+
+Private previews may be tested separately.
+
+Targets:
+
+- Lighthouse Performance: 90+.
+- Accessibility: 95+.
+- SEO: 95+.
+- LCP: 2.5 seconds or less.
+- CLS: 0.1 or less.
+- INP: 200 milliseconds or less as a future field target.
+
+Use documented and repeatable test conditions.
+
+Compare Sprint 2 and Sprint 3 mobile performance.
+
+Do not claim production field performance from local laboratory tests.
+
+## 43. Accessibility Requirements
+
+Continue targeting WCAG 2.2 AA.
+
+Test:
+
+- Portfolio filtering.
+- Search.
+- Keyboard navigation.
+- Image galleries.
+- Dialogs.
+- Focus management.
+- Alternative text.
+- Diagram text descriptions.
+- Heading hierarchy.
+- Colour contrast.
+- Form interactions.
+- Responsive layouts.
+- Reduced motion.
+
+Ensure project classifications and statuses are not communicated through colour alone.
+
+Provide meaningful accessible names for product and case study links.
+
+## 44. Testing Requirements
+
+Preserve all existing tests.
+
+Add backend tests covering:
+
+- Project creation.
+- Project classification.
+- Evidence access.
+- Project approval.
+- Publication guards.
+- Approval reset.
+- Unpublished project exclusion.
+- Case study management.
+- Product management.
+- Industry management.
+- Technology relationships.
+- Public filtering.
+- Public search.
+- Pagination.
+- Media access.
+- Private previews.
+- Related content.
+- Enquiry context validation.
+- Cache invalidation.
+- Authorisation matrix.
+- Audit history.
+
+Add frontend tests covering:
+
+- Portfolio rendering.
+- Project filtering.
+- Project search.
+- Empty states.
+- Case study rendering.
+- Product rendering.
+- Industry rendering.
+- Screenshot galleries.
+- Related service links.
+- Contextual enquiries.
+- Responsive layouts.
+- Keyboard accessibility.
+- Unpublished route handling.
+- Broken internal links.
+
+Run:
+
+- Pest.
+- Larastan.
+- Pint.
+- Vitest.
+- TypeScript checking.
+- ESLint.
+- Playwright.
+- Axe.
+- Production build.
+- Dependency vulnerability checks.
+
+Do not disable failing tests to obtain a successful result.
+
+## 45. Required Visual Quality Review
+
+Review every completed page at desktop and mobile sizes.
+
+Evaluate:
+
+- Does the portfolio look credible?
+- Are actual engineering capabilities clearly communicated?
+- Are screenshots presented professionally?
+- Are case studies sufficiently detailed?
+- Is project status clear?
+- Are industry pages genuinely useful?
+- Is the layout visually consistent with Sprint 2?
+- Are sections repetitive?
+- Are images appropriately sized?
+- Are there misleading claims?
+- Are there broken links?
+- Are there empty sections?
+- Is the mobile experience excellent?
+
+Improve weak layouts before marking the sprint complete.
+
+Do not treat functional rendering as sufficient evidence of design quality.
+
+## 46. Sprint Boundaries
+
+Do not implement:
+
+- Full procurement resource centre.
+- Supplier document library.
+- Capability statement PDF generator.
+- Tender opportunity management.
+- Full CRM pipeline.
+- Newsletter campaigns.
+- Advanced marketing automation.
+- Billing.
+- Customer registration.
+- Production deployment.
+
+Maintain the existing roadmap:
+
+- Sprint 4: Procurement and Supplier Resource Centre.
+- Sprint 5: Administration and Business Development CRM.
+- Sprint 6: Marketing, Insights, Analytics and SEO.
+- Sprint 7: Security, Accessibility and Quality Assurance.
+- Sprint 8: Production Deployment and Launch.
+
+Do not silently change the roadmap.
+
+## 47. Acceptance Criteria
+
+Sprint 3 is complete when:
+
+- Sprint 1 and Sprint 2 functionality remains operational.
+- Portfolio management is implemented.
+- Project classification and implementation statuses work.
+- Evidence records are private.
+- Approval and publication controls work.
+- Material changes trigger appropriate re-review.
+- Our Work page is implemented.
+- Case study directory is implemented.
+- Detailed case study template is implemented.
+- Product directory and detail templates are implemented.
+- Seven industry pages are implemented.
+- Portfolio filtering and search work.
+- Related services and projects work.
+- Contextual enquiries work.
+- Private previews are secure.
+- Public APIs exclude unpublished content.
+- Media management supports project visuals.
+- Architecture diagram support is implemented.
+- Homepage integration is implemented.
+- SEO metadata is implemented.
+- Navigation contains no broken links.
+- Accessibility testing is performed.
+- Mobile performance is measured and optimised.
+- Automated tests are executed.
+- Production builds succeed.
+- No fabricated claims are published.
+- The live website remains unchanged.
+
+If no project has received owner approval, report the portfolio functionality as implemented and tested with private development fixtures, but public portfolio content as blocked pending verification.
+
+Do not describe the public portfolio as fully launched when no approved projects are available.
+
+## 48. Required Documentation
+
+Create or update:
+
+- README.md.
+- docs/architecture/DATABASE_ARCHITECTURE.md.
+- docs/architecture/ARCHITECTURE_DECISIONS.md.
+- docs/architecture/MODULE_BOUNDARIES.md.
+- docs/api/OPENAPI.yaml.
+- docs/design/DESIGN_SYSTEM.md.
+- docs/design/INFORMATION_ARCHITECTURE.md.
+- docs/design/ASSET_REGISTER.md.
+- docs/security/SECURITY_BASELINE.md.
+- docs/security/THREAT_MODEL.md.
+- docs/security/ACCESS_CONTROL.md.
+- docs/content/PORTFOLIO_GUIDELINES.md.
+- docs/content/PROJECT_VERIFICATION_CHECKLIST.md.
+- docs/content/CASE_STUDY_GUIDELINES.md.
+- docs/content/INDUSTRY_CONTENT_GUIDELINES.md.
+- docs/deployment/LOCAL_DEVELOPMENT.md.
+- SPRINT_3_REPORT.md.
+
+Create a separate business review document:
+
+`docs/content/PORTFOLIO_APPROVAL_REGISTER.md`
+
+For each candidate project, identify:
+
+- Information already available.
+- Information requiring verification.
+- Missing screenshots.
+- Missing technical evidence.
+- Ownership questions.
+- Publication permission requirements.
+- Proposed public description.
+- Current approval status.
+
+This register should make it easy for the company owner to approve projects without reviewing source code.
+
+## 49. Required Screenshots
+
+Capture actual browser screenshots of:
+
+### Public Website
+
+- Updated homepage.
+- Our Work page.
+- Portfolio filtering.
+- Case studies directory.
+- Detailed case study.
+- Architecture diagram presentation.
+- Product directory.
+- Individual product.
+- Industries overview.
+- Government and Public Sector page.
+- International Development page.
+- Financial Services page.
+- Transport and Logistics page.
+- Contextual enquiry form.
+
+### Mobile
+
+- Portfolio page.
+- Case study page.
+- Product page.
+- Industry page.
+- Image gallery.
+- Filtering interface.
+
+### Administration
+
+- Projects list.
+- Project editor.
+- Project evidence management.
+- Approval workflow.
+- Case study editor.
+- Product editor.
+- Industry editor.
+- Technology management.
+- Media gallery management.
+- Private preview.
+
+Use clearly labelled development fixtures when approved content is unavailable.
+
+Do not represent fixture screenshots as real project evidence.
+
+Redact sensitive information.
+
+Store captures in:
+
+`docs/screenshots/sprint-3/`
+
+## 50. Sprint 3 Implementation Report
+
+Create:
+
+`SPRINT_3_REPORT.md`
+
+Include:
+
+1. Executive summary.
+2. Sprint 2 remediation results.
+3. Architecture changes.
+4. Database changes.
+5. Project management implementation.
+6. Evidence and verification workflow.
+7. Publication safeguards.
+8. Portfolio implementation.
+9. Case study implementation.
+10. Product implementation.
+11. Industry pages.
+12. Media and architecture diagrams.
+13. Homepage integration.
+14. Enquiry context integration.
+15. Administration improvements.
+16. API endpoints.
+17. SEO implementation.
+18. Security improvements.
+19. Accessibility results.
+20. Mobile performance comparison.
+21. Automated test results.
+22. Actual screenshots.
+23. Project verification status.
+24. Known issues.
+25. Deferred functionality.
+26. Outstanding owner decisions.
+27. Sprint 4 readiness.
+
+Distinguish:
+
+- Implemented and verified.
+- Implemented but not fully verified.
+- Partially implemented.
+- Deferred.
+- Blocked.
+
+Do not conceal limitations.
+
+## 51. Final Execution Instructions
+
+Begin by reviewing the Sprint 2 implementation.
+
+Prepare a concise implementation plan.
+
+Address outstanding remediation items where safely possible.
+
+Implement Sprint 3 systematically.
+
+Prioritise a credible engineering portfolio, secure publication controls and excellent visual presentation.
+
+Create private draft records for the proposed projects.
+
+Do not automatically publish those projects.
+
+Do not invent missing project details.
+
+Continue development using clearly labelled private fixtures when business verification is outstanding.
+
+Request approval before:
+
+- Publishing project claims.
+- Disclosing client identities.
+- Publishing confidential screenshots.
+- Changing production infrastructure.
+- Performing destructive machine configuration changes.
+- Provisioning paid resources.
+- Publishing source code externally.
+- Making irreversible changes.
+
+Do not ask unnecessary questions about minor implementation details.
+
+Do not deploy to production.
+
+Do not proceed automatically to Sprint 4.
+
+Complete Sprint 3, run the relevant tests, capture screenshots, create the portfolio approval register and generate SPRINT_3_REPORT.md.
+
+Wait for further instructions.
+
+**Begin Sprint 3 now.**

@@ -1,98 +1,192 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
-import { ServiceCard } from "@/components/content"
-import { Container, Grid, Section, SectionHeading, Stack } from "@/components/layout"
-import { Message } from "@/components/system"
+import { AccentRule, ConversionBand, DirectoryList, Eyebrow, Photograph, PrincipleList, StageTimeline } from "@/components/editorial"
+import { Container, Section } from "@/components/layout"
 import { Button } from "@/components/ui/button"
-import { pageMetadata } from "@/lib/seo"
+import { deliveryStages, engineeringPrinciples, positioning, sectors } from "@/lib/content/site"
+import { env } from "@/lib/env"
+import { photos } from "@/lib/images"
+import { jsonLdScript, organizationJsonLd, pageMetadata } from "@/lib/seo"
+import { brandName, getServices, getSiteSettings } from "@/lib/site-data"
 
 /*
- * DEVELOPMENT HOMEPAGE PREVIEW (Sprint 1).
- *
- * This exercises the design system with the hero copy proposed in the specification. The full
- * homepage (12 sections, photography, verified content) is Sprint 2. It deliberately contains:
- *   - no client names, logos, statistics, testimonials, certifications or awards
- *   - no links to routes that don't exist yet (CTAs point to anchors on this page)
- * It is always noindex until Sprint 2 marks the route "live".
+ * Homepage (Sprint 2 §12). Sections omitted on purpose:
+ *  - "Technology in practice" (engineering projects): no verified project facts or imagery yet.
+ *    The CaseStudyCard component is ready for Sprint 3.
+ *  - Insights: no approved articles yet (§12, Section 9).
  */
 export const metadata: Metadata = pageMetadata({
   title: "Technology Consulting & Engineering",
-  description: "We design, build, secure and operate digital solutions that help organisations modernise their operations, improve service delivery and achieve sustainable growth.",
+  description: "Whizzonby designs, builds, secures and operates digital solutions: software engineering, cloud and DevOps, cybersecurity, AI and data, and digital transformation.",
   path: "/",
-  noindex: true,
 })
 
-const capabilities = [
-  { title: "Software Engineering", summary: "Custom applications, platforms and APIs designed for maintainability and long-term ownership." },
-  { title: "Web & Mobile Applications", summary: "Accessible, performant web and mobile products built around the needs of their users." },
-  { title: "Cloud & DevOps", summary: "Cloud infrastructure, automation and delivery pipelines that make releases routine." },
-  { title: "Cybersecurity", summary: "Secure-by-design engineering, security reviews and practical hardening of existing systems." },
-  { title: "AI & Data", summary: "Data engineering and applied AI, grounded in clear use cases and responsible practice." },
-  { title: "Digital Transformation", summary: "Modernising services and operations, from discovery through to delivery and support." },
-]
+export default async function HomePage() {
+  const [services, settings] = await Promise.all([getServices(), getSiteSettings()])
+  const brand = brandName(settings)
+  const org = organizationJsonLd(settings)
+  const website = { "@context": "https://schema.org", "@type": "WebSite", name: brand, url: env.siteUrl, inLanguage: "en-GB" }
 
-export default function HomePreviewPage() {
   return (
     <>
-      <div className="border-b border-warning bg-warning-surface">
-        <Container className="py-3">
-          <p className="type-small text-warning">
-            <strong>Development preview.</strong> This page shows the Sprint 1 design system. The homepage content is still to be written and reviewed (Sprint 2), and this page isn&apos;t indexed by search engines.
-          </p>
-        </Container>
-      </div>
-
-      {/* Editorial hero: a measured headline, not a viewport-filling one. */}
-      <Section spacing="spacious" aria-labelledby="hero-title">
-        <Container className="grid gap-12 lg:grid-cols-12">
-          <Stack gap="lg" className="lg:col-span-8">
-            <p className="type-eyebrow text-teal">Technology Consulting &amp; Engineering</p>
-            <h1 id="hero-title" className="type-display max-w-[18ch]">Technology that solves complex challenges.</h1>
-            <p className="type-lead max-w-2xl text-muted-foreground">
-              We design, build, secure and operate digital solutions that help organisations modernise their operations, improve service delivery and achieve sustainable growth.
-            </p>
+      {/* 1. Hero */}
+      <section aria-labelledby="hero-title" className="border-b border-border">
+        <Container className="grid gap-10 py-12 md:py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-20">
+          <div className="flex flex-col gap-7 lg:col-span-6">
+            <Eyebrow>{positioning.line}</Eyebrow>
+            <h1 id="hero-title" className="type-display max-w-[16ch]">{positioning.heroTitle}</h1>
+            <AccentRule />
+            <p className="type-lead max-w-xl text-muted-foreground">{positioning.heroIntro}</p>
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg"><a href="#enquiry">Discuss Your Project</a></Button>
-              <Button asChild size="lg" variant="outline"><a href="#capabilities">Explore Our Capabilities</a></Button>
+              <Button asChild size="lg"><Link href="/contact">Discuss Your Project</Link></Button>
+              <Button asChild size="lg" variant="outline"><Link href="/services">Explore Our Capabilities</Link></Button>
             </div>
-          </Stack>
+          </div>
+          <div className="relative lg:col-span-6">
+            <Photograph photo={photos.consultation} priority sizes="(min-width: 1024px) 48vw, 100vw" aspect="aspect-[4/3] lg:aspect-[5/4]" />
+            <span aria-hidden className="absolute -bottom-3 left-6 hidden h-1.5 w-24 bg-violet lg:block" />
+          </div>
         </Container>
-      </Section>
+      </section>
 
-      <Section surface="warm" id="capabilities" aria-labelledby="capabilities-title">
-        <Container>
-          <Stack gap="xl">
-            <SectionHeading
-              id="capabilities-title"
-              eyebrow="Capabilities"
-              title="Engineering across the full delivery lifecycle"
-              intro="An overview of our service areas. Each will have its own detailed page in Sprint 2."
-            />
-            <Grid cols={3}>
-              {capabilities.map((c, i) => <ServiceCard key={c.title} index={i + 1} title={c.title} summary={c.summary} />)}
-            </Grid>
-          </Stack>
-        </Container>
-      </Section>
-
-      <Section surface="navy" id="enquiry" aria-labelledby="enquiry-title">
-        <Container className="grid gap-8 md:grid-cols-12 md:items-end">
-          <Stack gap="sm" className="md:col-span-8">
-            <h2 id="enquiry-title" className="type-h2">Discuss your project</h2>
-            <p className="type-lead text-muted-foreground">
-              The project enquiry form and verified contact details will be added when the contact journey is built. Until then, this band shows the closing call-to-action pattern.
+      {/* 2. Corporate introduction */}
+      <Section aria-labelledby="intro-title">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="flex flex-col gap-5 lg:col-span-5">
+            <Eyebrow>Who we are</Eyebrow>
+            <h2 id="intro-title" className="type-h2">Your technology partner, from strategy to delivery.</h2>
+          </div>
+          <div className="flex flex-col gap-5 type-lead text-muted-foreground lg:col-span-7">
+            <p>
+              Whizzonby brings software engineering, modern cloud infrastructure, security and applied AI together in one team. We help organisations
+              decide what to build, build it properly and keep it running once people depend on it.
             </p>
-          </Stack>
+            <p className="type-body">
+              Our work covers the whole technology lifecycle: understanding the problem, designing an architecture that fits, engineering and testing the
+              solution, deploying it safely and supporting it afterwards. We work remotely with clients across the UK and internationally, and we document
+              what we build so your organisation keeps the knowledge.
+            </p>
+            <div><Link href="/about" className="type-body font-semibold text-blue underline underline-offset-4">More about Whizzonby</Link></div>
+          </div>
         </Container>
       </Section>
 
-      <Section spacing="compact">
-        <Container>
-          <Message tone="info" title="Design system reference">
-            In development, the component library is at <code>/dev/components</code>. It is not available in production builds.
-          </Message>
+      {/* 3. Core capabilities */}
+      <Section surface="warm" aria-labelledby="capabilities-title">
+        <Container className="flex flex-col gap-12">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="flex flex-col gap-4 lg:col-span-7">
+              <Eyebrow>Capabilities</Eyebrow>
+              <h2 id="capabilities-title" className="type-h2">Engineering solutions for a changing world.</h2>
+            </div>
+            <p className="type-body text-muted-foreground lg:col-span-5">
+              Seven service areas that can be engaged on their own or combined. A modernisation project, for example, often brings together software
+              engineering, cloud infrastructure, security and ongoing support.
+            </p>
+          </div>
+          {services.length > 0 ? (
+            <DirectoryList items={services.map((s) => ({ href: `/services/${s.slug}`, title: s.title, summary: s.summary }))} />
+          ) : (
+            <p className="type-body text-muted-foreground">Service information is temporarily unavailable. Please <Link href="/contact" className="underline">contact us</Link>.</p>
+          )}
         </Container>
       </Section>
+
+      {/* 5. Industries (target sectors, not claimed experience) */}
+      <Section surface="navy" aria-labelledby="sectors-title">
+        <Container className="grid gap-12 lg:grid-cols-12">
+          <div className="flex flex-col gap-5 lg:col-span-4">
+            <Eyebrow>Sectors</Eyebrow>
+            <h2 id="sectors-title" className="type-h2">Technology for organisations that make a difference.</h2>
+            <p className="type-body text-muted-foreground">
+              Our services are designed for organisations with demanding requirements around accessibility, security, data protection and accountability.
+            </p>
+          </div>
+          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+            {sectors.map((s) => (
+              <li key={s.title} className="flex flex-col gap-2 border-t border-border pt-5">
+                <h3 className="type-h5">{s.title}</h3>
+                <p className="type-small text-muted-foreground">{s.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+
+      {/* 6. Delivery methodology */}
+      <Section aria-labelledby="method-title">
+        <Container className="flex flex-col gap-12">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="flex flex-col gap-4 lg:col-span-7">
+              <Eyebrow>How we work</Eyebrow>
+              <h2 id="method-title" className="type-h2">A structured approach to technology delivery.</h2>
+            </div>
+            <div className="flex flex-col gap-4 lg:col-span-5">
+              <p className="type-body text-muted-foreground">
+                Every engagement follows the same disciplined stages, scaled to its size and risk, so you always know what is happening and what comes next.
+              </p>
+              <Link href="/our-approach" className="type-body font-semibold text-blue underline underline-offset-4">Read about our approach</Link>
+            </div>
+          </div>
+          <StageTimeline stages={deliveryStages} />
+        </Container>
+      </Section>
+
+      {/* 7. Security and engineering quality */}
+      <Section surface="warm" aria-labelledby="quality-title">
+        <Container className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <Photograph photo={photos.security} sizes="(min-width: 1024px) 30vw, 100vw" aspect="aspect-[4/3] lg:aspect-[3/4]" className="lg:col-span-4" />
+          <div className="flex flex-col gap-8 lg:col-span-8">
+            <div className="flex flex-col gap-4">
+              <Eyebrow>Engineering quality</Eyebrow>
+              <h2 id="quality-title" className="type-h2">Built with security and reliability in mind.</h2>
+              <p className="type-body max-w-2xl text-muted-foreground">
+                Good engineering reduces risk. These principles shape how we design, build and operate systems. No system can be made perfectly secure,
+                so we focus on sensible controls, visibility and the ability to recover.
+              </p>
+            </div>
+            <PrincipleList items={engineeringPrinciples} />
+          </div>
+        </Container>
+      </Section>
+
+      {/* 8. Procurement and partnerships */}
+      <Section aria-labelledby="partners-title">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="flex flex-col gap-5 lg:col-span-6">
+            <Eyebrow>Procurement and partnerships</Eyebrow>
+            <h2 id="partners-title" className="type-h2">A technology delivery partner for ambitious organisations.</h2>
+            <p className="type-body text-muted-foreground">
+              We welcome conversations about public-sector technology projects, international development programmes and collaboration with other
+              technology providers, whether we lead the work or contribute specialist engineering to a wider team.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button asChild variant="secondary"><Link href="/partnerships">Partnership opportunities</Link></Button>
+              <Button asChild variant="outline"><Link href="/contact?category=procurement">Procurement enquiries</Link></Button>
+            </div>
+          </div>
+          <ul className="flex flex-col lg:col-span-6">
+            {["Public-sector technology projects", "International development programmes", "Subcontracting and specialist engineering", "Systems integration", "Consortium collaboration"].map((t) => (
+              <li key={t} className="flex items-center justify-between gap-4 border-b border-border py-4 type-h6 first:border-t">
+                {t}
+                <span aria-hidden className="h-0.5 w-6 bg-violet" />
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+
+      {/* 10. Final conversion */}
+      <ConversionBand
+        title="Let's build something that makes a difference."
+        body="Tell us about the challenge you are facing. We'll discuss it with you and suggest a sensible next step, whether or not that involves working with us."
+        primary={{ label: "Discuss Your Project", href: "/contact" }}
+        secondary={{ label: "Explore Partnership Opportunities", href: "/partnerships" }}
+      />
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(website) }} />
+      {org ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(org) }} /> : null}
     </>
   )
 }

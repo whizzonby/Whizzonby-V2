@@ -47,6 +47,16 @@ return [
             'report' => false,
         ],
 
+        // Website images uploaded through the admin media library. NOT web-accessible:
+        // files are served by MediaController, and only while the asset is public.
+        'website_media' => [
+            'driver' => 'local',
+            'root' => storage_path('app/website-media'),
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

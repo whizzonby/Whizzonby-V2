@@ -2,7 +2,7 @@
 
 Source of truth: `App\Modules\Identity\Permission` (permissions) and `App\Modules\Identity\Role` (built-in roles and their default permissions). Synced to the database by `RolesAndPermissionsSeeder` (safe to re-run).
 
-## Permissions that exist (Sprint 1)
+## Permissions that exist (Sprints 1–2)
 
 Only permissions for implemented features are defined.
 
@@ -16,6 +16,11 @@ Only permissions for implemented features are defined.
 | `navigation.view` / `navigation.manage` | Header and footer navigation |
 | `pages.view` / `pages.create` / `pages.update` / `pages.publish` / `pages.delete` | Page records |
 | `audit_logs.view` | Read the audit trail |
+| `services.view` / `services.manage` | Service pages (Sprint 2) |
+| `media.view` / `media.manage` | Media library (Sprint 2) |
+| `enquiries.view` | Read enquiries, **including personal data** (Sprint 2) |
+| `enquiries.update` | Change status, assign, add internal notes (Sprint 2) |
+| `enquiries.delete` | Erase an enquiry's personal data (data-subject requests) (Sprint 2) |
 
 ## Role matrix
 
@@ -36,8 +41,14 @@ Only permissions for implemented features are defined.
 | pages.create/update/publish | ✔ | ✔ | ✔ | | | | |
 | pages.delete | ✔ | ✔ | | | | | |
 | audit_logs.view | ✔ | ✔ | | | | | |
+| services.view | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| services.manage | ✔ | ✔ | ✔ | | | | |
+| media.view | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| media.manage | ✔ | ✔ | ✔ | | | | |
+| enquiries.view/update | ✔ | ✔ | | ✔ | ✔ | | |
+| enquiries.delete | ✔ | ✔ | | | | | |
 
-Business Development, Procurement and Marketing Managers are read-only until their modules exist. Each future module adds its permissions and grants them in `Role::defaultPermissions()`.
+Enquiries contain personal data, so they are granted only to roles that handle them (Business Development and Procurement Managers); Content and Marketing Managers and Viewers can't see them. Marketing Managers remain read-only until their module exists. `RolesAndPermissionsSeeder` grants newly introduced permissions to existing built-in roles without removing customisations. Each future module adds its permissions and grants them in `Role::defaultPermissions()`.
 
 ## Structural rules (apply to everyone, including Super Administrators)
 

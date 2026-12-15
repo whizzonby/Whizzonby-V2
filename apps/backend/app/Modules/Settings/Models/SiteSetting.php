@@ -6,6 +6,7 @@ use App\Modules\Audit\Concerns\Auditable;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Permission;
 use App\Modules\Settings\SettingsRegistry;
+use App\Modules\Settings\SettingStatus;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -21,6 +22,7 @@ use Illuminate\Support\Carbon;
  * @property bool $is_verified
  * @property ?Carbon $verified_at
  * @property ?int $verified_by
+ * @property ?Carbon $verification_reset_at
  */
 class SiteSetting extends Model
 {
@@ -35,6 +37,7 @@ class SiteSetting extends Model
             'is_public' => 'boolean',
             'is_verified' => 'boolean',
             'verified_at' => 'datetime',
+            'verification_reset_at' => 'datetime',
         ];
     }
 
@@ -49,14 +52,21 @@ class SiteSetting extends Model
                 throw new AuthorizationException('You are not permitted to verify or publish company information.');
             }
 
-            // A changed value has to be verified again before it can be published.
-            if ($s->exists && $s->isDirty('value') && ! $s->isDirty('is_verified')) {
+            // A changed value can never be verified in the same save that changes it: it must
+            // be reviewed and verified as a separate, deliberate step (Sprint 2 §3.5).
+            if ($s->exists && $s->isDirty('value')) {
+                if ($s->getOriginal('is_verified')) {
+                    $s->verification_reset_at = now();
+                }
                 $s->is_verified = false;
             }
 
             if ($s->isDirty('is_verified')) {
                 $s->verified_at = $s->is_verified ? now() : null;
                 $s->verified_by = $s->is_verified ? auth()->id() : null;
+                if ($s->is_verified) {
+                    $s->verification_reset_at = null;
+                }
             }
 
             // Keys the registry marks as internal can never be made public.
@@ -76,6 +86,18 @@ class SiteSetting extends Model
     public function verifier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'verified_by');
+    }
+
+    /** Publication status shown to administrators next to each setting. */
+    public function status(): SettingStatus
+    {
+        return match (true) {
+            blank($this->value) => SettingStatus::NotSet,
+            $this->isPublished() => SettingStatus::Published,
+            $this->is_verified => SettingsRegistry::isPublishable($this->group, $this->key) ? SettingStatus::VerifiedNotPublic : SettingStatus::VerifiedInternal,
+            $this->verification_reset_at !== null => SettingStatus::NeedsReverification,
+            default => SettingStatus::Unverified,
+        };
     }
 
     public function isPublished(): bool

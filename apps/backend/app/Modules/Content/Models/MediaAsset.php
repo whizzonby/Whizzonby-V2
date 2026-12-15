@@ -9,13 +9,26 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
- * Metadata for a stored file. Sprint 1 has no upload UI; the media library comes in a later sprint.
- * Private assets are only served through temporaryUrl(), never through a public bucket.
+ * A stored file and its licensing record. Website images are uploaded through MediaUploader
+ * and served by MediaController only while `visibility` is public. Private assets are never
+ * served publicly (signed temporary URLs only, after an authorisation check).
  *
+ * @property int $id
  * @property string $uuid
  * @property string $disk
  * @property string $path
+ * @property ?string $original_filename
+ * @property string $mime_type
+ * @property int $size_bytes
+ * @property ?int $width
+ * @property ?int $height
+ * @property ?string $alt_text
+ * @property ?string $caption
  * @property string $visibility
+ * @property ?string $source_url
+ * @property ?string $creator
+ * @property ?string $licence
+ * @property ?string $licence_url
  */
 class MediaAsset extends Model
 {
@@ -25,11 +38,22 @@ class MediaAsset extends Model
 
     public const VISIBILITY_PRIVATE = 'private';
 
-    protected $guarded = ['id', 'uuid'];
+    protected $guarded = ['id'];
 
     protected static function booted(): void
     {
         static::creating(fn (MediaAsset $m) => $m->uuid ??= (string) Str::uuid());
+    }
+
+    protected function casts(): array
+    {
+        return ['size_bytes' => 'integer', 'width' => 'integer', 'height' => 'integer'];
+    }
+
+    /** Same-origin URL served by MediaController (the frontend proxies /media to the backend). */
+    public function publicUrl(): string
+    {
+        return '/media/'.$this->uuid.'.'.pathinfo($this->path, PATHINFO_EXTENSION);
     }
 
     public function isPrivate(): bool

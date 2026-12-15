@@ -42,12 +42,28 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   output: "standalone",
+  /**
+   * Image optimisation needs sharp's native libvips libraries, which sharp loads at runtime and
+   * file tracing doesn't detect. Without them the standalone server silently serves original,
+   * unoptimised images (found in Sprint 2 Lighthouse testing). Applies to the Linux image too.
+   */
+  outputFileTracingIncludes: {
+    "/*": ["./node_modules/.pnpm/@img+*/node_modules/@img/**/*"],
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
     // Only local images: production images are never hotlinked from photography sites.
     remotePatterns: [],
     formats: ["image/avif", "image/webp"],
+  },
+  /**
+   * Uploaded website images are served by the Laravel media endpoint. Proxying /media keeps
+   * them same-origin in development, matching production, where Nginx routes /media to Laravel.
+   */
+  async rewrites() {
+    const api = (process.env.API_INTERNAL_URL ?? "http://localhost:8000").replace(/\/+$/, "")
+    return [{ source: "/media/:path*", destination: `${api}/media/:path*` }]
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }]

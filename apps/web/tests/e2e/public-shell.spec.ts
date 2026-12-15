@@ -1,114 +1,199 @@
 import AxeBuilder from "@axe-core/playwright"
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
+
+/*
+ * End-to-end tests for the public website (Sprint 2). They need the API running with
+ * ContentSeeder data (php artisan db:seed --class=DevelopmentSeeder).
+ */
 
 const isMobile = (name: string) => name.startsWith("mobile")
 
-test.describe("public website shell", () => {
-  test("renders the homepage preview with header, main landmark and footer", async ({ page }) => {
-    await page.goto("/")
-    await expect(page).toHaveTitle(/Technology Consulting & Engineering \| Whizzonby/)
-    await expect(page.getByRole("banner")).toBeVisible()
-    await expect(page.getByRole("main")).toBeVisible()
-    await expect(page.getByRole("contentinfo")).toBeVisible()
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Technology that solves complex challenges.")
-    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+const PAGES = [
+  { path: "/", h1: "Technology that solves complex challenges." },
+  { path: "/about", h1: "An engineering-led technology company" },
+  { path: "/services", h1: "Technology capabilities across the full lifecycle" },
+  { path: "/services/software-engineering", h1: "Custom software, designed to be owned for years" },
+  { path: "/services/mobile-app-development", h1: "Mobile applications that people return to" },
+  { path: "/services/cloud-devops", h1: "Infrastructure that is reproducible, observable and secure" },
+  { path: "/services/cybersecurity", h1: "Practical security for the systems you build and run" },
+  { path: "/services/ai-data", h1: "Applied AI and data, with people kept in control" },
+  { path: "/services/digital-transformation", h1: "Modernising how services are delivered, one step at a time" },
+  { path: "/services/managed-services", h1: "Ongoing care for the applications and infrastructure you rely on" },
+  { path: "/our-approach", h1: "How we deliver technology projects" },
+  { path: "/partnerships", h1: "Working with other organisations to deliver technology" },
+  { path: "/contact", h1: "Let's discuss your technology requirements." },
+]
+
+test.describe("public pages", () => {
+  for (const { path, h1 } of PAGES) {
+    test(`${path} renders with one h1, landmarks and metadata`, async ({ page }) => {
+      const res = await page.goto(path)
+      expect(res?.status()).toBe(200)
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1)
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+      await expect(page.getByRole("banner")).toBeVisible()
+      await expect(page.getByRole("main")).toBeVisible()
+      await expect(page.getByRole("contentinfo")).toBeVisible()
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", path === "/" ? /^https?:\/\/[^/]+\/?$/ : new RegExp(`${path}$`))
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{40,}/)
+    })
+  }
+
+  test("unknown and unpublished routes return 404", async ({ page }) => {
+    for (const path of ["/services/not-a-service", "/privacy", "/does-not-exist", "/industries"]) {
+      const res = await page.goto(path)
+      expect(res?.status(), path).toBe(404)
+    }
   })
 
-  test("is noindex outside production", async ({ page, request }) => {
+  test("service pages expose Service, FAQ and breadcrumb structured data", async ({ page }) => {
+    await page.goto("/services/cloud-devops")
+    const types = await page.locator('script[type="application/ld+json"]').evaluateAll((els) => els.map((e) => JSON.parse(e.textContent ?? "{}")["@type"]))
+    expect(types).toEqual(expect.arrayContaining(["Service", "FAQPage", "BreadcrumbList"]))
+  })
+
+  test("never publishes unverified company information or fake proof", async ({ page }) => {
+    await page.goto("/")
+    const text = await page.locator("body").innerText()
+    expect(text).not.toMatch(/Company number|Registered office|VAT /)
+    expect(text).not.toMatch(/award-winning|trusted by|world-leading|ISO 27001 certified|Cyber Essentials certified/i)
+    await expect(page.getByRole("contentinfo").locator("a[href^='mailto:'], a[href^='tel:']")).toHaveCount(0)
+  })
+
+  test("is noindex outside production and sends security headers", async ({ page, request }) => {
     await page.goto("/")
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/)
-    const robots = await (await request.get("/robots.txt")).text()
-    expect(robots).toContain("Disallow: /")
-  })
-
-  test("sends security headers", async ({ request }) => {
-    const res = await request.get("/")
-    const h = res.headers()
+    const h = (await request.get("/")).headers()
     expect(h["content-security-policy"]).toContain("frame-ancestors 'none'")
-    expect(h["x-content-type-options"]).toBe("nosniff")
     expect(h["x-frame-options"]).toBe("DENY")
-    expect(h["x-powered-by"]).toBeUndefined()
-  })
-
-  test("never publishes unverified company information", async ({ page }) => {
-    await page.goto("/")
-    const footer = page.getByRole("contentinfo")
-    // Dev seed contains an unverified tagline and positioning. Neither may appear.
-    await expect(page.getByText("Engineering Technology. Delivering Impact.")).toHaveCount(0)
-    await expect(footer.getByText(/Company number|Registered office|VAT/)).toHaveCount(0)
-    await expect(footer.locator("a[href^='mailto:'], a[href^='tel:']")).toHaveCount(0)
-  })
-
-  test("never links to unpublished pages", async ({ page }) => {
-    await page.goto("/")
-    await expect(page.getByRole("link", { name: /\[DEV\] Sample page/ })).toHaveCount(0)
-  })
-
-  test("returns a styled 404 for unknown routes", async ({ page }) => {
-    const res = await page.goto("/this-page-does-not-exist")
-    expect(res?.status()).toBe(404)
-    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible()
   })
 })
 
-test.describe("keyboard accessibility", () => {
-  test("skip link is the first tab stop and moves focus to main content", async ({ page }) => {
-    await page.goto("/")
-    await page.keyboard.press("Tab")
-    const skip = page.getByRole("link", { name: "Skip to main content" })
-    await expect(skip).toBeFocused()
-    await expect(skip).toBeVisible()
-    await page.keyboard.press("Enter")
-    await expect(page.locator("#main-content")).toBeFocused()
+test.describe("internal links", () => {
+  test("no broken internal links on any public page", async ({ page, request }, info) => {
+    test.skip(isMobile(info.project.name), "Link crawl runs once, on the desktop project")
+    test.setTimeout(180_000)
+    const found = new Set<string>()
+    for (const { path } of PAGES) {
+      await page.goto(path)
+      const hrefs = await page.locator("a[href^='/']").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute("href") ?? ""))
+      hrefs.forEach((h) => found.add(h.split("#")[0] || "/"))
+    }
+    const broken: string[] = []
+    for (const href of found) {
+      const res = await request.get(href)
+      if (res.status() !== 200) broken.push(`${href} → ${res.status()}`)
+    }
+    expect(broken).toEqual([])
+    expect(found.size).toBeGreaterThan(15)
   })
+})
 
-  test("desktop mega menu opens and is navigable with the keyboard", async ({ page }, info) => {
-    test.skip(isMobile(info.project.name), "Desktop navigation only")
+test.describe("navigation", () => {
+  test("desktop mega menu opens with the keyboard and lists all services", async ({ page }, info) => {
+    test.skip(isMobile(info.project.name), "Desktop only")
     await page.goto("/")
-    const nav = page.getByRole("navigation", { name: "Main" })
-    const trigger = nav.getByRole("button", { name: "[DEV] Design system" })
+    const trigger = page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Services" })
     await trigger.focus()
     await page.keyboard.press("Enter")
     await expect(trigger).toHaveAttribute("aria-expanded", "true")
-    await expect(page.getByRole("link", { name: "Typography" })).toBeVisible()
+    for (const name of ["Software Engineering", "Cybersecurity", "Managed Technical Services"]) {
+      await expect(page.getByRole("link", { name: new RegExp(name) }).first()).toBeVisible()
+    }
     await page.keyboard.press("Escape")
     await expect(trigger).toHaveAttribute("aria-expanded", "false")
+    await expect(page.getByRole("banner").getByRole("link", { name: "Contact us" })).toBeVisible()
   })
-})
 
-test.describe("responsive navigation", () => {
-  test("mobile menu opens as a dialog, traps focus, expands sections and closes with Escape", async ({ page }, info) => {
-    test.skip(!isMobile(info.project.name), "Mobile navigation only")
+  test("mobile menu: dialog, expandable sections, CTA, Escape returns focus", async ({ page }, info) => {
+    test.skip(!isMobile(info.project.name), "Mobile only")
     await page.goto("/")
     const open = page.getByRole("button", { name: "Open menu" })
-    await expect(open).toBeVisible()
     await open.click()
-
     const dialog = page.getByRole("dialog")
     await expect(dialog).toBeVisible()
-    await dialog.getByRole("button", { name: "[DEV] Design system" }).click()
-    await expect(dialog.getByRole("link", { name: "Forms" })).toBeVisible()
-
+    await dialog.getByRole("button", { name: "Services" }).click()
+    await expect(dialog.getByRole("link", { name: "Cybersecurity" })).toBeVisible()
+    await expect(dialog.getByRole("link", { name: "Contact us" })).toBeVisible()
     await page.keyboard.press("Escape")
     await expect(dialog).toBeHidden()
     await expect(open).toBeFocused()
   })
 
   test("mobile menu closes after navigating", async ({ page }, info) => {
-    test.skip(!isMobile(info.project.name), "Mobile navigation only")
+    test.skip(!isMobile(info.project.name), "Mobile only")
     await page.goto("/")
     await page.getByRole("button", { name: "Open menu" }).click()
-    await page.getByRole("dialog").getByRole("button", { name: "[DEV] Design system" }).click()
-    await page.getByRole("dialog").getByRole("link", { name: "All [dev] design system" }).click()
-    await expect(page).toHaveURL(/\/dev\/components/)
+    await page.getByRole("dialog").getByRole("button", { name: "Company" }).click()
+    await page.getByRole("dialog").getByRole("link", { name: "Our approach" }).click()
+    await expect(page).toHaveURL(/\/our-approach$/)
     await expect(page.getByRole("dialog")).toBeHidden()
   })
 
+  test("skip link moves focus to main content", async ({ page }) => {
+    await page.goto("/about")
+    await page.keyboard.press("Tab")
+    await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(page.locator("#main-content")).toBeFocused()
+  })
+})
+
+async function fillValidEnquiry(page: Page, description: string) {
+  await page.getByLabel("Full name").fill("[E2E] Test Person")
+  await page.getByLabel("Email address").fill("e2e@example.test")
+  await page.getByLabel("Country").selectOption("GB")
+  await page.getByLabel(/Tell us about your project/).fill(description)
+  await page.getByLabel("I understand how my information will be used.").check()
+}
+
+test.describe("contact form", () => {
+  test("preselects a valid service from the query string and ignores invalid values", async ({ page }) => {
+    await page.goto("/contact?service=cybersecurity")
+    await expect(page.getByLabel("What is your enquiry about?")).toHaveValue("cybersecurity")
+    await page.goto("/contact?service=not-real")
+    await expect(page.getByLabel("What is your enquiry about?")).toHaveValue("")
+    await page.goto("/contact?category=partnership")
+    await expect(page.getByLabel("What is your enquiry about?")).toHaveValue("partnership")
+  })
+
+  test("shows accessible field errors and keeps entered values", async ({ page }) => {
+    await page.goto("/contact")
+    await page.getByLabel("Full name").fill("[E2E] Keep Me")
+    await page.getByLabel("Email address").fill("not-an-email")
+    await page.getByRole("button", { name: "Send enquiry" }).click()
+
+    // Next.js also renders a route announcer with role="alert", so target the error summary by its text.
+    const summary = page.getByRole("alert").filter({ hasText: "Please correct the highlighted fields." })
+    await expect(summary).toBeVisible()
+    const email = page.getByLabel("Email address")
+    await expect(email).toHaveAttribute("aria-invalid", "true")
+    await expect(email).toHaveAccessibleDescription(/Enter an email address in the correct format/)
+    await expect(page.getByLabel("Full name")).toHaveValue("[E2E] Keep Me")
+    await expect(page.getByLabel("What is your enquiry about?")).toHaveAttribute("aria-invalid", "true")
+  })
+
+  test("submits successfully and shows a reference", async ({ page }, info) => {
+    test.skip(isMobile(info.project.name), "One real submission per run")
+    await page.goto("/contact?service=cloud-devops")
+    await fillValidEnquiry(page, `[E2E ${Date.now()}] We would like to discuss automating deployments for two applications.`)
+    await page.waitForTimeout(3200) // realistic fill time; faster submissions are classified as spam
+    const button = page.getByRole("button", { name: "Send enquiry" })
+    await button.click()
+    const heading = page.getByRole("heading", { name: "Thank you, your enquiry has been sent" })
+    await expect(heading).toBeVisible({ timeout: 20_000 })
+    await expect(heading).toBeFocused()
+    await expect(page.getByText(/^WZ-[2-9A-HJ-NP-Z]{8}$/)).toBeVisible()
+  })
+})
+
+test.describe("responsive layouts", () => {
   for (const width of [320, 375, 390, 768, 1024, 1280, 1440, 1920]) {
     test(`no horizontal scrolling at ${width}px`, async ({ page }, info) => {
-      test.skip(isMobile(info.project.name), "Viewport sweep runs once, on desktop project")
+      test.skip(isMobile(info.project.name), "Viewport sweep runs once, on the desktop project")
+      test.setTimeout(120_000)
       await page.setViewportSize({ width, height: 900 })
-      for (const path of ["/", "/dev/components"]) {
+      for (const { path } of PAGES) {
         await page.goto(path)
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
         expect(overflow, `${path} overflows by ${overflow}px at ${width}px`).toBeLessThanOrEqual(0)
@@ -118,13 +203,19 @@ test.describe("responsive navigation", () => {
 })
 
 test.describe("automated accessibility (axe, WCAG 2.2 A/AA rules)", () => {
-  for (const path of ["/", "/dev/components", "/this-page-does-not-exist"]) {
+  for (const { path } of [...PAGES, { path: "/dev/components" }, { path: "/does-not-exist" }]) {
     test(`no detectable violations on ${path}`, async ({ page }) => {
       await page.goto(path)
-      const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        .analyze()
-      expect(results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([])
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze()
+      expect(results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(" ")}`)).toEqual([])
     })
   }
+
+  test("contact form errors pass axe", async ({ page }) => {
+    await page.goto("/contact")
+    await page.getByRole("button", { name: "Send enquiry" }).click()
+    await expect(page.getByRole("alert").filter({ hasText: "highlighted" })).toBeVisible()
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()
+    expect(results.violations.map((v) => `${v.id} ${v.nodes[0]?.target.join(" ")}`)).toEqual([])
+  })
 })

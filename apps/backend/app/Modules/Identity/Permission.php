@@ -37,6 +37,19 @@ enum Permission: string
 
     case AuditLogsView = 'audit_logs.view';
 
+    // Sprint 2: Services, Media, Enquiries
+    case ServicesView = 'services.view';
+    case ServicesManage = 'services.manage';
+
+    case MediaView = 'media.view';
+    case MediaManage = 'media.manage';
+
+    /** Enquiries contain personal data: only roles that respond to them get these. */
+    case EnquiriesView = 'enquiries.view';
+    case EnquiriesUpdate = 'enquiries.update';
+    /** Erasure of an enquiry (e.g. a data-subject deletion request). */
+    case EnquiriesDelete = 'enquiries.delete';
+
     public function label(): string
     {
         return match ($this) {
@@ -58,6 +71,13 @@ enum Permission: string
             self::PagesPublish => 'Publish and unpublish pages',
             self::PagesDelete => 'Delete pages',
             self::AuditLogsView => 'View audit logs',
+            self::ServicesView => 'View services',
+            self::ServicesManage => 'Create, edit and publish services',
+            self::MediaView => 'View the media library',
+            self::MediaManage => 'Upload and edit media',
+            self::EnquiriesView => 'View enquiries (personal data)',
+            self::EnquiriesUpdate => 'Update, assign and annotate enquiries',
+            self::EnquiriesDelete => 'Erase enquiries',
         };
     }
 

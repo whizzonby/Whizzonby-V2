@@ -17,6 +17,12 @@
   --color-blue: var(--wz-blue);
   --color-blue-700: var(--wz-blue-700);
   --color-teal: var(--wz-teal);
+  /* Brand Violet (from the logo): selective accents only. See DESIGN_SYSTEM.md for permitted uses. */
+  --color-violet: var(--wz-violet);
+  --color-violet-ink: var(--wz-violet-ink);
+  --color-violet-light: var(--wz-violet-light);
+  /* Context-aware accent: violet ink on light surfaces, light violet on navy. */
+  --color-accent-ink: var(--wz-accent-ink);
   --color-warm: var(--wz-warm);
   --color-charcoal: var(--wz-charcoal);
 
@@ -73,6 +79,10 @@
   --wz-blue: #235b80;
   --wz-blue-700: #1b4a69;
   --wz-teal: #176b60;
+  --wz-violet: #7c4dff;        /* decorative accents, large text; 4.81:1 on white, NOT for small text on warm */
+  --wz-violet-ink: #5b2ee0;    /* small accent text: 6.59:1 on warm white */
+  --wz-violet-light: #b9a2ff;  /* accents on navy: 7.24:1 */
+  --wz-accent-ink: var(--wz-violet-ink);
   --wz-warm: #f5f5f0;
   --wz-white: #ffffff;
   --wz-charcoal: #202830;
@@ -116,6 +126,7 @@
   --muted-foreground: #b8c4d1;
   --border: #2b4058;
   --ring: #f2c14e;
+  --wz-accent-ink: var(--wz-violet-light);
   background-color: var(--background);
   color: var(--foreground);
 }

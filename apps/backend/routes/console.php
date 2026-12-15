@@ -13,3 +13,6 @@ Schedule::command('model:prune', ['--model' => [AuditLog::class]])->dailyAt('02:
 
 // Expired password reset tokens.
 Schedule::command('auth:clear-resets')->hourly();
+
+// Enquiry personal-data retention (IP hashes, spam, expired enquiries).
+Schedule::command('enquiries:prune')->dailyAt('03:00')->onOneServer();

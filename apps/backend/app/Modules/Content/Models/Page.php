@@ -3,6 +3,8 @@
 namespace App\Modules\Content\Models;
 
 use App\Modules\Audit\Concerns\Auditable;
+use App\Modules\Content\ContentSections;
+use App\Modules\Content\HtmlSanitizer;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Permission;
 use Database\Factories\PageFactory;
@@ -14,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Validation\ValidationException;
 
 /**
  * A basic CMS page record. Sprint 1 stores pages but doesn't render them on the
@@ -26,6 +29,11 @@ use Illuminate\Support\Carbon;
  * @property ?string $summary
  * @property ?string $body
  * @property string $status
+ * @property string $type
+ * @property ?string $introduction
+ * @property ?array<int, array<string, mixed>> $sections
+ * @property ?int $featured_image_id
+ * @property ?string $legal_review_status
  * @property ?Carbon $published_at
  */
 class Page extends Model
@@ -37,10 +45,30 @@ class Page extends Model
 
     public const STATUS_PUBLISHED = 'published';
 
-    /** Slugs the frontend owns. Pages can't take them, so routes don't collide. */
-    public const RESERVED_SLUGS = ['api', 'admin', 'dev', 'sitemap.xml', 'robots.txt', 'livewire', 'up', '_next'];
+    public const TYPE_STANDARD = 'standard';
 
-    protected $fillable = ['title', 'slug', 'summary', 'body', 'status', 'published_at'];
+    public const TYPE_LEGAL = 'legal';
+
+    public const LEGAL_DRAFT = 'draft';
+
+    public const LEGAL_IN_REVIEW = 'in_review';
+
+    public const LEGAL_APPROVED = 'approved';
+
+    /**
+     * Slugs the frontend owns as coded routes. CMS pages can't take them, so routes don't collide.
+     * Legal slugs (privacy, cookies, terms, accessibility) are deliberately NOT reserved: they are CMS pages.
+     */
+    public const RESERVED_SLUGS = [
+        'api', 'admin', 'dev', 'sitemap.xml', 'robots.txt', 'livewire', 'up', '_next', '.well-known',
+        'about', 'services', 'our-approach', 'partnerships', 'contact', 'industries', 'our-work',
+        'case-studies', 'products', 'procurement', 'insights', 'storage',
+    ];
+
+    protected $fillable = [
+        'title', 'slug', 'type', 'summary', 'introduction', 'body', 'sections', 'featured_image_id',
+        'status', 'published_at', 'legal_review_status', 'legal_reviewed_by', 'legal_reviewed_on',
+    ];
 
     protected static function newFactory(): PageFactory
     {
@@ -49,7 +77,11 @@ class Page extends Model
 
     protected function casts(): array
     {
-        return ['published_at' => 'datetime'];
+        return [
+            'published_at' => 'datetime',
+            'sections' => 'array',
+            'legal_reviewed_on' => 'date',
+        ];
     }
 
     protected static function booted(): void
@@ -64,6 +96,25 @@ class Page extends Model
             $publishingChange = $p->isDirty('status') && ($p->status === self::STATUS_PUBLISHED || $p->getOriginal('status') === self::STATUS_PUBLISHED);
             if ($user !== null && $publishingChange && ! $user->can(Permission::PagesPublish->value)) {
                 throw new AuthorizationException('You are not permitted to publish or unpublish pages.');
+            }
+
+            // Legal notices can't be published until a named reviewer has approved them (§26).
+            if ($p->type === self::TYPE_LEGAL && $p->status === self::STATUS_PUBLISHED
+                && $p->legal_review_status !== self::LEGAL_APPROVED) {
+                throw ValidationException::withMessages([
+                    'status' => 'Legal pages can only be published after their legal review is marked as approved.',
+                ]);
+            }
+            if ($p->type === self::TYPE_LEGAL) {
+                $p->legal_review_status ??= self::LEGAL_DRAFT;
+            }
+
+            // Every write path is validated and sanitised, not just the admin form.
+            if ($p->isDirty('body')) {
+                $p->body = app(HtmlSanitizer::class)->clean($p->body);
+            }
+            if ($p->isDirty('sections')) {
+                $p->sections = app(ContentSections::class)->normalise($p->sections);
             }
 
             $p->updated_by = auth()->id() ?? $p->updated_by;
@@ -87,6 +138,17 @@ class Page extends Model
     public function publicPath(): string
     {
         return '/'.ltrim($this->slug, '/');
+    }
+
+    public function isLegal(): bool
+    {
+        return $this->type === self::TYPE_LEGAL;
+    }
+
+    /** @return BelongsTo<MediaAsset, $this> */
+    public function featuredImage(): BelongsTo
+    {
+        return $this->belongsTo(MediaAsset::class, 'featured_image_id');
     }
 
     /** @return MorphOne<SeoMetadata, $this> */

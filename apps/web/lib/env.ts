@@ -21,6 +21,10 @@ export const env = {
   siteUrl: (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/+$/, ""),
   /** Laravel API base URL as seen from the Next.js server (a container hostname in Docker). */
   apiInternalUrl: (process.env.API_INTERNAL_URL ?? "http://localhost:8000").replace(/\/+$/, ""),
+  /** Shared secret proving to the API that forwarded visitor IPs come from this server. */
+  internalApiToken: process.env.INTERNAL_API_TOKEN ?? "",
+  /** Secret the API presents when asking this server to revalidate cached content. */
+  revalidateSecret: process.env.REVALIDATE_SECRET ?? "",
   /** Must be explicitly true, and SITE_ENV must be production, before search engines are allowed to index. */
   indexable: siteEnv() === "production" && process.env.SITE_INDEXABLE === "true",
 } as const
