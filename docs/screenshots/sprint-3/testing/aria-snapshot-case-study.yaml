@@ -1,0 +1,93 @@
+- main:
+  - region "[DEV FIXTURE] Case study for layout testing":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+        - listitem:
+          - link "Case studies":
+            - /url: /case-studies
+        - listitem: "[DEV FIXTURE] Case study for layout testing"
+    - paragraph: "Project type: Internal Product"
+    - heading "[DEV FIXTURE] Case study for layout testing" [level=1]
+    - paragraph: Development fixture case study. Not a real engagement.
+    - text: "Status: Implemented"
+    - link "Software Engineering":
+      - /url: /services/software-engineering
+  - region "Purpose and context":
+    - complementary "Project facts":
+      - term: Project
+      - definition: "[DEV FIXTURE] Platform project"
+      - term: Project type
+      - definition: Internal Product
+      - term: Industry
+      - definition: Retail & Commerce
+      - term: Whizzonby's role
+      - definition: "Development fixture: no real role."
+      - term: Delivery status
+      - definition: Implemented
+      - term: Technologies
+      - definition:
+        - list "Technologies":
+          - listitem: Next.js
+          - listitem: Laravel
+          - listitem: PostgreSQL
+    - paragraph: Project overview
+    - heading "Purpose and context" [level=2]
+    - paragraph: Development fixture overview.
+  - region "The problem to solve":
+    - paragraph: The challenge
+    - heading "The problem to solve" [level=2]
+    - paragraph: Development fixture challenge.
+    - heading "Engineering objectives" [level=2]
+    - paragraph: What the work set out to achieve. Results are described under outcomes.
+    - list:
+      - listitem: Fixture objective one
+      - listitem: Fixture objective two
+  - region "What was built":
+    - paragraph: Technical solution
+    - heading "What was built" [level=2]
+    - paragraph: Development fixture solution.
+  - region "How it fits together":
+    - paragraph: Architecture and implementation
+    - heading "How it fits together" [level=2]
+    - term: Backend
+    - definition: Development fixture text.
+    - term: Data
+    - definition: Development fixture text.
+  - region "Why these technologies":
+    - paragraph: Technologies
+    - heading "Why these technologies" [level=2]
+    - term: Laravel
+    - definition: Development fixture text.
+  - region "Decisions and trade-offs":
+    - paragraph: Engineering considerations
+    - heading "Decisions and trade-offs" [level=2]
+    - term: Security
+    - definition: Development fixture text.
+    - term: Scalability Proposed, not yet implemented
+    - definition: Development fixture text.
+  - region "Built, operational and in progress":
+    - paragraph: Implementation status
+    - heading "Built, operational and in progress" [level=2]
+    - paragraph: Development fixture status.
+    - paragraph: Outcomes
+    - heading "Demonstrated capabilities" [level=2]
+    - list:
+      - listitem: Development fixture outcome.
+  - region "Related services":
+    - heading "Related services" [level=2]
+    - list:
+      - listitem:
+        - link "Software Engineering How we approach software engineering.":
+          - /url: /services/software-engineering
+          - heading "Software Engineering" [level=3]
+          - paragraph: How we approach software engineering.
+  - region "Have a similar technology challenge?":
+    - heading "Have a similar technology challenge?" [level=2]
+    - paragraph: Tell us what you need to achieve. We'll respond to discuss it and suggest a sensible first step.
+    - link "Discuss your project":
+      - /url: /contact?case_study=dev-fixture-case-study&project=dev-fixture-platform&service=software-engineering
+    - link "More case studies":
+      - /url: /case-studies

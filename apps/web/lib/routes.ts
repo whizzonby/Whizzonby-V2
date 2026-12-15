@@ -7,10 +7,13 @@
  *   - "preview": it renders, but is incomplete. Never linked from public navigation, never in the sitemap.
  *   - "live": complete and reviewed. Can appear in navigation (via the CMS) and the sitemap.
  *   - "cms": rendered from a CMS page. Public, and in the sitemap, only while that page is published.
+ *   - "content": rendered from published API content (Sprint 3 portfolio and industries). The route
+ *     404s, is dropped from navigation and is left out of the sitemap while it has no published
+ *     content; the API sitemap lists it once it does.
  *
  * Changing a route to "live" is a deliberate content decision taken at the end of the sprint that builds it.
  */
-export type RouteStatus = "planned" | "preview" | "live" | "cms"
+export type RouteStatus = "planned" | "preview" | "live" | "cms" | "content"
 
 export interface RouteDef {
   path: string
@@ -36,20 +39,20 @@ export const SITE_ROUTES: RouteDef[] = [
     ],
   },
   {
-    path: "/industries", title: "Industries", status: "planned", sprint: 2,
+    path: "/industries", title: "Industries", status: "content", sprint: 3,
     children: [
-      { path: "/industries/government-public-sector", title: "Government & Public Sector", status: "planned", sprint: 2 },
-      { path: "/industries/international-development", title: "International Development", status: "planned", sprint: 2 },
-      { path: "/industries/financial-services", title: "Financial Services", status: "planned", sprint: 2 },
-      { path: "/industries/education", title: "Education", status: "planned", sprint: 2 },
-      { path: "/industries/healthcare", title: "Healthcare", status: "planned", sprint: 2 },
-      { path: "/industries/retail-commerce", title: "Retail & Commerce", status: "planned", sprint: 2 },
-      { path: "/industries/transport-logistics", title: "Transport & Logistics", status: "planned", sprint: 2 },
+      { path: "/industries/government-public-sector", title: "Government & Public Sector", status: "content", sprint: 3 },
+      { path: "/industries/international-development", title: "International Development", status: "content", sprint: 3 },
+      { path: "/industries/financial-services", title: "Financial Services", status: "content", sprint: 3 },
+      { path: "/industries/education", title: "Education", status: "content", sprint: 3 },
+      { path: "/industries/healthcare", title: "Healthcare", status: "content", sprint: 3 },
+      { path: "/industries/retail-commerce", title: "Retail & Commerce", status: "content", sprint: 3 },
+      { path: "/industries/transport-logistics", title: "Transport & Logistics", status: "content", sprint: 3 },
     ],
   },
-  { path: "/our-work", title: "Our Work", status: "planned", sprint: 3 },
-  { path: "/case-studies", title: "Case Studies", status: "planned", sprint: 3 },
-  { path: "/products", title: "Products", status: "planned", sprint: 3 },
+  { path: "/our-work", title: "Our Work", status: "content", sprint: 3 },
+  { path: "/case-studies", title: "Case Studies", status: "content", sprint: 3 },
+  { path: "/products", title: "Products", status: "content", sprint: 3 },
   { path: "/procurement", title: "Procurement", status: "planned", sprint: 4 },
   { path: "/our-approach", title: "Our Approach", status: "live", sprint: 2 },
   { path: "/partnerships", title: "Partnerships", status: "live", sprint: 2 },

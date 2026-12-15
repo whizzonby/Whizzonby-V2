@@ -29,13 +29,13 @@ export const deliveryStages = [
 
 /** Intended sectors. Phrased as what the work is designed for, not claimed experience. */
 export const sectors = [
-  { title: "Government and public sector", text: "Accessible digital services, case management and legacy modernisation for public bodies and local authorities." },
-  { title: "International development and NGOs", text: "Programme systems, data collection and reporting tools that work across locations and connectivity conditions." },
-  { title: "Financial services", text: "Secure applications, integrations and automation where auditability and data protection matter." },
-  { title: "Education", text: "Platforms and integrations for universities, colleges and training providers." },
-  { title: "Healthcare and social impact", text: "Systems that handle sensitive information carefully and support frontline teams." },
-  { title: "Retail and commerce", text: "Commerce platforms, integrations and operational tooling." },
-  { title: "Transport and logistics", text: "Operational systems, tracking and data pipelines for organisations that move people and goods." },
+  { slug: "government-public-sector", title: "Government and public sector", text: "Accessible digital services, case management and legacy modernisation for public bodies and local authorities." },
+  { slug: "international-development", title: "International development and NGOs", text: "Programme systems, data collection and reporting tools that work across locations and connectivity conditions." },
+  { slug: "financial-services", title: "Financial services", text: "Secure applications, integrations and automation where auditability and data protection matter." },
+  { slug: "education", title: "Education", text: "Platforms and integrations for universities, colleges and training providers." },
+  { slug: "healthcare", title: "Healthcare and social impact", text: "Systems that handle sensitive information carefully and support frontline teams." },
+  { slug: "retail-commerce", title: "Retail and commerce", text: "Commerce platforms, integrations and operational tooling." },
+  { slug: "transport-logistics", title: "Transport and logistics", text: "Operational systems, tracking and data pipelines for organisations that move people and goods." },
 ]
 
 export const engineeringPrinciples = [
@@ -151,6 +151,21 @@ export const servicePresentation: Record<string, { photo: PhotoKey; variant: "sp
   "ai-data": { photo: "dataAnalysis", variant: "split" },
   "digital-transformation": { photo: "transformation", variant: "band" },
   "managed-services": { photo: "infrastructure", variant: "editorial" },
+}
+
+/**
+ * Default photograph per industry page (Sprint 3). Sector-specific licensed photography is an
+ * outstanding item: an image chosen in Website Management → Industries replaces these. The
+ * photos are generic licensed stock and never imply a client, office or engagement.
+ */
+export const industryPresentation: Record<string, PhotoKey> = {
+  "government-public-sector": "transformation",
+  "international-development": "remote",
+  "financial-services": "security",
+  education: "collaboration",
+  healthcare: "consultation",
+  "retail-commerce": "dataAnalysis",
+  "transport-logistics": "mobile",
 }
 
 export function isEnquiryCategory(v: unknown): v is EnquiryCategory {

@@ -62,3 +62,20 @@ The live site (a Laravel "Digital Agency & Creative Portfolio" template, Apache)
 | `/terms-of-service`, `/terms-and-conditions` | `/terms` |
 | `/login`, `/register`, `/forgot-password` | **retire** (410). The new admin is `/admin`, and public registration is not offered. |
 | `/blog-grid-2-col-light.html` | **retire** (template leftover) |
+
+## Sprint 3 status
+
+| Path | Status | Behaviour |
+|---|---|---|
+| `/industries`, `/industries/{7 sectors}` | **content** (published) | Capability-oriented sector pages; related projects appear when published |
+| `/our-work` | **content** (empty: 404) | Featured editorial layouts, filterable directory (service, industry, type, technology, status, search). Filtered URLs: `noindex, follow`, canonical `/our-work` |
+| `/our-work/{slug}` | content | Project overview; **308 to the case study** when one is published |
+| `/case-studies`, `/case-studies/{slug}` | content (empty: 404) | 15-section technical template; canonical page for the work |
+| `/products`, `/products/{slug}` | content (empty: 404) | What a product does; verified links only |
+| `/preview/{token}` | utility | Draft previews: `noindex`, `no-store`, robots Disallow |
+| `/contact?service=&project=&case_study=&product=&industry=` | live | Context shown on the form, validated server-side |
+
+`content` routes are dropped from navigation and the sitemap while they have nothing published (Our Work, Case Studies and Products are hidden today, because every portfolio candidate is still a private draft).
+
+**Header:** Services (mega menu) · Industries (7) · Our Work (Our work, Case studies, Products; appears automatically once something is published) · Company · Contact us.
+**Homepage §4 "Technology in practice"**: up to three featured published projects; not rendered while none exist.

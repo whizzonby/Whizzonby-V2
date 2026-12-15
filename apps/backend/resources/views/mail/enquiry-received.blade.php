@@ -11,7 +11,7 @@
       'Budget' => $e->budget?->label() ?? 'Not provided',
       'Expected start' => $e->expected_start?->format('j F Y') ?? 'Not provided',
       'Received' => $e->created_at->timezone('Europe/London')->format('j F Y, H:i T'),
-  ] as $label => $value)
+  ] + $e->contextLines() as $label => $value)
   <tr>
     <td style="padding:6px 12px 6px 0;color:#4B5663;vertical-align:top;width:140px;">{{ $label }}</td>
     <td style="padding:6px 0;vertical-align:top;">{{ $value }}</td>

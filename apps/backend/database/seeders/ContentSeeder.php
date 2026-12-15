@@ -34,6 +34,9 @@ class ContentSeeder extends Seeder
             $this->legalPages();
             $this->navigation();
         });
+
+        // Sprint 3: technologies, industries, private draft portfolio candidates, navigation.
+        $this->call(PortfolioSeeder::class);
     }
 
     private function services(): void

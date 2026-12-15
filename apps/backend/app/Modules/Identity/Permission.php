@@ -5,8 +5,8 @@ namespace App\Modules\Identity;
 /**
  * The permissions that exist in the platform.
  *
- * Only features implemented in Sprint 1 are listed. Later modules (enquiries, CRM,
- * procurement, portfolio and so on) add their own permissions when they are built.
+ * Only implemented features have permissions. Later modules (CRM, procurement and so on)
+ * add their own permissions when they are built.
  * See docs/security/ACCESS_CONTROL.md.
  */
 enum Permission: string
@@ -50,6 +50,23 @@ enum Permission: string
     /** Erasure of an enquiry (e.g. a data-subject deletion request). */
     case EnquiriesDelete = 'enquiries.delete';
 
+    // Sprint 3: Portfolio (projects, case studies, products, technologies) and industries.
+    // The workflow steps are deliberately separate permissions (spec §32).
+    case PortfolioView = 'portfolio.view';
+    case PortfolioCreate = 'portfolio.create';
+    case PortfolioUpdate = 'portfolio.update';
+    /** Submit for review and return for revision. */
+    case PortfolioReview = 'portfolio.review';
+    /** Approve claims (records the reviewer, date and an approval fingerprint). */
+    case PortfolioApprove = 'portfolio.approve';
+    case PortfolioPublish = 'portfolio.publish';
+    case PortfolioArchive = 'portfolio.archive';
+    /** Private verification evidence (repositories, confirmations, client approvals). */
+    case PortfolioEvidence = 'portfolio.evidence';
+
+    case IndustriesView = 'industries.view';
+    case IndustriesManage = 'industries.manage';
+
     public function label(): string
     {
         return match ($this) {
@@ -78,6 +95,16 @@ enum Permission: string
             self::EnquiriesView => 'View enquiries (personal data)',
             self::EnquiriesUpdate => 'Update, assign and annotate enquiries',
             self::EnquiriesDelete => 'Erase enquiries',
+            self::PortfolioView => 'View projects, case studies, products and technologies',
+            self::PortfolioCreate => 'Create portfolio records',
+            self::PortfolioUpdate => 'Edit portfolio records',
+            self::PortfolioReview => 'Submit portfolio records for review and return them for revision',
+            self::PortfolioApprove => 'Approve portfolio claims',
+            self::PortfolioPublish => 'Publish and unpublish approved portfolio records',
+            self::PortfolioArchive => 'Archive and restore portfolio records',
+            self::PortfolioEvidence => 'View and manage private project evidence',
+            self::IndustriesView => 'View industry pages',
+            self::IndustriesManage => 'Create, edit and publish industry pages',
         };
     }
 

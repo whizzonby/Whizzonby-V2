@@ -52,12 +52,12 @@ class MediaAssetResource extends Resource
         return $schema->columns(2)->components([
             Section::make('Image')->columnSpan(1)->schema([
                 FileUpload::make('file')->label('Image file')
-                    ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'])
                     ->maxSize(MediaUploader::MAX_BYTES / 1024)
                     ->storeFiles(false)
                     ->required(fn (string $operation) => $operation === 'create')
                     ->visible(fn (string $operation) => $operation === 'create')
-                    ->helperText('JPEG, PNG or WebP, up to 8 MB. SVG isn\'t accepted. The image is checked and re-encoded, and camera metadata (including location) is removed.'),
+                    ->helperText('JPEG, PNG or WebP up to 8 MB (checked and re-encoded; camera metadata including location is removed), or an SVG architecture diagram up to 2 MB (rebuilt from an allowlist: scripts, links and embedded content are removed).'),
                 TextInput::make('original_filename')->disabled()->visible(fn (string $operation) => $operation === 'edit'),
                 Radio::make('visibility')->options([
                     MediaAsset::VISIBILITY_PRIVATE => 'Private: not available on the website',
@@ -85,7 +85,7 @@ class MediaAssetResource extends Resource
             ->defaultSort('created_at', 'desc')
             ->columns([
                 ImageColumn::make('preview')->label('')->width(72)->height(48)
-                    ->state(fn (MediaAsset $record) => $record->isPrivate() ? null : url($record->publicUrl())),
+                    ->state(fn (MediaAsset $record) => route('filament.admin.media-preview', ['uuid' => $record->uuid])),
                 TextColumn::make('alt_text')->label('Alternative text')->limit(50)->placeholder('—')->searchable()
                     ->description(fn (MediaAsset $record) => $record->original_filename),
                 TextColumn::make('dimensions')->state(fn (MediaAsset $record) => $record->width.' × '.$record->height),

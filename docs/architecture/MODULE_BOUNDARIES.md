@@ -22,9 +22,7 @@ Backend modules live in `apps/backend/app/Modules/<Module>/` with `Models/`, `Po
 
 | Module (sprint) | New tables | Permissions to add | Admin group | Public surface |
 |---|---|---|---|---|
-| **Services / Industries** (2) | `services`, `industries` (or `pages` with a `type`) | `services.*`, `industries.*` | Website Management | Next.js routes, flipped to `live` in `lib/routes.ts` |
 | **Enquiries** (2) | `enquiries` | `enquiries.view/manage` | Business Development | `POST /api/v1/enquiries` (rate limited, consent captured) |
-| **Portfolio / Case Studies** (3) | `projects`, `case_studies`, `technologies`, pivots | `portfolio.*` | Portfolio | `GET /api/v1/projects…`. `classification` is mandatory (internal product / engineering project / R&D / client engagement), and outcomes need verification flags like settings do. |
 | **Procurement / Documents** (4) | `procurement_documents` (visibility: public, on_request, internal), `document_requests` | `procurement.*`, `documents.*` | Procurement | Signed, expiring URLs from the private S3 disk (`MediaAsset::temporaryUrl()` after a policy check) |
 | **Business Development (CRM)** (5+) | `organisations`, `contacts`, `opportunities` (stages: new, qualified, discovery, proposal prep, submitted, negotiation, won, lost), `follow_ups`, `notes` | `crm.*` | Business Development | none (internal only) |
 | **Marketing / Insights** | `articles`, `newsletter_subscribers` (double opt-in) | `articles.*`, `marketing.*` | Marketing | `GET /api/v1/articles` |
@@ -32,3 +30,13 @@ Backend modules live in `apps/backend/app/Modules/<Module>/` with `Models/`, `Po
 | **SEO** | `redirects` | `seo.*` | SEO | Next.js `redirects()` loaded from the API at build/runtime |
 
 Navigation groups in `AdminPanelProvider` are only registered for implemented features. A future sprint adds its group in the same change that adds its first screen.
+
+## Implemented in Sprints 2–3
+
+| Module | Contents | Admin screens | Public API |
+|---|---|---|---|
+| **Content** (2) | `Service`, `Page` sections, `MediaAsset` uploads, `HtmlSanitizer`, `SvgSanitizer` (3), `MediaUploader`, `PublicContent` | Services, Pages, Navigation, Media library | services, pages, sitemap |
+| **Enquiries** (2) | `Enquiry`, `EnquiryNote`, `EnquiryService` (context links, 3), jobs, mail | Enquiries, dashboard widgets | `POST /api/v1/enquiries` |
+| **Portfolio** (3) | `PortfolioRecord` base (`Project`, `CaseStudy`, `Product`), `ProjectMedia`, `ProjectEvidence`, `Technology`, `Industry`, `ContentApproval`, `PreviewToken`; `PublicationWorkflow`, `PublicPortfolio`, `PortfolioPresenter`, `PortfolioPreview`, `ExternalUrl`; `portfolio:fixtures` | Portfolio → Projects (media, evidence, history), Case Studies, Products, Technologies; Website Management → Industries | projects, case-studies, products, industries, preview |
+
+Cross-module reads in Sprint 3: Enquiries reads `PublicPortfolio::exists()` to validate context; Content's `PublicNavigation` asks `PublicPortfolio` whether portfolio routes have content. Neither queries Portfolio tables directly.

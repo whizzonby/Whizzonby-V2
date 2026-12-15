@@ -12,6 +12,7 @@ import { getSitemapEntries } from "@/lib/site-data"
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!env.indexable) return []
 
+  // "content" routes (portfolio, industries) come from the API only while they have published content.
   const coded = liveRoutes().filter((r) => !r.path.startsWith("/services/"))
   const published = await getSitemapEntries()
   const seen = new Set<string>()

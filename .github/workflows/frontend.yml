@@ -83,6 +83,8 @@ jobs:
           php artisan key:generate --no-interaction
           php artisan migrate --force --no-interaction
           php artisan db:seed --class=DevelopmentSeeder --force --no-interaction
+          # Sprint 3: clearly labelled [DEV FIXTURE] portfolio records for the public portfolio tests.
+          php artisan portfolio:fixtures --publish --no-interaction
           nohup php artisan serve --host=127.0.0.1 --port=8000 > /tmp/api.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/api/v1/health && break; sleep 1; done
 

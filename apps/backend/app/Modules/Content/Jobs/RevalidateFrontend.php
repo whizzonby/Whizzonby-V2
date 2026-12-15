@@ -43,10 +43,20 @@ class RevalidateFrontend implements ShouldBeUnique, ShouldQueue
             return;
         }
 
-        Http::timeout(5)
-            ->withHeaders(['X-Revalidate-Secret' => $secret])
-            ->post(rtrim((string) $url, '/').'/api/revalidate', ['tags' => $this->tags])
-            ->throw();
+        try {
+            Http::timeout(5)
+                ->withHeaders(['X-Revalidate-Secret' => $secret])
+                ->post(rtrim((string) $url, '/').'/api/revalidate', ['tags' => $this->tags])
+                ->throw();
+        } catch (\Throwable $e) {
+            // On a real queue, rethrow so the job retries with backoff. On the synchronous driver
+            // the job runs inside the admin's save request: a frontend that is down must never
+            // make saving content fail (the frontend cache expires on its own within minutes).
+            if ($this->job !== null && $this->job->getConnectionName() !== 'sync') {
+                throw $e;
+            }
+            Log::warning('Frontend revalidation failed; the website will refresh when its cache expires', ['exception' => $e::class]);
+        }
     }
 
     public static function tags(string ...$tags): void

@@ -42,7 +42,7 @@
 | R-4 | Password reset emails need real mail delivery | Mail goes to Mailpit/log in dev | Configure Amazon SES (SPF/DKIM/DMARC) before production |
 | R-5 | No automated backup or restore yet | n/a (no production) | RDS/pg_dump backups plus a restore drill before go-live |
 | R-6 | ~~Herd's Composer ran with TLS verification disabled~~ | **Resolved in Sprint 2:** insecure keys removed (backup kept), Composer 2.11.4 | — |
-| R-7 | Local PostgreSQL 18 listens on `0.0.0.0` and `pg_hba.conf` uses `trust` for local connections | Windows Firewall blocks inbound 5432 (checked Sprint 2); dev-only data | **Owner (admin rights):** `listen_addresses = 'localhost'`, `scram-sha-256` in `pg_hba.conf`, restart the service |
+| R-7 | Local PostgreSQL 18 listens on all interfaces and `pg_hba.conf` uses `trust` for local connections | Windows Firewall blocks inbound 5432 | **Owner (admin rights):** step-by-step procedure with backups, role passwords, rollback: [../deployment/POSTGRESQL_HARDENING.md](../deployment/POSTGRESQL_HARDENING.md). Other projects' databases share this server, so it is not applied automatically. |
 | R-8 | Enquiry endpoint abuse (spam, mail bombing) | Honeypot, minimum fill time, hourly and daily per-IP limits, duplicate suppression, acknowledgement only to the submitter's own address, queued mail | Add CAPTCHA/Turnstile only if spam is observed (would need a privacy review) |
 | R-9 | `X-Client-IP` spoofing | Trusted only with a valid `X-Internal-Token` (constant-time compare); otherwise the TCP peer is used | Rotate `INTERNAL_API_TOKEN` with other secrets |
 | R-10 | Public CSP still `'unsafe-inline'` (R-1 re-reviewed in Sprint 2) | Unchanged reasoning: no third-party scripts; CMS HTML sanitised server-side; JSON-LD escaped | Revisit with nonces when pages become dynamic |
@@ -64,3 +64,21 @@
 | Toolchain | Composer TLS verification restored (R-6) | global Composer config | `composer diagnose` |
 
 Reporting a vulnerability: `security.txt` appears automatically once **Settings → Contact Details → Security contact email** is verified and made public.
+
+## Controls added in Sprint 3
+
+| Area | Control | Where | Verified by |
+|---|---|---|---|
+| Publication workflow | Status only via `PublicationWorkflow` (transaction + row lock); workflow columns not mass assignable; new records forced to Draft; each step permission-checked | `PublicationWorkflow`, `HasPublicationWorkflow` | `PortfolioWorkflowTest` |
+| Approval integrity | Claims fingerprinted at approval; any change resets to Draft (fields, relationships, media); public reads re-check the fingerprint (defeats direct SQL edits) | `HasPublicationWorkflow`, `PublicPortfolio` | `PortfolioWorkflowTest` (bypass test) |
+| Approval conditions | Verified evidence, publish permission, a technology, verification record; client named only with permission; adaptations need attribution; no fixture media | `Project::approvalBlockers()` | `PortfolioWorkflowTest` |
+| Private evidence | Separate permission; private `evidence` disk; download only through an authorised admin action; references redacted from audit | `ProjectEvidence`, `EvidenceRelationManager` | `PortfolioAdminTest` |
+| API field allowlisting | `PortfolioPresenter` builds every public array explicitly; no internal fields, reviewer identities, paths or evidence | `PortfolioPresenter` | `PublicPortfolioApiTest` |
+| Unpublished exclusion | One snapshot feeds lists, detail, search, facets, related content, sitemap, navigation and media; cache invalidated on every change | `PublicPortfolio` | `PublicPortfolioApiTest` |
+| Media | Project images private until permitted **and** project visible; fixtures never public; admin thumbnails via an authenticated route | `MediaController`, `AdminMediaPreviewController` | tests |
+| SVG diagrams | Allowlist sanitiser (no XXE, scripts, handlers, external refs); sandbox CSP; `<img>` rendering | `SvgSanitizer` | `PortfolioAdminTest` |
+| Draft previews | Hashed 256-bit tokens, 30 min, record-bound, internal-token-only API, deactivation revokes; `noindex`, `no-store`, `no-referrer`, robots Disallow, no OG metadata; preview images bypass the optimiser cache | `PreviewToken`, `/preview/[token]`, `next.config.ts` | `PublicPortfolioApiTest` |
+| External URLs | `https` only, no credentials or IP hosts, store links pinned to apps.apple.com / play.google.com; only verified links shown | `ExternalUrl`, `Product` | `PublicPortfolioApiTest` |
+| Rich text | Overviews, challenges, solutions, industry text sanitised on save (allowlist) | `HtmlSanitizer` | `PortfolioAdminTest` |
+| Enquiry context | Slugs only; unpublished or unknown references dropped server-side | `StoreEnquiryRequest`, `EnquiryService` | `PublicPortfolioApiTest` |
+| Robustness | Frontend revalidation failure never blocks an admin save | `RevalidateFrontend` | `PortfolioAdminTest` |

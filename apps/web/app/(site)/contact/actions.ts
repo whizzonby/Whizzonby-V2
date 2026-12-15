@@ -15,6 +15,12 @@ export interface EnquiryFormState {
 }
 
 const FIELDS = ["full_name", "organisation", "email", "phone", "country", "category", "budget", "expected_start", "description"] as const
+const CONTEXT_FIELDS = ["context_service", "context_project", "context_case_study", "context_product", "context_industry"] as const
+
+function contextSlug(value: FormDataEntryValue | null): string | null {
+  const v = typeof value === "string" ? value.trim() : ""
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v) && v.length <= 80 ? v : null
+}
 
 /** The visitor's IP as seen by this server (first X-Forwarded-For hop, set by the reverse proxy). */
 async function clientIp(): Promise<string | null> {
@@ -39,6 +45,10 @@ export async function submitEnquiry(_prev: EnquiryFormState, formData: FormData)
     source: String(formData.get("source") ?? "website_contact"),
     website: String(formData.get("website") ?? ""),
     form_elapsed_ms: Number(formData.get("form_elapsed_ms") ?? 0) || null,
+    // Optional page context (Sprint 3 §37). Slugs only; the API drops anything unpublished.
+    ...Object.fromEntries(
+      CONTEXT_FIELDS.map((f) => [f, contextSlug(formData.get(f))]).filter(([, v]) => v !== null),
+    ),
   }
 
   try {

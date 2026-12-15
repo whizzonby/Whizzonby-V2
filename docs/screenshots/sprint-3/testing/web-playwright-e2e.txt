@@ -1,0 +1,159 @@
+
+Running 154 tests using 6 workers
+
+[1/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:51:3 › our work › shows featured work, a filterable directory and labelled classifications
+[2/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:95:3 › case studies, products and industries › case study follows the technical template with Article data and a contextual CTA
+[3/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:136:3 › contextual enquiries › shows validated context and ignores unpublished references
+[4/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /our-work/dev-fixture-mobile
+[5/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › / renders with one h1, landmarks and metadata
+[6/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /products/dev-fixture-product
+[7/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /about renders with one h1, landmarks and metadata
+[8/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:106:3 › case studies, products and industries › product page uses SoftwareApplication data without invented ratings or prices
+[9/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services renders with one h1, landmarks and metadata
+[10/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:59:3 › our work › filters and searches through shareable URLs, and offers a way back
+[11/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /contact?project=dev-fixture-mobile&service=mobile-app-development
+[12/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /case-studies
+[13/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:149:3 › secure draft previews › renders a draft with a banner, private images and an accessible gallery
+[14/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/software-engineering renders with one h1, landmarks and metadata
+[15/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:116:3 › case studies, products and industries › industry pages link from the homepage and carry sector context into enquiries
+[16/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /case-studies/dev-fixture-case-study
+[17/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:190:3 › portfolio accessibility and layout › no horizontal scrolling at 320px on portfolio pages
+[18/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/mobile-app-development renders with one h1, landmarks and metadata
+[19/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:79:3 › our work › keeps private draft candidates out of every public view
+[20/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /products
+[21/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:174:3 › secure draft previews › previews the portfolio layout with every draft labelled
+[22/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:129:3 › case studies, products and industries › homepage shows Technology in practice only with published featured projects
+[23/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/cloud-devops renders with one h1, landmarks and metadata
+[24/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/cybersecurity renders with one h1, landmarks and metadata
+[25/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/ai-data renders with one h1, landmarks and metadata
+[26/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/digital-transformation renders with one h1, landmarks and metadata
+[27/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /our-work
+[28/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/managed-services renders with one h1, landmarks and metadata
+[29/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:88:3 › our work › redirects a project with a case study to its canonical case study
+[30/154] [desktop-chromium] › tests\e2e\portfolio.spec.ts:200:3 › portfolio accessibility and layout › project statuses are not conveyed by colour alone
+[31/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /our-approach renders with one h1, landmarks and metadata
+[32/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /contact renders with one h1, landmarks and metadata
+[33/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /partnerships renders with one h1, landmarks and metadata
+[34/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /industries renders with one h1, landmarks and metadata
+[35/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /industries/government-public-sector renders with one h1, landmarks and metadata
+[36/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /industries/financial-services renders with one h1, landmarks and metadata
+[37/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /industries/transport-logistics renders with one h1, landmarks and metadata
+[38/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:47:3 › public pages › unknown and unpublished routes return 404
+[39/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:56:3 › public pages › service pages expose Service, FAQ and breadcrumb structured data
+[40/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:62:3 › public pages › never publishes unverified company information or fake proof
+[41/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:70:3 › public pages › is noindex outside production and sends security headers
+[42/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:80:3 › internal links › no broken internal links on any public page
+[43/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:101:3 › navigation › desktop mega menu opens with the keyboard and lists all services
+[44/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:116:3 › navigation › mobile menu: dialog, expandable sections, CTA, Escape returns focus
+[45/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:131:3 › navigation › mobile menu closes after navigating
+[46/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:141:3 › navigation › skip link moves focus to main content
+[47/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:159:3 › contact form › preselects a valid service from the query string and ignores invalid values
+[48/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:168:3 › contact form › shows accessible field errors and keeps entered values
+[49/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:184:3 › contact form › submits successfully and shows a reference
+[50/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 320px
+[51/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 375px
+[52/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 390px
+[53/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 768px
+[54/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 1024px
+[55/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 1280px
+[56/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 1440px
+[57/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 1920px
+[58/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /
+[59/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /about
+[60/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services
+[61/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/software-engineering
+[62/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/mobile-app-development
+[63/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/cloud-devops
+[64/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/cybersecurity
+[65/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/ai-data
+[66/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/digital-transformation
+[67/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/managed-services
+[68/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /our-approach
+[69/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /partnerships
+[70/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /contact
+[71/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /industries
+[72/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /industries/government-public-sector
+[73/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /industries/financial-services
+[74/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /industries/transport-logistics
+[75/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /dev/components
+[76/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /does-not-exist
+[77/154] [desktop-chromium] › tests\e2e\public-shell.spec.ts:222:3 › automated accessibility (axe, WCAG 2.2 A/AA rules) › contact form errors pass axe
+[78/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:136:3 › contextual enquiries › shows validated context and ignores unpublished references
+[79/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:51:3 › our work › shows featured work, a filterable directory and labelled classifications
+[80/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:95:3 › case studies, products and industries › case study follows the technical template with Article data and a contextual CTA
+[81/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /our-work/dev-fixture-mobile
+[82/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /products/dev-fixture-product
+[83/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › / renders with one h1, landmarks and metadata
+[84/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:59:3 › our work › filters and searches through shareable URLs, and offers a way back
+[85/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:106:3 › case studies, products and industries › product page uses SoftwareApplication data without invented ratings or prices
+[86/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /about renders with one h1, landmarks and metadata
+[87/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /contact?project=dev-fixture-mobile&service=mobile-app-development
+[88/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /case-studies
+[89/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:149:3 › secure draft previews › renders a draft with a banner, private images and an accessible gallery
+[90/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:174:3 › secure draft previews › previews the portfolio layout with every draft labelled
+[91/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /our-work
+[92/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:116:3 › case studies, products and industries › industry pages link from the homepage and carry sector context into enquiries
+[93/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services renders with one h1, landmarks and metadata
+[94/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /case-studies/dev-fixture-case-study
+[95/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:190:3 › portfolio accessibility and layout › no horizontal scrolling at 320px on portfolio pages
+[96/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/software-engineering renders with one h1, landmarks and metadata
+[97/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:200:3 › portfolio accessibility and layout › project statuses are not conveyed by colour alone
+[98/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:79:3 › our work › keeps private draft candidates out of every public view
+[99/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/mobile-app-development renders with one h1, landmarks and metadata
+[100/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/cloud-devops renders with one h1, landmarks and metadata
+[101/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/cybersecurity renders with one h1, landmarks and metadata
+[102/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:184:5 › portfolio accessibility and layout › no detectable axe violations on /products
+[103/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:129:3 › case studies, products and industries › homepage shows Technology in practice only with published featured projects
+[104/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/ai-data renders with one h1, landmarks and metadata
+[105/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/digital-transformation renders with one h1, landmarks and metadata
+[106/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /services/managed-services renders with one h1, landmarks and metadata
+[107/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /our-approach renders with one h1, landmarks and metadata
+[108/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /partnerships renders with one h1, landmarks and metadata
+[109/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /contact renders with one h1, landmarks and metadata
+[110/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /industries renders with one h1, landmarks and metadata
+[111/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /industries/government-public-sector renders with one h1, landmarks and metadata
+[112/154] [mobile-chromium] › tests\e2e\portfolio.spec.ts:88:3 › our work › redirects a project with a case study to its canonical case study
+[113/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /industries/financial-services renders with one h1, landmarks and metadata
+[114/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:34:5 › public pages › /industries/transport-logistics renders with one h1, landmarks and metadata
+[115/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:56:3 › public pages › service pages expose Service, FAQ and breadcrumb structured data
+[116/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:47:3 › public pages › unknown and unpublished routes return 404
+[117/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:62:3 › public pages › never publishes unverified company information or fake proof
+[118/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:70:3 › public pages › is noindex outside production and sends security headers
+[119/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:80:3 › internal links › no broken internal links on any public page
+[120/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:101:3 › navigation › desktop mega menu opens with the keyboard and lists all services
+[121/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:116:3 › navigation › mobile menu: dialog, expandable sections, CTA, Escape returns focus
+[122/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:131:3 › navigation › mobile menu closes after navigating
+[123/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:141:3 › navigation › skip link moves focus to main content
+[124/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:159:3 › contact form › preselects a valid service from the query string and ignores invalid values
+[125/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:168:3 › contact form › shows accessible field errors and keeps entered values
+[126/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:184:3 › contact form › submits successfully and shows a reference
+[127/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 320px
+[128/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 375px
+[129/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 390px
+[130/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 768px
+[131/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 1024px
+[132/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 1280px
+[133/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 1440px
+[134/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:200:5 › responsive layouts › no horizontal scrolling at 1920px
+[135/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /
+[136/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /about
+[137/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services
+[138/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/software-engineering
+[139/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/mobile-app-development
+[140/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/cloud-devops
+[141/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/cybersecurity
+[142/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/ai-data
+[143/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/digital-transformation
+[144/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /services/managed-services
+[145/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /our-approach
+[146/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /partnerships
+[147/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /contact
+[148/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /industries
+[149/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /industries/government-public-sector
+[150/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /industries/financial-services
+[151/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /industries/transport-logistics
+[152/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /dev/components
+[153/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:215:5 › automated accessibility (axe, WCAG 2.2 A/AA rules) › no detectable violations on /does-not-exist
+[154/154] [mobile-chromium] › tests\e2e\public-shell.spec.ts:222:3 › automated accessibility (axe, WCAG 2.2 A/AA rules) › contact form errors pass axe
+  16 skipped
+  138 passed (5.4m)

@@ -165,11 +165,18 @@ describe('media library', function () {
         $this->get($asset->publicUrl())->assertNotFound();
     });
 
-    it('rejects SVG, disguised and non-image files', function (UploadedFile $file) {
+    // Sprint 3: SVG diagrams are accepted, but only after allowlist sanitisation (see SvgSanitizerTest).
+    it('accepts SVG only after removing scripts', function () {
+        $file = UploadedFile::fake()->createWithContent('logo.svg', '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
+        $asset = app(MediaUploader::class)->store($file);
+        expect($asset->mime_type)->toBe('image/svg+xml')
+            ->and(Storage::disk(MediaUploader::DISK)->get($asset->path))->not->toContain('script');
+    });
+
+    it('rejects disguised and non-image files', function (UploadedFile $file) {
         expect(fn () => app(MediaUploader::class)->store($file))->toThrow(ValidationException::class);
         expect(MediaAsset::count())->toBe(0);
     })->with([
-        'svg' => fn () => UploadedFile::fake()->createWithContent('logo.svg', '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'),
         'php renamed as jpg' => fn () => UploadedFile::fake()->createWithContent('shell.jpg', '<?php echo "not an image"; ?>'),
         'html' => fn () => UploadedFile::fake()->createWithContent('page.png', '<html><script>alert(1)</script></html>'),
         'gif' => fn () => UploadedFile::fake()->image('anim.gif', 10, 10),

@@ -1,0 +1,111 @@
+- main:
+  - region "Secure engineering for financial technology":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+        - listitem:
+          - link "Industries":
+            - /url: /industries
+        - listitem: Financial Services
+    - paragraph: Financial services
+    - heading "Secure engineering for financial technology" [level=1]
+    - paragraph: We can help financial organisations and fintech teams build secure applications, APIs and data systems, with security and regulatory requirements considered from the start.
+    - img "An engineer at a workstation with several monitors showing terminal output"
+  - region "Common organisational challenges":
+    - paragraph: Introduction
+    - paragraph: Financial technology carries high expectations for security, reliability and auditability, and often specific regulatory obligations. Our capabilities in software engineering, cybersecurity and data are relevant to teams building customer-facing applications, secure integrations and fraud intelligence. Financial engagements may involve sector-specific regulatory and security requirements, which we scope with you at the outset.
+    - heading "Common organisational challenges" [level=2]
+    - list:
+      - listitem: Integrating with payment providers, banks and third-party financial APIs securely
+      - listitem: Detecting suspicious activity without overwhelming teams with false alerts
+      - listitem: Meeting audit, logging and data retention expectations
+      - listitem: Modernising customer-facing applications without disrupting operations
+      - listitem: Protecting sensitive financial and personal data
+  - region "Where technology can help":
+    - paragraph: Opportunities
+    - heading "Where technology can help" [level=2]
+    - term: Secure APIs and integrations
+    - definition: Well-documented, authenticated APIs with rate limiting, validation and audit trails.
+    - term: Transaction monitoring
+    - definition: Rules and analytics that help surface unusual activity for human review.
+    - term: Fraud intelligence
+    - definition: Exploring machine learning approaches alongside rules, with careful evaluation and human oversight.
+    - term: Customer-facing applications
+    - definition: Web and mobile applications that are secure, accessible and easy to use.
+  - region "Potential technology solutions include":
+    - paragraph: Potential solutions
+    - heading "Potential technology solutions include" [level=2]
+    - term: Financial technology applications
+    - definition: Web platforms and mobile apps built with security in mind from the first iteration.
+    - term: Data analytics and reporting
+    - definition: Reliable data pipelines and reporting with clear lineage.
+    - term: Workflow automation
+    - definition: Automating onboarding checks, approvals and reconciliations where appropriate.
+    - term: Cloud security reviews
+    - definition: Engineering-led reviews of cloud configuration and access management.
+    - term: Systems integration
+    - definition: Connecting core systems, payment services and internal tools.
+  - region "Relevant services":
+    - paragraph: Services
+    - heading "Relevant services" [level=2]
+    - list:
+      - listitem:
+        - link "Software Engineering Bespoke applications, platforms and APIs built around how your organisation works, with maintainability and security considered from the first line of code.":
+          - /url: /services/software-engineering
+          - heading "Software Engineering" [level=3]
+          - paragraph: Bespoke applications, platforms and APIs built around how your organisation works, with maintainability and security considered from the first line of code.
+      - listitem:
+        - link "Cybersecurity Security reviews, cloud and infrastructure hardening, secure development practice and remediation support, focused on reducing real risk.":
+          - /url: /services/cybersecurity
+          - heading "Cybersecurity" [level=3]
+          - paragraph: Security reviews, cloud and infrastructure hardening, secure development practice and remediation support, focused on reducing real risk.
+      - listitem:
+        - link "AI & Data Solutions Data pipelines, reporting and AI-assisted applications built around clear use cases, sound data and appropriate human oversight.":
+          - /url: /services/ai-data
+          - heading "AI & Data Solutions" [level=3]
+          - paragraph: Data pipelines, reporting and AI-assisted applications built around clear use cases, sound data and appropriate human oversight.
+      - listitem:
+        - link "Cloud Engineering & DevOps Cloud architecture, infrastructure as code, CI/CD and operational practices that make releases routine and systems easier to run.":
+          - /url: /services/cloud-devops
+          - heading "Cloud Engineering & DevOps" [level=3]
+          - paragraph: Cloud architecture, infrastructure as code, CI/CD and operational practices that make releases routine and systems easier to run.
+  - region "Considerations we design for":
+    - paragraph: Security and data protection
+    - heading "Considerations we design for" [level=2]
+    - term: Regulatory requirements
+    - definition: Financial services can be subject to specific regulation. We identify relevant requirements with you and your compliance advisers during discovery.
+    - term: Security architecture
+    - definition: Least privilege, secrets management, encryption and comprehensive audit logging.
+    - term: Model oversight
+    - definition: Any machine learning is evaluated carefully, explained where possible and kept under human oversight.
+  - region "Related work":
+    - heading "Related work" [level=2]
+    - list:
+      - listitem:
+        - 'link "Research & Development [DEV FIXTURE] Research project Development fixture used to test portfolio layouts, filters and search. Not a real project. Technologies Status: Research"':
+          - /url: /our-work/dev-fixture-research
+          - text: Research & Development
+          - heading "[DEV FIXTURE] Research project" [level=3]
+          - paragraph: Development fixture used to test portfolio layouts, filters and search. Not a real project.
+          - list "Technologies":
+            - listitem: Python
+            - listitem: scikit-learn
+          - text: "Status: Research"
+  - region "Frequently asked questions":
+    - paragraph: Questions
+    - heading "Frequently asked questions" [level=2]
+    - heading "Are you PCI DSS certified or regulated?" [level=3]:
+      - button "Are you PCI DSS certified or regulated?"
+    - heading "Can you help with fraud detection?" [level=3]:
+      - button "Can you help with fraud detection?"
+    - heading "How do you handle sensitive financial data?" [level=3]:
+      - button "How do you handle sensitive financial data?"
+  - region "Discuss a financial technology project":
+    - heading "Discuss a financial technology project" [level=2]
+    - paragraph: Tell us what you are building and the security and regulatory context you work in.
+    - link "Start an enquiry":
+      - /url: /contact?industry=financial-services&service=software-engineering
+    - link "All industries":
+      - /url: /industries

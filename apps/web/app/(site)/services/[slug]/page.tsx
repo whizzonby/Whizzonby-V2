@@ -11,6 +11,8 @@ import { deliveryStages, servicePresentation } from "@/lib/content/site"
 import { env } from "@/lib/env"
 import { photos, type Photo } from "@/lib/images"
 import { jsonLdScript, pageMetadata } from "@/lib/seo"
+import { ProjectRow } from "@/components/portfolio"
+import { getProjects } from "@/lib/portfolio-data"
 import { brandName, getService, getServices, getSiteSettings } from "@/lib/site-data"
 import type { ServiceDetail } from "@/types/api"
 
@@ -44,7 +46,7 @@ function photoFor(s: ServiceDetail): Photo {
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params
-  const [service, settings] = await Promise.all([getService(slug), getSiteSettings()])
+  const [service, settings, work] = await Promise.all([getService(slug), getSiteSettings(), getProjects({ service: slug }, 3)])
   if (!service) notFound()
 
   const variant = servicePresentation[service.slug]?.variant ?? "split"
@@ -197,6 +199,24 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <h2 id="faq-title" className="type-h3">Frequently asked questions</h2>
             </div>
             <div className="lg:col-span-8"><FaqList items={service.faqs} structuredData /></div>
+          </Container>
+        </Section>
+      ) : null}
+
+      {/* Related work (Sprint 3 §36): approved, published projects only; hidden when there are none */}
+      {work.projects.length > 0 ? (
+        <Section aria-labelledby="service-work-title">
+          <Container className="flex flex-col gap-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="flex flex-col gap-4">
+                <Eyebrow>Our work</Eyebrow>
+                <h2 id="service-work-title" className="type-h3">Related work</h2>
+              </div>
+              {work.pagination.total > work.projects.length ? (
+                <Link href={`/our-work?service=${service.slug}`} className="type-body font-semibold underline underline-offset-4">All related work</Link>
+              ) : null}
+            </div>
+            <ul className="border-t border-foreground/15">{work.projects.map((p) => <ProjectRow key={p.slug} project={p} />)}</ul>
           </Container>
         </Section>
       ) : null}

@@ -47,6 +47,44 @@ export function apiGet<T>(path: `/${string}`): Promise<T> {
   return request<T>(path, { headers: { Accept: "application/json" } })
 }
 
+/** GET returning the response metadata too (pagination, facets). */
+export async function apiGetWithMeta<T, M>(path: `/${string}`): Promise<{ data: T; meta: M }> {
+  const url = `${env.apiInternalUrl}/api/v1${path}`
+  let res: Response
+  try {
+    res = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(TIMEOUT_MS) })
+  } catch (cause) {
+    throw new ApiError(0, "network_error", `API unreachable: ${(cause as Error).name}`)
+  }
+  const body = (await res.json().catch(() => null)) as { data: T; meta: M } | ApiErrorBody | null
+  if (!res.ok || body === null || !("data" in body)) {
+    const err = body && "error" in body ? body.error : { code: "invalid_response", message: `HTTP ${res.status}`, details: undefined }
+    throw new ApiError(res.status, err.code, err.message, null, err.details)
+  }
+  return body
+}
+
+/**
+ * Server-to-server GET that requires the shared internal token (draft previews). Never cached.
+ * Returns the full body so the caller can read metadata such as the preview's expiry.
+ */
+export async function apiGetInternal<T, M = Record<string, unknown>>(path: `/${string}`): Promise<{ data: T; meta: M }> {
+  if (!env.internalApiToken) throw new ApiError(503, "not_configured", "Internal API token is not configured.")
+  const url = `${env.apiInternalUrl}/api/v1${path}`
+  const res = await fetch(url, {
+    headers: { Accept: "application/json", "X-Internal-Token": env.internalApiToken },
+    cache: "no-store",
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  }).catch((cause: Error) => {
+    throw new ApiError(0, "network_error", `API unreachable: ${cause.name}`)
+  })
+  const body = (await res.json().catch(() => null)) as { data: T; meta: M } | ApiErrorBody | null
+  if (!res.ok || body === null || !("data" in body)) {
+    throw new ApiError(res.status, body && "error" in body ? body.error.code : "invalid_response", `HTTP ${res.status}`)
+  }
+  return body
+}
+
 /**
  * POST on behalf of a visitor. The visitor's IP is forwarded only together with the shared
  * internal token, which the API requires before it trusts X-Client-IP (rate limiting and

@@ -25,9 +25,15 @@ class PublicContent
         Cache::forever(self::VERSION_KEY, (int) Cache::get(self::VERSION_KEY, 1) + 1);
     }
 
-    private function key(string $suffix): string
+    /** A cache key that changes whenever any public content changes (shared with the portfolio). */
+    public static function versionedKey(string $suffix): string
     {
         return 'public-content:v'.Cache::get(self::VERSION_KEY, 1).':'.$suffix;
+    }
+
+    private function key(string $suffix): string
+    {
+        return self::versionedKey($suffix);
     }
 
     /** @return list<array<string,mixed>> */
@@ -108,7 +114,7 @@ class PublicContent
     /** @return array<string,mixed> */
     private function pageDetail(Page $p): array
     {
-        $sections = array_map(fn (array $section) => $this->resolveSection($section), $p->sections ?? []);
+        $sections = array_map(fn (array $section) => $this->resolvePublicSection($section), $p->sections ?? []);
 
         return [
             'title' => $p->title,
@@ -127,11 +133,12 @@ class PublicContent
 
     /**
      * Replaces internal references (media ids, service slugs) with public representations.
+     * Also used for case study sections (Sprint 3).
      *
      * @param  array{type:string,data:array<string,mixed>}  $section
      * @return array{type:string,data:array<string,mixed>}
      */
-    private function resolveSection(array $section): array
+    public function resolvePublicSection(array $section): array
     {
         $data = $section['data'];
 

@@ -5,14 +5,19 @@ import { toast } from "sonner"
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
+import { Toaster } from "@/components/ui/sonner"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 
 export function InteractiveDemos() {
   return (
+    // Tooltips and toasts are only used on this showcase, so their providers live here, not in the root layout.
+    <TooltipProvider delayDuration={200}>
     <div className="grid gap-10 md:grid-cols-2">
+      {/* Toasts are only used here (the public site has none), so the Toaster isn't in the root layout. */}
+      <Toaster />
       <div className="flex flex-wrap items-start gap-3">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -69,5 +74,6 @@ export function InteractiveDemos() {
         </AccordionItem>
       </Accordion>
     </div>
+    </TooltipProvider>
   )
 }

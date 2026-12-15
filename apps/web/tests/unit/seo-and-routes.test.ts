@@ -13,11 +13,16 @@ describe("information architecture", () => {
     expect(paths).toHaveLength(30)
   })
 
-  it("publishes only completed Sprint 2 routes; future sections stay planned", () => {
+  it("publishes completed routes; content routes depend on published content; future sections stay planned", () => {
     const live = liveRoutes().map((r) => r.path)
     expect(live).toContain("/")
     expect(live).toContain("/our-approach")
-    for (const future of ["/industries", "/our-work", "/procurement", "/insights", "/case-studies"]) {
+    // Sprint 3: these exist only while the API has published content behind them.
+    for (const content of ["/industries", "/our-work", "/case-studies", "/products"]) {
+      expect(SITE_ROUTES.find((r) => r.path === content)?.status).toBe("content")
+      expect(live).not.toContain(content)
+    }
+    for (const future of ["/procurement", "/insights"]) {
       expect(SITE_ROUTES.find((r) => r.path === future)?.status).toBe("planned")
     }
   })

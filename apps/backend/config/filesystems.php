@@ -57,6 +57,17 @@ return [
             'report' => false,
         ],
 
+        // Sprint 3: private project evidence (repository exports, confirmations, client approvals).
+        // Never served by any public route; downloaded only through an authorised admin action.
+        // Production: a separate private S3 bucket/prefix with no public access.
+        'evidence' => [
+            'driver' => 'local',
+            'root' => storage_path('app/evidence'),
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

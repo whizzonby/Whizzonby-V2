@@ -2,7 +2,7 @@
 
 Source of truth: `App\Modules\Identity\Permission` (permissions) and `App\Modules\Identity\Role` (built-in roles and their default permissions). Synced to the database by `RolesAndPermissionsSeeder` (safe to re-run).
 
-## Permissions that exist (Sprints 1–2)
+## Permissions that exist (Sprints 1–3)
 
 Only permissions for implemented features are defined.
 
@@ -21,6 +21,14 @@ Only permissions for implemented features are defined.
 | `enquiries.view` | Read enquiries, **including personal data** (Sprint 2) |
 | `enquiries.update` | Change status, assign, add internal notes (Sprint 2) |
 | `enquiries.delete` | Erase an enquiry's personal data (data-subject requests) (Sprint 2) |
+| `portfolio.view` | View projects, case studies, products, technologies (not evidence) (Sprint 3) |
+| `portfolio.create` / `portfolio.update` | Create and edit portfolio records and technologies (Sprint 3) |
+| `portfolio.review` | Submit for review; return for revision (Sprint 3) |
+| `portfolio.approve` | **Approve claims** (records reviewer, date, fingerprint) (Sprint 3) |
+| `portfolio.publish` | Publish and unpublish approved records (Sprint 3) |
+| `portfolio.archive` | Archive and restore; delete drafts (Sprint 3) |
+| `portfolio.evidence` | View and manage **private evidence** (Sprint 3) |
+| `industries.view` / `industries.manage` | Industry pages (Sprint 3) |
 
 ## Role matrix
 
@@ -47,6 +55,13 @@ Only permissions for implemented features are defined.
 | media.manage | ✔ | ✔ | ✔ | | | | |
 | enquiries.view/update | ✔ | ✔ | | ✔ | ✔ | | |
 | enquiries.delete | ✔ | ✔ | | | | | |
+| portfolio.view | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| portfolio.create/update/review | ✔ | ✔ | ✔ | | | | |
+| portfolio.approve | ✔ | ✔ | | | | | |
+| portfolio.publish/archive | ✔ | ✔ | ✔ | | | | |
+| portfolio.evidence | ✔ | ✔ | | ✔ | | | |
+| industries.view | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| industries.manage | ✔ | ✔ | ✔ | | | | |
 
 Enquiries contain personal data, so they are granted only to roles that handle them (Business Development and Procurement Managers); Content and Marketing Managers and Viewers can't see them. Marketing Managers remain read-only until their module exists. `RolesAndPermissionsSeeder` grants newly introduced permissions to existing built-in roles without removing customisations. Each future module adds its permissions and grants them in `Role::defaultPermissions()`.
 
@@ -67,3 +82,11 @@ Enquiries contain personal data, so they are granted only to roles that handle t
 2. **Policies:** every route and action is checked server-side (`AuthorisationTest` iterates every role against every protected route).
 3. **Model guards:** publishing and verification are blocked in `saving` hooks even if the UI is bypassed.
 4. **Transactional re-checks:** role assignments are re-validated after save, inside the panel's DB transaction.
+
+## Sprint 3 structural rules
+
+- Publication status changes only through `PublicationWorkflow`; every step checks its own permission server-side (not only hidden buttons). Tested, including direct model and database bypass attempts.
+- Approving claims (`portfolio.approve`) is separate from publishing (`portfolio.publish`): a Content Manager can publish only what an Administrator has approved, and any change to approved claims sends the record back to Draft.
+- Archived records are read-only until restored; published records can't be deleted (unpublish or archive first).
+- Evidence is invisible (tab hidden, policy denied) to roles without `portfolio.evidence`.
+- Preview links are issued only to signed-in users with `portfolio.view` and stop working when the issuer is deactivated.

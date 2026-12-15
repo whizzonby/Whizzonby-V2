@@ -22,6 +22,11 @@ const PAGES = [
   { path: "/our-approach", h1: "How we deliver technology projects" },
   { path: "/partnerships", h1: "Working with other organisations to deliver technology" },
   { path: "/contact", h1: "Let's discuss your technology requirements." },
+  // Sprint 3: industry pages (seeded, published, capability-oriented copy)
+  { path: "/industries", h1: "Technology solutions for complex organisational needs." },
+  { path: "/industries/government-public-sector", h1: "Dependable digital services for public organisations" },
+  { path: "/industries/financial-services", h1: "Secure engineering for financial technology" },
+  { path: "/industries/transport-logistics", h1: "Coordination technology for transport and logistics operations" },
 ]
 
 test.describe("public pages", () => {
@@ -40,7 +45,9 @@ test.describe("public pages", () => {
   }
 
   test("unknown and unpublished routes return 404", async ({ page }) => {
-    for (const path of ["/services/not-a-service", "/privacy", "/does-not-exist", "/industries"]) {
+    test.setTimeout(90_000) // several routes, each possibly compiled on first visit by the dev server
+    // Draft portfolio candidates and unknown records must 404 (Sprint 3).
+    for (const path of ["/services/not-a-service", "/privacy", "/does-not-exist", "/industries/not-a-sector", "/our-work/udo-wedding", "/our-work/whizziq", "/case-studies/not-real", "/products/not-real"]) {
       const res = await page.goto(path)
       expect(res?.status(), path).toBe(404)
     }
@@ -72,7 +79,8 @@ test.describe("public pages", () => {
 test.describe("internal links", () => {
   test("no broken internal links on any public page", async ({ page, request }, info) => {
     test.skip(isMobile(info.project.name), "Link crawl runs once, on the desktop project")
-    test.setTimeout(180_000)
+    // Sprint 3 added industry and portfolio pages; the dev server compiles each on first visit.
+    test.setTimeout(420_000)
     const found = new Set<string>()
     for (const { path } of PAGES) {
       await page.goto(path)

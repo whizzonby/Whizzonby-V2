@@ -8,13 +8,16 @@ import { deliveryStages, engineeringPrinciples, positioning, sectors } from "@/l
 import { env } from "@/lib/env"
 import { photos } from "@/lib/images"
 import { jsonLdScript, organizationJsonLd, pageMetadata } from "@/lib/seo"
+import { ProjectFeature } from "@/components/portfolio"
+import { getFeaturedProjects, getIndustries } from "@/lib/portfolio-data"
 import { brandName, getServices, getSiteSettings } from "@/lib/site-data"
 
 /*
- * Homepage (Sprint 2 §12). Sections omitted on purpose:
- *  - "Technology in practice" (engineering projects): no verified project facts or imagery yet.
- *    The CaseStudyCard component is ready for Sprint 3.
- *  - Insights: no approved articles yet (§12, Section 9).
+ * Homepage (Sprint 2 §12, Sprint 3 §35).
+ *  - "Technology in practice" shows up to three approved, published featured projects. With
+ *    none published, the section isn't rendered at all (no placeholders).
+ *  - Industries link to their pages while those pages are published.
+ *  - Insights: omitted until there are approved articles (Sprint 5).
  */
 export const metadata: Metadata = pageMetadata({
   title: "Technology Consulting & Engineering",
@@ -23,7 +26,8 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default async function HomePage() {
-  const [services, settings] = await Promise.all([getServices(), getSiteSettings()])
+  const [services, settings, featured, industries] = await Promise.all([getServices(), getSiteSettings(), getFeaturedProjects(3), getIndustries()])
+  const publishedIndustries = new Set(industries.map((i) => i.slug))
   const brand = brandName(settings)
   const org = organizationJsonLd(settings)
   const website = { "@context": "https://schema.org", "@type": "WebSite", name: brand, url: env.siteUrl, inLanguage: "en-GB" }
@@ -93,6 +97,22 @@ export default async function HomePage() {
         </Container>
       </Section>
 
+      {/* 4. Engineering experience: only approved, published projects */}
+      {featured.length > 0 ? (
+        <Section aria-labelledby="practice-title">
+          <Container className="flex flex-col gap-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="flex max-w-2xl flex-col gap-4">
+                <Eyebrow>Engineering experience</Eyebrow>
+                <h2 id="practice-title" className="type-h2">Technology in practice.</h2>
+              </div>
+              <Link href="/our-work" className="type-body font-semibold underline underline-offset-4">See all our work</Link>
+            </div>
+            <div>{featured.map((p, i) => <ProjectFeature key={p.slug} project={p} index={i} />)}</div>
+          </Container>
+        </Section>
+      ) : null}
+
       {/* 5. Industries (target sectors, not claimed experience) */}
       <Section surface="navy" aria-labelledby="sectors-title">
         <Container className="grid gap-12 lg:grid-cols-12">
@@ -106,7 +126,11 @@ export default async function HomePage() {
           <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
             {sectors.map((s) => (
               <li key={s.title} className="flex flex-col gap-2 border-t border-border pt-5">
-                <h3 className="type-h5">{s.title}</h3>
+                <h3 className="type-h5">
+                  {publishedIndustries.has(s.slug)
+                    ? <Link href={`/industries/${s.slug}`} className="underline-offset-4 hover:underline">{s.title}</Link>
+                    : s.title}
+                </h3>
                 <p className="type-small text-muted-foreground">{s.text}</p>
               </li>
             ))}

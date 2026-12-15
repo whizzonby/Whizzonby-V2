@@ -9,7 +9,7 @@ import { LoadingSkeleton } from "@/components/system"
 import { pageMetadata } from "@/lib/seo"
 import { getPage, getSiteSettings } from "@/lib/site-data"
 
-import { EnquiryForm } from "./enquiry-form"
+import { ContextualEnquiryForm } from "./enquiry-context"
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact us",
@@ -26,7 +26,7 @@ const enquiryTypes = [
   "Partnership and subcontracting opportunities",
 ]
 
-export default async function ContactPage() {
+export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
   const [settings, privacy] = await Promise.all([getSiteSettings(), getPage("privacy")])
   const { contact } = settings
 
@@ -72,7 +72,7 @@ export default async function ContactPage() {
           <div className="border-t-4 border-navy bg-background p-0 lg:border lg:border-t-4 lg:border-border lg:border-t-navy lg:p-10">
             <h2 className="sr-only">Enquiry form</h2>
             <Suspense fallback={<LoadingSkeleton lines={8} label="Loading the enquiry form" />}>
-              <EnquiryForm privacyNoticePublished={privacy !== null} />
+              <ContextualEnquiryForm searchParams={searchParams} privacyNoticePublished={privacy !== null} />
             </Suspense>
           </div>
         </div>

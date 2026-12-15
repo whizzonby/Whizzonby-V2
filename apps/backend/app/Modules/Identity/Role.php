@@ -40,7 +40,8 @@ enum Role: string
     public function defaultPermissions(): array
     {
         // Read-only content access. Deliberately excludes enquiries (personal data).
-        $readOnly = [P::DashboardView, P::SettingsView, P::NavigationView, P::PagesView, P::ServicesView, P::MediaView];
+        $readOnly = [P::DashboardView, P::SettingsView, P::NavigationView, P::PagesView, P::ServicesView, P::MediaView,
+            P::PortfolioView, P::IndustriesView];
         $enquiries = [P::EnquiriesView, P::EnquiriesUpdate];
 
         return match ($this) {
@@ -55,8 +56,15 @@ enum Role: string
                 P::PagesView, P::PagesCreate, P::PagesUpdate, P::PagesPublish,
                 P::ServicesView, P::ServicesManage,
                 P::MediaView, P::MediaManage,
+                // Content Managers prepare, submit and publish portfolio records, but approving
+                // claims and reading private evidence stay with Administrators (spec §32).
+                P::PortfolioView, P::PortfolioCreate, P::PortfolioUpdate, P::PortfolioReview,
+                P::PortfolioPublish, P::PortfolioArchive,
+                P::IndustriesView, P::IndustriesManage,
             ],
-            self::BusinessDevelopmentManager, self::ProcurementManager => [...$readOnly, ...$enquiries],
+            // Business Development knows which clients have agreed to disclosure, so it may read evidence.
+            self::BusinessDevelopmentManager => [...$readOnly, ...$enquiries, P::PortfolioEvidence],
+            self::ProcurementManager => [...$readOnly, ...$enquiries],
             self::MarketingManager, self::Viewer => $readOnly,
         };
     }

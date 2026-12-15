@@ -81,6 +81,18 @@ The display size tops out at 56 px, deliberately modest (spec: avoid oversized s
 | Editorial (Sprint 2) | `Eyebrow`, `AccentRule`, `Photograph` (next/image, focal point, LCP preload), `PageHero`, `DirectoryList` (numbered service rows), `StageTimeline`, `SplitFeature`, `PrincipleList`, `RuleList`, `ConversionBand`, `Prose`, `FaqList` | `components/editorial` |
 | CMS (Sprint 2) | `SectionRenderer`: renders the eight typed page sections (hero, rich text, image and text, feature list, service overview, process steps, FAQ, CTA) | `components/cms` |
 
+| Portfolio (Sprint 3) | `ProjectFeature` (large alternating editorial feature), `ProjectRow` (ruled directory row), `StatusLabel` (icon + text), `ClassificationEyebrow`, `TechnologyList`, `FactsList`, `PortfolioPicture`, `PortfolioFilters` (GET form), `Gallery` (accessible lightbox), `DiagramFigure`, `PreviewBanner`; page bodies `ProjectView`, `CaseStudyView`, `ProductView` | `components/portfolio` |
+
+### Sprint 3 patterns
+
+- **Status is never colour-only:** every implementation status has its own icon shape plus text, with a screen-reader prefix.
+- **No placeholders in public:** a project without an approved image gets a full-width typographic layout, not a grey box. Empty sections and pages don't render.
+- **Editorial, not a card grid:** featured work alternates image side at large size; the directory is ruled rows with metadata.
+- **Filters are a plain GET form:** works without JavaScript, shareable URLs, native controls; filters that couldn't narrow the list are hidden.
+- **Gallery:** real buttons, visible captions, Radix dialog (focus trap, Escape, focus return), Previous/Next plus arrow keys with a live position.
+- **Diagrams:** `<img>` with a title, version and an expandable text description linked via `aria-describedby`.
+- **Previews:** a high-contrast banner on every draft preview.
+
 ### Sprint 2 patterns
 
 - **Editorial over templated:** service lists are ruled, numbered directory rows, not three-column card grids; process is a timeline. Service pages use three compositions (split, full-bleed band, editorial sidebar) so the seven pages don't look identical.

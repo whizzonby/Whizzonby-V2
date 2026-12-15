@@ -9,11 +9,13 @@ interface PageSeo {
   path: string
   /** Force noindex for this page, for example previews and utility pages. */
   noindex?: boolean
+  /** With noindex: still let crawlers follow links (used for filtered listing URLs). */
+  follow?: boolean
   ogImage?: string
 }
 
 /** Builds consistent page metadata: title, description, canonical URL, Open Graph and robots. */
-export function pageMetadata({ title, description, path, noindex, ogImage }: PageSeo): Metadata {
+export function pageMetadata({ title, description, path, noindex, follow, ogImage }: PageSeo): Metadata {
   const canonical = new URL(path, env.siteUrl).toString()
   const index = env.indexable && !noindex
 
@@ -21,7 +23,7 @@ export function pageMetadata({ title, description, path, noindex, ogImage }: Pag
     title,
     description,
     alternates: { canonical },
-    robots: index ? { index: true, follow: true } : { index: false, follow: false },
+    robots: index ? { index: true, follow: true } : { index: false, follow: Boolean(follow && env.indexable) },
     openGraph: {
       type: "website",
       locale: "en_GB",

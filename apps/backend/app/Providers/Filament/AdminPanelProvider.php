@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\LocalAvatarProvider;
 use App\Filament\Pages\Dashboard;
+use App\Http\Controllers\AdminMediaPreviewController;
 use App\Http\Middleware\EnsureAdminIsActive;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
@@ -20,6 +21,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Route;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /**
@@ -82,6 +84,7 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 NavigationGroup::make('Overview'),
                 NavigationGroup::make('Business Development'),
+                NavigationGroup::make('Portfolio'),
                 NavigationGroup::make('Website Management'),
                 NavigationGroup::make('Administration'),
                 NavigationGroup::make('Settings'),
@@ -105,6 +108,11 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
                 EnsureAdminIsActive::class,
-            ]);
+            ])
+            // Admin-only thumbnails of private and fixture images (Sprint 3).
+            ->authenticatedRoutes(function () {
+                Route::get('media-preview/{uuid}', AdminMediaPreviewController::class)
+                    ->where('uuid', '[0-9a-f\-]{36}')->name('media-preview');
+            });
     }
 }

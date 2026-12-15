@@ -105,3 +105,14 @@ The test suite refuses to run against any database other than `whizzonby_test`.
 **Images:** `pnpm build` needs `sharp` (a direct dependency). The standalone server copies its native libraries via `outputFileTracingIncludes`. For a local production run, copy `public/` and `.next/static/` into `.next/standalone/` (as the Dockerfile does).
 
 **Screenshots:** `DEV_ADMIN_PASSWORD=... node scripts/capture-sprint2.mjs` (writes to `docs/screenshots/sprint-2/`; sets up and masks MFA for the dev Super Administrator). Reset that account's MFA first if it was already set up.
+
+## Sprint 3 additions
+
+- `php artisan db:seed --class=ContentSeeder` now also runs `PortfolioSeeder` (technologies, industries, private draft candidates, navigation).
+- `php artisan portfolio:fixtures --images`: labelled placeholder images on the drafts, for admin previews (run by `DevelopmentSeeder`).
+- `php artisan portfolio:fixtures --publish`: publishes `[DEV FIXTURE]` records through the real workflow (for E2E tests of public portfolio pages). `--remove` deletes them. Never available in production.
+- Previews: set `FRONTEND_URL` (backend, default `http://localhost:3000`) and the same `INTERNAL_API_TOKEN` in both apps. The admin **Preview** action opens `/preview/{token}`.
+- Evidence files are stored in `apps/backend/storage/app/evidence` (git-ignored, private).
+- Backend tests never call the frontend (`phpunit.xml` blanks `FRONTEND_INTERNAL_URL`).
+- PostgreSQL hardening: [POSTGRESQL_HARDENING.md](POSTGRESQL_HARDENING.md).
+- Low memory: running `artisan serve`, `pnpm dev`, a queue worker and Playwright together needs several GB free. Stop the production-build server when not testing it.

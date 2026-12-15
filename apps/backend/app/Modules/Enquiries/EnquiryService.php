@@ -2,9 +2,15 @@
 
 namespace App\Modules\Enquiries;
 
+use App\Modules\Content\Models\Service;
 use App\Modules\Enquiries\Jobs\SendEnquiryAcknowledgement;
 use App\Modules\Enquiries\Jobs\SendEnquiryNotification;
 use App\Modules\Enquiries\Models\Enquiry;
+use App\Modules\Portfolio\Models\CaseStudy;
+use App\Modules\Portfolio\Models\Industry;
+use App\Modules\Portfolio\Models\Product;
+use App\Modules\Portfolio\Models\Project;
+use App\Modules\Portfolio\PublicPortfolio;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -24,6 +30,36 @@ class EnquiryService
      * @param  array<string,mixed>  $data  validated input from StoreEnquiryRequest
      * @return array{reference: string, duplicate: bool, enquiry: Enquiry}
      */
+    /**
+     * Links the enquiry to the published page it came from (Sprint 3 §37). Each reference is
+     * re-checked against published content; anything unpublished, archived or unknown is
+     * dropped silently, so a stale link never blocks an enquiry and a draft is never referenced.
+     *
+     * @param  array<string,mixed>  $data
+     */
+    private function applyContext(Enquiry $e, array $data): void
+    {
+        $portfolio = app(PublicPortfolio::class);
+
+        $service = $data['context_service'] ?? null;
+        if ($e->service_slug === null && is_string($service) && Service::query()->published()->where('slug', $service)->exists()) {
+            $e->service_slug = $service;
+        }
+
+        $map = [
+            'context_project' => ['project', 'project_id', Project::class],
+            'context_case_study' => ['case_study', 'case_study_id', CaseStudy::class],
+            'context_product' => ['product', 'product_id', Product::class],
+            'context_industry' => ['industry', 'industry_id', Industry::class],
+        ];
+        foreach ($map as $field => [$type, $column, $model]) {
+            $slug = $data[$field] ?? null;
+            if (is_string($slug) && $portfolio->exists($type, $slug)) {
+                $e->{$column} = $model::query()->where('slug', $slug)->value('id');
+            }
+        }
+    }
+
     public function submit(array $data, string $clientIpHash, ?string $spamReason = null): array
     {
         $fingerprint = hash('sha256', mb_strtolower(trim((string) $data['email'])).'|'.$data['category'].'|'.preg_replace('/\s+/', ' ', mb_strtolower(trim((string) $data['description']))));
@@ -50,6 +86,7 @@ class EnquiryService
             $e->country = $data['country'];
             $e->category = $category;
             $e->service_slug = $category->serviceSlug();
+            $this->applyContext($e, $data);
             $e->budget = isset($data['budget']) ? EnquiryBudget::from($data['budget']) : null;
             $e->expected_start = $data['expected_start'] ?? null;
             $e->description = $data['description'];

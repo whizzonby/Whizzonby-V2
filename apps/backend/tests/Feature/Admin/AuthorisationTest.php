@@ -25,6 +25,14 @@ dataset('protected admin routes', [
     'navigation' => ['/admin/navigation', Permission::NavigationView],
     'company settings' => ['/admin/settings/company', Permission::SettingsView],
     'branding settings' => ['/admin/settings/branding', Permission::SettingsView],
+    // Sprint 3
+    'projects' => ['/admin/projects', Permission::PortfolioView],
+    'create project' => ['/admin/projects/create', Permission::PortfolioCreate],
+    'case studies' => ['/admin/case-studies', Permission::PortfolioView],
+    'products' => ['/admin/products', Permission::PortfolioView],
+    'technologies' => ['/admin/technologies', Permission::PortfolioView],
+    'industries' => ['/admin/industries', Permission::IndustriesView],
+    'create industry' => ['/admin/industries/create', Permission::IndustriesManage],
 ]);
 
 it('enforces permissions on every protected admin route', function (string $url, Permission $permission) {

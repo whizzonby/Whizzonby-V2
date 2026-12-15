@@ -39,3 +39,9 @@ All 13 are stock photographs under the **Unsplash License** (free commercial use
 **Licence notes:** the Unsplash License does not permit selling unmodified copies or compiling photos into a competing service; neither applies here. Recognisable people appear in some photos. Unsplash doesn't guarantee model releases, so these images must not be used in advertising that implies endorsement by the people shown.
 
 **Not carried over from the existing site** (unverified, so excluded under the credibility rules): partner and client logos (FIFA, UEFA, CAF, The FA, EFL), testimonial portraits, hero images of unknown licence (`/uploads/web/*.jpg`).
+
+## Sprint 3
+
+- **No new photography.** Sector-specific photography was intended for the industry pages, but Unsplash now blocks automated access (a browser check), and it was not bypassed. Each industry page uses a licensed photograph already in this register (`industryPresentation` in `apps/web/lib/content/site.ts`), none implying a client. **Outstanding:** licensed sector photography, uploaded via the Media library and selected in each industry's *Hero image* field.
+- **Development fixtures:** generated placeholder PNGs ("DEVELOPMENT FIXTURE: NOT A REAL SCREENSHOT") and a labelled SVG diagram, created by `php artisan portfolio:fixtures --images`, stored with `is_fixture = true`. Never publishable; not company assets.
+- **Project screenshots, logos and diagrams:** none approved yet. When added, they are recorded in the media library with source, creator and licence, and published only through each project's approval.

@@ -24,6 +24,17 @@ use App\Modules\Enquiries\Policies\EnquiryPolicy;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Policies\RolePolicy;
 use App\Modules\Identity\Policies\UserPolicy;
+use App\Modules\Portfolio\Models\CaseStudy;
+use App\Modules\Portfolio\Models\Industry;
+use App\Modules\Portfolio\Models\Product;
+use App\Modules\Portfolio\Models\Project;
+use App\Modules\Portfolio\Models\ProjectEvidence;
+use App\Modules\Portfolio\Models\ProjectMedia;
+use App\Modules\Portfolio\Models\Technology;
+use App\Modules\Portfolio\Policies\IndustryPolicy;
+use App\Modules\Portfolio\Policies\PortfolioRecordPolicy;
+use App\Modules\Portfolio\Policies\ProjectEvidencePolicy;
+use App\Modules\Portfolio\Policies\TechnologyPolicy;
 use App\Modules\Settings\Models\SiteSetting;
 use App\Modules\Settings\Models\SocialLink;
 use App\Modules\Settings\Policies\SettingsPolicy;
@@ -86,6 +97,12 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(MediaAsset::class, MediaAssetPolicy::class);
         Gate::policy(Enquiry::class, EnquiryPolicy::class);
         Gate::policy(EnquiryNote::class, EnquiryNotePolicy::class);
+        Gate::policy(Project::class, PortfolioRecordPolicy::class);
+        Gate::policy(CaseStudy::class, PortfolioRecordPolicy::class);
+        Gate::policy(Product::class, PortfolioRecordPolicy::class);
+        Gate::policy(ProjectEvidence::class, ProjectEvidencePolicy::class);
+        Gate::policy(Technology::class, TechnologyPolicy::class);
+        Gate::policy(Industry::class, IndustryPolicy::class);
     }
 
     private function registerRateLimiters(): void
@@ -129,7 +146,8 @@ class AppServiceProvider extends ServiceProvider
         NavigationItem::saved($navigationChanged);
         NavigationItem::deleted($navigationChanged);
 
-        foreach ([Page::class, Service::class, MediaAsset::class] as $model) {
+        foreach ([Page::class, Service::class, MediaAsset::class, Project::class, CaseStudy::class, Product::class,
+            ProjectMedia::class, Technology::class, Industry::class] as $model) {
             $model::saved($contentChanged);
             $model::deleted($contentChanged);
         }

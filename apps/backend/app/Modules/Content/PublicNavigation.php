@@ -4,6 +4,8 @@ namespace App\Modules\Content;
 
 use App\Modules\Content\Models\NavigationItem;
 use App\Modules\Content\Models\NavigationMenu;
+use App\Modules\Portfolio\Models\Industry;
+use App\Modules\Portfolio\PublicPortfolio;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -47,6 +49,31 @@ class PublicNavigation
     }
 
     /**
+     * Sprint 3: portfolio and industry routes exist only while they have published content, so a
+     * link to an empty portfolio section or an unpublished industry is dropped (never a 404).
+     */
+    private function routeHasContent(string $href): bool
+    {
+        $path = parse_url($href, PHP_URL_PATH);
+        if (! is_string($path) || str_starts_with($href, 'https://')) {
+            return true;
+        }
+        $snapshot = fn () => app(PublicPortfolio::class)->snapshot();
+
+        return match (true) {
+            $path === '/our-work' => $snapshot()['projects'] !== [],
+            $path === '/case-studies' => $snapshot()['case_studies'] !== [],
+            $path === '/products' => $snapshot()['products'] !== [],
+            (bool) preg_match('#^/(our-work|case-studies|products)/([a-z0-9-]+)$#', $path, $m) => isset($snapshot()[match ($m[1]) {
+                'our-work' => 'projects', 'case-studies' => 'case_studies', default => 'products',
+            }][$m[2]]),
+            $path === '/industries' => Industry::query()->published()->exists(),
+            (bool) preg_match('#^/industries/([a-z0-9-]+)$#', $path, $m) => Industry::query()->published()->where('slug', $m[1])->exists(),
+            default => true,
+        };
+    }
+
+    /**
      * @param  array<int, list<NavigationItem>>  $byParent  items grouped by parent id (0 = root)
      * @return list<array<string,mixed>>
      */
@@ -56,7 +83,7 @@ class PublicNavigation
 
         foreach ($byParent[$parentId] ?? [] as $item) {
             $href = $item->resolvedHref();
-            if ($href === null) {
+            if ($href === null || ! $this->routeHasContent($href)) {
                 continue;
             }
 

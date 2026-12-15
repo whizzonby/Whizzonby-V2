@@ -114,4 +114,53 @@ Version-controlled in `apps/backend/database/migrations`. Verified on PostgreSQL
 
 ## Future tables (not created, documented only)
 
-Created by the sprint that needs them, never speculatively: `organisations`, `contacts`, `opportunities`, `follow_ups`, `proposals` (Business Development); `procurement_documents`, `document_requests`, `capability_statements` (Procurement); `projects`, `case_studies`, `technologies` (Portfolio); `articles`, `newsletter_subscribers` (Marketing); `redirects` (SEO). See [MODULE_BOUNDARIES.md](MODULE_BOUNDARIES.md).
+Created by the sprint that needs them, never speculatively: `organisations`, `contacts`, `opportunities`, `follow_ups`, `proposals` (Business Development); `procurement_documents`, `document_requests`, `capability_statements` (Procurement); `articles`, `newsletter_subscribers` (Marketing); `redirects` (SEO). See [MODULE_BOUNDARIES.md](MODULE_BOUNDARIES.md).
+
+## Sprint 3: portfolio, products, industries
+
+Migration `2026_12_16_000100_create_portfolio_tables` (tested: migrate, rollback, migrate).
+
+```mermaid
+erDiagram
+  projects ||--o{ project_service : ""
+  projects ||--o{ project_industry : ""
+  projects ||--o{ project_technology : ""
+  projects ||--o{ project_media : ""
+  projects ||--o{ project_evidence : ""
+  projects ||--o| case_studies : "one canonical"
+  projects |o--o{ products : ""
+  services ||--o{ project_service : ""
+  industries ||--o{ project_industry : ""
+  industries ||--o{ industry_service : ""
+  services ||--o{ industry_service : ""
+  technologies ||--o{ project_technology : ""
+  media_assets ||--o{ project_media : ""
+  media_assets |o--o{ products : "logo"
+  projects ||--o{ content_approvals : "morph"
+  case_studies ||--o{ content_approvals : "morph"
+  products ||--o{ content_approvals : "morph"
+  users ||--o{ preview_tokens : "issued"
+  enquiries }o--o| projects : "context"
+  enquiries }o--o| case_studies : "context"
+  enquiries }o--o| products : "context"
+  enquiries }o--o| industries : "context"
+```
+
+| Table | Purpose | Constraints and deletion | Notes |
+|---|---|---|---|
+| `projects` | Public claims + private verification record + workflow | `slug` unique; indexes (`publication_status`,`published_at`), (`is_featured`,`display_order`), `classification`, `implementation_status`; soft delete; user FKs **nullOnDelete** | `approved_fingerprint` = SHA-256 of the material claims at approval |
+| `project_service`, `project_industry`, `project_technology` | Relationships | composite PK; project **cascade**; service/industry/technology **restrictOnDelete** | `sort_order` |
+| `project_media` | Screenshots, logos, photos, diagrams | unique (`project_id`,`media_asset_id`); asset **restrictOnDelete** | `publish_permitted`, `is_cover`, diagram `title`/`description`/`version` |
+| `project_evidence` | **Private** evidence | project **cascade**; file on the private `evidence` disk | `verified_at`/`verified_by`; reference and notes redacted from the audit log |
+| `case_studies` | Engineering narrative | `project_id` **unique** (one canonical page) and **restrictOnDelete**; `slug` unique; soft delete | jsonb lists + typed `sections` |
+| `products` | What a product does | `slug` unique; project **nullOnDelete**; logo **nullOnDelete**; soft delete | links stored with `*_verified` flags |
+| `industries` | Seven sector pages | `slug` unique (fixed list); soft delete; simple draft/published | jsonb lists; `industry_service` pivot |
+| `technologies` | Reusable labels | `slug` unique; used technologies can't be deleted | no landing pages |
+| `content_approvals` | Publication history | morph; index (type, id, created_at) | **append-only** (update/delete throw) |
+| `preview_tokens` | Expiring draft previews | `token_hash` unique (SHA-256 only); `expires_at` index; creator **cascade** | 30-minute lifetime |
+| `media_assets.is_fixture` | Development fixture flag | — | can never be made public |
+| `enquiries.project_id` / `product_id` / `case_study_id` / `industry_id` | Validated enquiry context | **nullOnDelete** | only published references are stored |
+
+**Publication safeguards in the data layer:** workflow columns are not mass assignable and can only change inside `PublicationWorkflow` (transactions with row locks). Public reads require `publication_status = published`, approval columns present **and** the stored fingerprint matching the current claims, so even a direct SQL edit of a claim hides the record.
+
+**Seeding:** `PortfolioSeeder` (called by `ContentSeeder`; safe everywhere): 27 technologies, 7 published industries, 7 **draft** project candidates (no permissions, unverified evidence), and navigation. Development only: `php artisan portfolio:fixtures --images|--publish|--remove`.

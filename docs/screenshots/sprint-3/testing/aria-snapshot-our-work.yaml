@@ -1,0 +1,124 @@
+- main:
+  - region "Engineering technology in practice.":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+        - listitem: Our work
+    - paragraph: Our work
+    - heading "Engineering technology in practice." [level=1]
+    - paragraph: Explore the products, engineering initiatives and technical solutions that demonstrate our approach to software development, cloud infrastructure and digital innovation.
+    - paragraph: Each project is labelled with its type (for example internal product, research or client engagement) and its current status, so you can see exactly what has been built.
+  - region "Selected work":
+    - paragraph: Featured
+    - heading "Selected work" [level=2]
+    - article "[DEV FIXTURE] Platform project":
+      - paragraph: "Project type: Internal Product"
+      - heading "[DEV FIXTURE] Platform project" [level=3]
+      - paragraph: Development fixture used to test portfolio layouts, filters and search. Not a real project.
+      - list "Technologies":
+        - listitem: Next.js
+        - listitem: Laravel
+        - listitem: PostgreSQL
+      - text: "Status: Implemented"
+      - list "Demonstrated capabilities":
+        - listitem: Fixture capability one
+        - listitem: Fixture capability two
+      - 'link "Read the case study : [DEV FIXTURE] Platform project"':
+        - /url: /case-studies/dev-fixture-case-study
+    - article "[DEV FIXTURE] Mobile project":
+      - paragraph: "Project type: Technology Prototype"
+      - heading "[DEV FIXTURE] Mobile project" [level=3]
+      - paragraph: Development fixture used to test portfolio layouts, filters and search. Not a real project.
+      - list "Technologies":
+        - listitem: Dart
+        - listitem: Flutter
+      - text: "Status: Prototype"
+      - list "Demonstrated capabilities":
+        - listitem: Fixture capability one
+        - listitem: Fixture capability two
+      - 'link "View the project : [DEV FIXTURE] Mobile project"':
+        - /url: /our-work/dev-fixture-mobile
+  - region "All projects":
+    - paragraph: Portfolio
+    - heading "All projects" [level=2]
+    - search "Filter and search projects":
+      - text: Search projects
+      - searchbox "Search projects"
+      - text: Service
+      - combobox "Service":
+        - option "All services" [selected]
+        - option "AI & Data Solutions (1)"
+        - option "Cybersecurity (1)"
+        - option "Mobile Application Development (1)"
+        - option "Software Engineering (1)"
+      - text: Industry
+      - combobox "Industry":
+        - option "All industries" [selected]
+        - option "Financial Services (1)"
+        - option "Retail & Commerce (1)"
+        - option "Transport & Logistics (1)"
+      - text: Project type
+      - combobox "Project type":
+        - option "All types" [selected]
+        - option "Internal Product (1)"
+        - option "Research & Development (1)"
+        - option "Technology Prototype (1)"
+      - text: Technology
+      - combobox "Technology":
+        - option "All technologies" [selected]
+        - option "Dart (1)"
+        - option "Flutter (1)"
+        - option "Laravel (1)"
+        - option "Next.js (1)"
+        - option "PostgreSQL (1)"
+        - option "Python (1)"
+        - option "scikit-learn (1)"
+      - text: Status
+      - combobox "Status":
+        - option "Any status" [selected]
+        - option "Implemented (1)"
+        - option "Prototype (1)"
+        - option "Research (1)"
+      - button "Apply filters"
+      - paragraph: 3 projects
+    - list:
+      - listitem:
+        - 'link "Internal Product [DEV FIXTURE] Platform project Development fixture used to test portfolio layouts, filters and search. Not a real project. Technologies Status: Implemented"':
+          - /url: /case-studies/dev-fixture-case-study
+          - text: Internal Product
+          - heading "[DEV FIXTURE] Platform project" [level=3]
+          - paragraph: Development fixture used to test portfolio layouts, filters and search. Not a real project.
+          - list "Technologies":
+            - listitem: Next.js
+            - listitem: Laravel
+            - listitem: PostgreSQL
+          - text: "Status: Implemented"
+      - listitem:
+        - 'link "Technology Prototype [DEV FIXTURE] Mobile project Development fixture used to test portfolio layouts, filters and search. Not a real project. Technologies Status: Prototype"':
+          - /url: /our-work/dev-fixture-mobile
+          - text: Technology Prototype
+          - heading "[DEV FIXTURE] Mobile project" [level=3]
+          - paragraph: Development fixture used to test portfolio layouts, filters and search. Not a real project.
+          - list "Technologies":
+            - listitem: Dart
+            - listitem: Flutter
+          - text: "Status: Prototype"
+      - listitem:
+        - 'link "Research & Development [DEV FIXTURE] Research project Development fixture used to test portfolio layouts, filters and search. Not a real project. Technologies Status: Research"':
+          - /url: /our-work/dev-fixture-research
+          - text: Research & Development
+          - heading "[DEV FIXTURE] Research project" [level=3]
+          - paragraph: Development fixture used to test portfolio layouts, filters and search. Not a real project.
+          - list "Technologies":
+            - listitem: Python
+            - listitem: scikit-learn
+          - text: "Status: Research"
+  - region "Discuss a similar engineering requirement":
+    - heading "Discuss a similar engineering requirement" [level=2]
+    - paragraph: Tell us what you're planning. We'll respond to discuss it and suggest a sensible first step.
+    - link "Start an enquiry":
+      - /url: /contact
+    - link "Read our case studies":
+      - /url: /case-studies

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 /**
  * A stored file and its licensing record. Website images are uploaded through MediaUploader
@@ -25,6 +26,7 @@ use Illuminate\Support\Str;
  * @property ?string $alt_text
  * @property ?string $caption
  * @property string $visibility
+ * @property bool $is_fixture
  * @property ?string $source_url
  * @property ?string $creator
  * @property ?string $licence
@@ -43,11 +45,17 @@ class MediaAsset extends Model
     protected static function booted(): void
     {
         static::creating(fn (MediaAsset $m) => $m->uuid ??= (string) Str::uuid());
+        // Labelled development fixtures (Sprint 3) must never become public website images.
+        static::saving(function (MediaAsset $m) {
+            if ($m->is_fixture && $m->visibility === self::VISIBILITY_PUBLIC) {
+                throw ValidationException::withMessages(['visibility' => 'Development fixture images can never be made public.']);
+            }
+        });
     }
 
     protected function casts(): array
     {
-        return ['size_bytes' => 'integer', 'width' => 'integer', 'height' => 'integer'];
+        return ['size_bytes' => 'integer', 'width' => 'integer', 'height' => 'integer', 'is_fixture' => 'boolean'];
     }
 
     /** Same-origin URL served by MediaController (the frontend proxies /media to the backend). */

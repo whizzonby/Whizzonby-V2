@@ -3,10 +3,15 @@
 namespace App\Modules\Enquiries\Models;
 
 use App\Modules\Audit\Concerns\Auditable;
+use App\Modules\Content\Models\Service;
 use App\Modules\Enquiries\EnquiryBudget;
 use App\Modules\Enquiries\EnquiryCategory;
 use App\Modules\Enquiries\EnquiryStatus;
 use App\Modules\Identity\Models\User;
+use App\Modules\Portfolio\Models\CaseStudy;
+use App\Modules\Portfolio\Models\Industry;
+use App\Modules\Portfolio\Models\Product;
+use App\Modules\Portfolio\Models\Project;
 use Database\Factories\EnquiryFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -43,6 +48,10 @@ use Illuminate\Support\Carbon;
  * @property ?Carbon $internal_notified_at
  * @property ?Carbon $acknowledged_at
  * @property ?Carbon $closed_at
+ * @property ?int $project_id
+ * @property ?int $product_id
+ * @property ?int $case_study_id
+ * @property ?int $industry_id
  * @property Carbon $created_at
  */
 class Enquiry extends Model
@@ -95,6 +104,42 @@ class Enquiry extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    /** @return BelongsTo<Project, $this> */
+    public function project(): BelongsTo
+    {
+        return $this->belongsTo(Project::class)->withTrashed();
+    }
+
+    /** @return BelongsTo<Product, $this> */
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class)->withTrashed();
+    }
+
+    /** @return BelongsTo<CaseStudy, $this> */
+    public function caseStudy(): BelongsTo
+    {
+        return $this->belongsTo(CaseStudy::class)->withTrashed();
+    }
+
+    /** @return BelongsTo<Industry, $this> */
+    public function industry(): BelongsTo
+    {
+        return $this->belongsTo(Industry::class)->withTrashed();
+    }
+
+    /** Human-readable list of where the enquiry came from. @return array<string,string> */
+    public function contextLines(): array
+    {
+        return array_filter([
+            'Related service' => $this->service_slug ? (Service::query()->where('slug', $this->service_slug)->value('title') ?? $this->service_slug) : null,
+            'Related project' => $this->project?->title,
+            'Related case study' => $this->caseStudy?->title,
+            'Related product' => $this->product?->name,
+            'Related industry' => $this->industry?->title,
+        ]);
     }
 
     /** @return HasMany<EnquiryNote, $this> */

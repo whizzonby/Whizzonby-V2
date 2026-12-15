@@ -1,4 +1,4 @@
-# Threat Model (Sprints 1–2)
+# Threat Model (Sprints 1–3)
 
 Method: STRIDE over the components that exist today. To be revisited when enquiries (Sprint 2) and document uploads (Sprint 4) add new trust boundaries.
 
@@ -58,3 +58,20 @@ New boundary **TB5:** anonymous visitors submit enquiries (Internet → Next.js 
 ## Still out of scope
 
 Document uploads for procurement (malware scanning; Sprint 4), payment, multi-tenant data.
+
+## Sprint 3 additions
+
+New assets: **portfolio claims** (credibility), **private evidence** (may include client confirmations and repository locations), **draft previews**.
+
+| Threat | Example | Controls | Residual |
+|---|---|---|---|
+| **T**ampering | An editor changes an approved claim to something unverified | Fingerprint reset to Draft; public fingerprint check; audit log; history | Low |
+| **T**ampering | Direct database edit of a published claim | Public read model hides fingerprint mismatches | Low |
+| **T**ampering | Malicious SVG diagram (XSS, XXE, tracking) | Allowlist sanitiser, sandbox CSP, `<img>` rendering | Low |
+| **I**nformation disclosure | Evidence or internal notes leak via API or audit | Explicit presenter; evidence permission; redaction | Low |
+| **I**nformation disclosure | Draft found via guessed URL, sitemap, search, related content, cache | Single snapshot; 404 for drafts; tested per channel | Low |
+| **I**nformation disclosure | Leaked preview link | 30-minute expiry, record-bound, issuer deactivation revokes, noindex and no-store, no referrer | Medium (a link is a bearer credential while valid); don't share links outside the team |
+| **I**nformation disclosure | Screenshots containing personal data or secrets | Images private until explicitly permitted; checklist; fixtures can't be published | Medium: relies on the reviewer's inspection |
+| **S**poofing / **R**epudiation | Approver denies approving a claim | Reviewer, date and fingerprint recorded in append-only history plus audit | Low |
+| **E**levation of privilege | Content Manager approves their own claims | `portfolio.approve` not granted; enforced server-side | Low |
+| **I**nformation disclosure | Open redirect or `javascript:` link via product URLs | https-only validation, store host pinning, verified flag | Low |

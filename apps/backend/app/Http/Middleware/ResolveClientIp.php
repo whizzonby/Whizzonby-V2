@@ -25,6 +25,15 @@ class ResolveClientIp
         return $next($request);
     }
 
+    /** True only for requests from the Next.js server (valid shared internal token). */
+    public static function hasInternalToken(Request $request): bool
+    {
+        $token = (string) config('whizzonby.internal_api_token', '');
+        $sent = (string) $request->headers->get('X-Internal-Token', '');
+
+        return $token !== '' && $sent !== '' && hash_equals($token, $sent);
+    }
+
     public static function fromRequest(Request $request): string
     {
         $token = (string) config('whizzonby.internal_api_token', '');

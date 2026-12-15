@@ -137,10 +137,13 @@ describe('navigation structure', function () {
         $this->seed(ContentSeeder::class);
         $header = $this->getJson('/api/v1/site/navigation')->json('data.header');
 
-        expect(array_column($header, 'label'))->toBe(['Services', 'Company', 'Contact us'])
+        // Sprint 3: Industries is live. Our Work is visible in the CMS but dropped publicly
+        // while no portfolio content is published.
+        expect(array_column($header, 'label'))->toBe(['Services', 'Industries', 'Company', 'Contact us'])
             ->and(end($header)['style'])->toBe('cta');
+        expect(NavigationItem::where('label', 'Our Work')->first()->is_visible)->toBeTrue();
         // Future sections exist but are hidden.
-        expect(NavigationItem::where('label', 'Industries')->first()->is_visible)->toBeFalse();
+        expect(NavigationItem::where('label', 'Procurement')->first()->is_visible)->toBeFalse();
     });
 
     it('hides footer links to legal pages until they are published', function () {

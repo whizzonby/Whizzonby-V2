@@ -11,6 +11,7 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Role;
 use App\Modules\Settings\Models\SiteSetting;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -80,8 +81,13 @@ class DevelopmentSeeder extends Seeder
         NavigationItem::query()->where('label', 'like', '[DEV]%')->orWhere(fn ($q) => $q->where('label', 'Capabilities')->where('url', '/#capabilities'))->get()
             ->each(fn (NavigationItem $i) => $i->delete());
 
-        // Real website content (services, draft legal notices, navigation).
+        // Real website content (services, draft legal notices, industries, private portfolio drafts, navigation).
         $this->call(ContentSeeder::class);
+
+        // Sprint 3: labelled placeholder images on the private portfolio drafts (never publishable),
+        // so administrators can preview layouts. Published "[DEV FIXTURE]" records are opt-in:
+        //   php artisan portfolio:fixtures --publish   (used by the end-to-end tests)
+        Artisan::call('portfolio:fixtures', ['--images' => true]);
 
         // Visible but linked to a DRAFT page, so it must NOT appear publicly (shows the publish gate working).
         $header = NavigationMenu::where('key', NavigationMenu::HEADER)->firstOrFail();

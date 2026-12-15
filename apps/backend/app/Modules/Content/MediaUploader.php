@@ -13,9 +13,10 @@ use Illuminate\Validation\ValidationException;
  *
  * - Decides the type from the actual bytes (finfo + GD decode), never from the extension or the
  *   client-supplied MIME type.
- * - JPEG, PNG and WebP only. SVG is rejected: no sanitisation pipeline exists for it.
- * - Every image is decoded and re-encoded with GD. This strips EXIF/GPS metadata and any
- *   appended payloads (polyglot files).
+ * - JPEG, PNG and WebP are decoded and re-encoded with GD. This strips EXIF/GPS metadata and
+ *   any appended payloads (polyglot files).
+ * - SVG (architecture diagrams, Sprint 3) is accepted only after being rebuilt by the
+ *   allowlist SvgSanitizer: no scripts, handlers, external references or embedded content.
  * - Stored under a random UUID name on the non-public `website_media` disk. Files are served
  *   only by MediaController, and only while the asset is marked public.
  *
@@ -50,8 +51,13 @@ class MediaUploader
 
         // Suppressed: an unreadable file (e.g. locked by antivirus) must fail validation, not throw.
         $mime = @(new \finfo(FILEINFO_MIME_TYPE))->file($path) ?: '';
+        $looksLikeSvg = $mime === 'image/svg+xml'
+            || (in_array($mime, ['text/xml', 'application/xml', 'text/plain'], true) && strtolower(pathinfo($original, PATHINFO_EXTENSION)) === 'svg');
+        if ($looksLikeSvg) {
+            return $this->storeSvg((string) @file_get_contents($path), $original, $attributes);
+        }
         if (! isset(self::TYPES[$mime])) {
-            throw ValidationException::withMessages(['file' => 'Only JPEG, PNG and WebP images are accepted.']);
+            throw ValidationException::withMessages(['file' => 'Only JPEG, PNG, WebP and SVG (diagram) images are accepted.']);
         }
 
         $info = @getimagesize($path);
@@ -69,9 +75,25 @@ class MediaUploader
         $encoded = $this->reencode($image, $mime);
         imagedestroy($image);
 
+        return $this->persist($encoded, self::TYPES[$mime], $mime, $width, $height, $original, $attributes);
+    }
+
+    /** @param array<string,mixed> $attributes */
+    private function storeSvg(string $svg, string $original, array $attributes): MediaAsset
+    {
+        $sanitizer = app(SvgSanitizer::class);
+        $clean = $sanitizer->sanitise($svg);
+        [$width, $height] = $sanitizer->dimensions($clean);
+
+        return $this->persist($clean, 'svg', 'image/svg+xml', $width, $height, $original, $attributes);
+    }
+
+    /** @param array<string,mixed> $attributes */
+    private function persist(string $bytes, string $extension, string $mime, ?int $width, ?int $height, string $original, array $attributes): MediaAsset
+    {
         $uuid = (string) Str::uuid();
-        $storedPath = 'images/'.now()->format('Y/m').'/'.$uuid.'.'.self::TYPES[$mime];
-        Storage::disk(self::DISK)->put($storedPath, $encoded);
+        $storedPath = 'images/'.now()->format('Y/m').'/'.$uuid.'.'.$extension;
+        Storage::disk(self::DISK)->put($storedPath, $bytes);
 
         return MediaAsset::query()->create([
             'uuid' => $uuid,
@@ -79,10 +101,11 @@ class MediaUploader
             'path' => $storedPath,
             'original_filename' => Str::limit(basename($original), 250, ''),
             'mime_type' => $mime,
-            'size_bytes' => strlen($encoded),
+            'size_bytes' => strlen($bytes),
             'width' => $width,
             'height' => $height,
             'visibility' => $attributes['visibility'] ?? MediaAsset::VISIBILITY_PRIVATE,
+            'is_fixture' => (bool) ($attributes['is_fixture'] ?? false),
             'uploaded_by' => auth()->id(),
         ] + array_intersect_key($attributes, array_flip(['alt_text', 'caption', 'source_url', 'creator', 'licence', 'licence_url'])));
     }

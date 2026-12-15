@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next"
 import { Inter, Manrope } from "next/font/google"
 
 import { SkipLink } from "@/components/navigation/skip-link"
-import { Toaster } from "@/components/ui/sonner"
-import { TooltipProvider } from "@/components/ui/tooltip"
 import { env } from "@/lib/env"
 
 import "./globals.css"
@@ -13,8 +11,11 @@ import "./globals.css"
  * next/font downloads them at build time and serves them from this origin, so visitors
  * make no request to Google. See docs/design/BRAND_GUIDELINES.md.
  */
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", weight: ["600", "700"], display: "swap" })
+// Not preloaded (Sprint 3 mobile performance work): on slow connections the two preloads competed
+// with the render-blocking stylesheet and the hero image. With display "swap" and next/font's
+// metric-matched fallback faces, text renders immediately and the swap causes no layout shift.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: false })
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", weight: ["600", "700"], display: "swap", preload: false })
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
@@ -36,8 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-GB" className={`${inter.variable} ${manrope.variable}`}>
       <body>
         <SkipLink />
-        <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
-        <Toaster />
+        {children}
       </body>
     </html>
   )

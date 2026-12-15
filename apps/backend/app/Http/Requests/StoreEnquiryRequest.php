@@ -36,7 +36,14 @@ class StoreEnquiryRequest extends FormRequest
             'expected_start' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:today', 'before:+5 years'],
             'description' => ['required', 'string', 'min:20', 'max:5000'],
             'privacy_acknowledged' => ['accepted'],
-            'source' => ['nullable', 'string', 'in:website_contact,service_page,partnerships_page'],
+            'source' => ['nullable', 'string', 'in:website_contact,service_page,partnerships_page,portfolio_page,case_study_page,product_page,industry_page'],
+            // Optional context (Sprint 3 §37): slugs only. References that aren't published are
+            // dropped by EnquiryService, never stored.
+            'context_service' => ['nullable', 'string', 'max:80', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
+            'context_project' => ['nullable', 'string', 'max:80', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
+            'context_case_study' => ['nullable', 'string', 'max:80', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
+            'context_product' => ['nullable', 'string', 'max:80', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
+            'context_industry' => ['nullable', 'string', 'max:80', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
             // Anti-spam signals (never shown as errors)
             'website' => ['nullable', 'string', 'max:200'],
             'form_elapsed_ms' => ['nullable', 'integer', 'min:0'],

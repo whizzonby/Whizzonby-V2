@@ -16,8 +16,20 @@ import { submitEnquiry, type EnquiryFormState } from "./actions"
 
 const initialState: EnquiryFormState = { status: "idle" }
 
+/** A validated reference to the published page the visitor came from (Sprint 3 §37). */
+export interface EnquiryContextItem {
+  key: "service" | "project" | "case_study" | "product" | "industry"
+  slug: string
+  label: string
+  hidden?: boolean
+}
+
+const SOURCE_FOR: Record<EnquiryContextItem["key"], string> = {
+  case_study: "case_study_page", project: "portfolio_page", product: "product_page", industry: "industry_page", service: "service_page",
+}
+
 /** Enquiry form (Sprint 2 §19). Accessible validation, preserved values, duplicate-submit protection. */
-export function EnquiryForm({ privacyNoticePublished }: { privacyNoticePublished: boolean }) {
+export function EnquiryForm({ privacyNoticePublished, context = [] }: { privacyNoticePublished: boolean; context?: EnquiryContextItem[] }) {
   const [state, formAction, pending] = useActionState(submitEnquiry, initialState)
   const search = useSearchParams()
   const startedAt = React.useRef<number>(0)
@@ -68,6 +80,19 @@ export function EnquiryForm({ privacyNoticePublished }: { privacyNoticePublished
       className="flex flex-col gap-7"
     >
       <p id="form-intro" className="type-small text-muted-foreground">All fields are required unless marked optional.</p>
+
+      {context.some((c) => !c.hidden) ? (
+        <div className="flex flex-col gap-2 border-l-4 border-violet bg-warm p-4">
+          <p className="type-h6">Your enquiry relates to</p>
+          <ul className="flex flex-col gap-1 type-body">
+            {context.filter((c) => !c.hidden).map((c) => <li key={c.key}>{c.label}</li>)}
+          </ul>
+          <p className="type-small text-muted-foreground">
+            We&apos;ll include this with your enquiry. <Link href="/contact" className="underline underline-offset-4">Make a general enquiry instead</Link>.
+          </p>
+        </div>
+      ) : null}
+      {context.map((c) => <input key={c.key} type="hidden" name={`context_${c.key}`} value={c.slug} />)}
 
       {state.status === "error" ? (
         <div ref={errorSummaryRef} tabIndex={-1} className="focus:outline-none">
@@ -143,7 +168,7 @@ export function EnquiryForm({ privacyNoticePublished }: { privacyNoticePublished
         <input id="enq-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <input ref={elapsedRef} type="hidden" name="form_elapsed_ms" defaultValue="0" />
-      <input type="hidden" name="source" value={preselected && preselected !== "general" ? "service_page" : "website_contact"} />
+      <input type="hidden" name="source" value={context.length > 0 ? SOURCE_FOR[context.find((c) => !c.hidden)?.key ?? context[0].key] : preselected && preselected !== "general" ? "service_page" : "website_contact"} />
 
       <div>
         <SubmitButton pending={pending} pendingLabel="Sending your enquiry…" size="lg">Send enquiry</SubmitButton>

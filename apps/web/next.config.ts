@@ -66,7 +66,24 @@ const nextConfig: NextConfig = {
     return [{ source: "/media/:path*", destination: `${api}/media/:path*` }]
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }]
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Filtered or paginated portfolio URLs (Sprint 3 §40): crawlable links, but never indexed.
+      ...["service", "industry", "classification", "technology", "status", "q", "page"].map((key) => ({
+        source: "/our-work",
+        has: [{ type: "query" as const, key }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      })),
+      // Draft previews (Sprint 3 §33): never cached by browsers or proxies, never indexed.
+      {
+        source: "/preview/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+    ]
   },
   turbopack: {
     rules: {

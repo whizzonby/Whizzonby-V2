@@ -66,6 +66,9 @@ class EnquiryResource extends Resource
                 TextEntry::make('budget')->formatStateUsing(fn (?EnquiryBudget $state) => $state?->label())->placeholder('Not provided'),
                 TextEntry::make('expected_start')->date('j M Y')->placeholder('Not provided'),
                 TextEntry::make('source')->formatStateUsing(fn (string $state) => str_replace('_', ' ', ucfirst($state))),
+                TextEntry::make('context')->label('Came from')->columnSpanFull()
+                    ->state(fn (Enquiry $record) => collect($record->contextLines())->map(fn ($v, $k) => "$k: $v")->values()->all() ?: null)
+                    ->listWithLineBreaks()->placeholder('No page context'),
                 TextEntry::make('description')->label('Project or enquiry description')->columnSpanFull()
                     ->extraAttributes(['class' => 'whitespace-pre-line']),
             ]),

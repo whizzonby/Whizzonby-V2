@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Whizzonby Platform API
-  version: "1.1.0-sprint2"
+  version: "1.2.0-sprint3"
   description: |
     Public endpoints consumed server-to-server by the Next.js website (read-only, plus the enquiry submission).
     Every field is returned only after it has been verified and approved for publication.
@@ -14,6 +14,7 @@ tags:
   - name: Site
   - name: Content
   - name: Enquiries
+  - name: Portfolio
 
 paths:
   /health:
@@ -187,7 +188,12 @@ paths:
                 expected_start: { type: [string, "null"], format: date, description: "Today or later, within 5 years" }
                 description: { type: string, minLength: 20, maxLength: 5000 }
                 privacy_acknowledged: { type: boolean, const: true }
-                source: { type: [string, "null"], enum: [website_contact, service_page, partnerships_page, null] }
+                source: { type: [string, "null"], enum: [website_contact, service_page, partnerships_page, portfolio_page, case_study_page, product_page, industry_page, null] }
+                context_service: { type: [string, "null"], description: "Optional page context (slug). Unpublished or unknown references are dropped, not stored." }
+                context_project: { type: [string, "null"] }
+                context_case_study: { type: [string, "null"] }
+                context_product: { type: [string, "null"] }
+                context_industry: { type: [string, "null"] }
                 website: { type: [string, "null"], description: "Honeypot. Must be empty." }
                 form_elapsed_ms: { type: [integer, "null"], description: "Time since the form rendered; under 3 s is treated as automated." }
       responses:
@@ -204,6 +210,96 @@ paths:
         "422": { description: "Validation failed; `error.details` maps field names to messages" }
         "429": { $ref: "#/components/responses/RateLimited" }
         "500": { description: "Could not be stored; generic message only" }
+  /projects:
+    get:
+      tags: [Portfolio]
+      summary: Published, approved projects (filterable, searchable, paginated)
+      description: |
+        Only projects that are published AND whose approved claims are unchanged (fingerprint check).
+        Search covers the title and approved summary only. `meta.facets` lists filter options that
+        have published projects behind them.
+      parameters:
+        - { name: service, in: query, schema: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$" } }
+        - { name: industry, in: query, schema: { type: string } }
+        - { name: technology, in: query, schema: { type: string } }
+        - { name: classification, in: query, schema: { type: string, enum: [internal_product, client_engagement, engineering_project, research_development, technology_prototype, technology_adaptation] } }
+        - { name: status, in: query, schema: { type: string, enum: [concept, research, prototype, in_development, beta, implemented, production_deployed, archived] } }
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: featured, in: query, schema: { type: boolean } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 48, default: 12 } }
+      responses:
+        "200": { description: "Envelope: `data` ProjectSummary[]; `meta.pagination` {total, page, per_page, last_page}; `meta.facets` {service, industry, classification, technology, status}: [{value, label, count}]" }
+        "422": { description: "Invalid filter (`error.details` per field)" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /projects/{slug}:
+    get:
+      tags: [Portfolio]
+      summary: One published project (overview, facts, permitted media, related work)
+      description: "`href` is the canonical page: the case study's path when one is published."
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: "ProjectDetail. Never includes the verification record, evidence, reviewer, internal notes or storage paths." }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /case-studies:
+    get:
+      tags: [Portfolio]
+      summary: Published case studies (filter by service or industry)
+      parameters:
+        - { name: service, in: query, schema: { type: string } }
+        - { name: industry, in: query, schema: { type: string } }
+      responses:
+        "200": { description: "CaseStudySummary[] (+ pagination)" }
+  /case-studies/{slug}:
+    get:
+      tags: [Portfolio]
+      summary: One published case study (visible only while its project is visible)
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: "CaseStudyDetail: narrative sections, facts from the project, media, related work" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /products:
+    get:
+      tags: [Portfolio]
+      summary: Published products
+      responses:
+        "200": { description: "ProductSummary[]" }
+  /products/{slug}:
+    get:
+      tags: [Portfolio]
+      summary: One published product. Only verified links are included.
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: "ProductDetail" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /industries:
+    get:
+      tags: [Portfolio]
+      summary: Published industry pages
+      responses:
+        "200": { description: "IndustrySummary[]" }
+  /industries/{slug}:
+    get:
+      tags: [Portfolio]
+      summary: One industry page with its relevant services and published projects
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: "IndustryDetail" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /preview/{token}:
+    get:
+      tags: [Portfolio]
+      summary: Draft preview (Next.js server only)
+      description: |
+        Requires `X-Internal-Token` and a valid, unexpired preview token issued from the admin panel
+        (30 minutes, record-bound). Responses are `private, no-store` and `X-Robots-Tag: noindex`.
+        Anything else returns 404.
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string, pattern: "^[A-Za-z0-9]{64}$" } }
+        - { name: X-Internal-Token, in: header, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "{type: project|case_study|product|portfolio, data}; image URLs use /media/preview/{token}/…" }
+        "404": { $ref: "#/components/responses/NotFound" }
 components:
   headers:
     RequestId:
