@@ -72,3 +72,21 @@ it('refuses to run in production', function () {
     $this->artisan('crm:fixtures')->assertFailed();
     expect(Organisation::query()->count())->toBe(0);
 });
+
+it('never deletes a company fact that was changed after the fixtures were created (Sprint 6 fix)', function () {
+    $this->artisan('crm:fixtures')->assertSuccessful();
+    // The owner then enters and verifies the real legal name in the admin.
+    $s = SiteSetting::query()->where(['group' => 'legal', 'key' => 'legal_name'])->firstOrFail();
+    $s->value = 'Real Company Ltd';
+    $s->save();
+    $this->artisan('crm:fixtures --remove')->assertSuccessful();
+    expect(SiteSetting::query()->where(['group' => 'legal', 'key' => 'legal_name'])->value('value'))->toBe('Real Company Ltd');
+});
+
+it('still recognises fixture values in ledgers written before the fix', function () {
+    $s = new SiteSetting;
+    $s->forceFill(['group' => 'legal', 'key' => 'legal_name', 'value' => '[DEV FIXTURE] Whizzonby Example Ltd']);
+    expect(SiteSetting::stillFixtureValue($s, ['previous' => null]))->toBeTrue();
+    $s->value = 'Whizzonby Ltd.';
+    expect(SiteSetting::stillFixtureValue($s, ['previous' => null]))->toBeFalse();
+});

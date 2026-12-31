@@ -44,6 +44,9 @@ enum Role: string
         $readOnly = [P::DashboardView, P::SettingsView, P::NavigationView, P::PagesView, P::ServicesView, P::MediaView,
             P::PortfolioView, P::IndustriesView];
         $enquiries = [P::EnquiriesView, P::EnquiriesUpdate];
+        // Sprint 6: preparing and publishing editorial content. Approval (insights.approve) and
+        // author verification stay with Administrators (spec §49: approval distinct from editing).
+        $editorial = [P::InsightsView, P::InsightsCreate, P::InsightsEdit, P::InsightsReview, P::InsightsPublish, P::TopicsManage];
         // Day-to-day CRM work (Sprint 5). Contacts are personal data: never in $readOnly.
         $crm = [P::CrmOrganisationsView, P::CrmOrganisationsManage, P::CrmContactsView, P::CrmContactsManage,
             P::CrmLeadsView, P::CrmLeadsManage, P::CrmLeadsConvert, P::CrmOpportunitiesView, P::CrmOpportunitiesManage,
@@ -69,6 +72,7 @@ enum Role: string
                 P::PortfolioView, P::PortfolioCreate, P::PortfolioUpdate, P::PortfolioReview,
                 P::PortfolioPublish, P::PortfolioArchive,
                 P::IndustriesView, P::IndustriesManage,
+                ...$editorial, P::SeoManage,
             ],
             // Business Development runs the CRM and prepares commercial documents. Approving
             // proposals and quotations, confirming contract execution, approving tax rates and
@@ -80,7 +84,9 @@ enum Role: string
                 P::CrmCommunicationsSend, P::CrmTemplatesManage, P::CrmTasksViewAll,
                 P::PartnershipsView, P::PartnershipsManage,
                 ...$commercial, P::ProposalsSubmit,
-                P::ReportsView, P::ReportsExport],
+                P::ReportsView, P::ReportsExport,
+                // Marketing outcomes that reach the CRM (attribution reports), read-only.
+                P::InsightsView, P::CampaignsView, P::AnalyticsView],
             // Runs procurement day to day, with the CRM records a tender needs. Verification and
             // approval of claims, documents and capability statements stay with Administrators.
             self::ProcurementManager => [...$readOnly, ...$enquiries,
@@ -95,7 +101,13 @@ enum Role: string
                 P::QuotationsView, P::ContractsView, P::CommercialDocumentsView, P::CommercialDocumentsManage,
                 P::ReportsView,
             ],
-            self::MarketingManager, self::Viewer => $readOnly,
+            // Prepares campaigns, landing pages and emails and reads analytics. Approving campaigns and
+            // emails, sending to subscribers, exporting subscribers and managing suppressions stay
+            // with Administrators. No access to CRM, contracts or commercial documents (spec §49).
+            self::MarketingManager => [...$readOnly, ...$editorial,
+                P::CampaignsView, P::CampaignsManage, P::LandingPagesManage, P::EmailCampaignsManage,
+                P::SubscribersView, P::AnalyticsView, P::SeoManage, P::RedirectsManage],
+            self::Viewer => $readOnly,
         };
     }
 

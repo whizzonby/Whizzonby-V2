@@ -1,4 +1,7 @@
 import type { Metadata } from "next"
+import { TrackView } from "@/components/analytics/track-view"
+import { RelatedInsights } from "@/components/insights"
+import { getRelatedArticles } from "@/lib/insights-data"
 import { notFound } from "next/navigation"
 
 import { CaseStudyView } from "@/components/portfolio/views"
@@ -34,6 +37,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
   const { slug } = await params
   const cs = await getCaseStudy(slug)
   if (!cs) notFound()
+  const insights = await getRelatedArticles("case_study", cs.slug)
 
   // Article: a technical write-up. No ratings, metrics or dates beyond what is published.
   const ld = {
@@ -50,7 +54,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 
   return (
     <>
+      <TrackView event="case_study_view" subject={cs.slug} />
       <CaseStudyView caseStudy={cs} />
+      <RelatedInsights articles={insights} id="case-study-insights-title" surface="warm" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
     </>
   )

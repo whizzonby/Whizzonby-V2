@@ -19,6 +19,8 @@ class DatabaseSeeder extends Seeder
             ProcurementSeeder::class,
             // Sprint 5: email templates and approval policies (four-eyes off). No business records.
             CrmSeeder::class,
+            SeoLegacyRedirectSeeder::class,
+            InsightsEditorialSeeder::class,
         ]);
     }
 }

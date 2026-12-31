@@ -100,7 +100,7 @@ class LeadWorkflow
                 'currency' => $locked->currency,
                 'assigned_to' => $locked->assigned_to,
                 'priority' => $locked->priority->value,
-            ], ['lead_id' => $locked->id, 'enquiry_id' => $locked->enquiry_id], $locked->services()->pluck('services.id')->all());
+            ], ['lead_id' => $locked->id, 'enquiry_id' => $locked->enquiry_id, 'marketing_campaign_id' => $locked->marketing_campaign_id, 'channel' => $locked->channel], $locked->services()->pluck('services.id')->all());
 
             $this->transition($locked, $actor, LeadStatus::Converted, "Converted to opportunity {$opportunity->reference}", function (Lead $l) use ($opportunity) {
                 $l->converted_at = now();

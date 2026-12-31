@@ -73,3 +73,14 @@ Cross-module reads in Sprint 3: Enquiries reads `PublicPortfolio::exists()` to v
 - **Commercial → Settings / Portfolio:** company facts only from verified settings, and proposals may reference only approved, published projects.
 - **Shared deadline engine:** CRM tasks, contracts, milestones, proposals and partnerships register deadlines through `Procurement\DeadlineSync::sync()` and receive reminders through `NotificationCentre` (ADR-041).
 - **Filament layer** (`app/Filament/Crm`) is the only place that combines modules in one screen (conversion action, tender link action, dashboards).
+
+## Sprint 6 modules
+
+| Module | Owns | Depends on | Must not |
+|---|---|---|---|
+| `Insights` | Authors, topics, articles, versions, events, `PublicInsights`, scheduled publication | Content (media, SEO metadata, cache version), Identity (approvals) | Expose drafts; read marketing data |
+| `Seo` | Redirects, social images, `SeoAudit`, legacy redirect import | Content routes (`PublicRoutes`), Insights events (slug changes) | Redirect off-site |
+| `Marketing` | Campaigns, landing pages, newsletter, segments, email campaigns, delivery events, attribution, reports | Insights (article cards), Content, Analytics, BusinessDevelopment through events only | Read CRM records into public output |
+| `Analytics` | Events, aggregation, sanitisers | Nothing (leaf module) | Store identifiers |
+
+Cross-module links use events: `MarketingSuppressed` (BD → Marketing), `NewsletterConsentChanged` (Marketing → BD), `ArticleSlugChanged` (Insights → Seo), enquiry received (Enquiries → Marketing conversion). `PublicRouteProvider` implementations (Content, Portfolio, Insights, Seo, Marketing) feed the route manifest without the Content module knowing about the others.

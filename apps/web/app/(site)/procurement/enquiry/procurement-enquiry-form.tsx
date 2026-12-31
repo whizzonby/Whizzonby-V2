@@ -1,5 +1,7 @@
 "use client"
 
+import { AttributionField } from "@/components/marketing/attribution-field"
+
 import { CheckCircle2Icon } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
@@ -156,6 +158,7 @@ export function ProcurementEnquiryForm({ services, privacyNoticePublished }: { s
       </PrivacyAcknowledgement>
 
       <AntiSpam prefix={P} elapsedRef={elapsedRef} />
+      <AttributionField />
       <div><SubmitButton pending={pending} pendingLabel="Sending your enquiry…" size="lg">Send procurement enquiry</SubmitButton></div>
     </form>
   )

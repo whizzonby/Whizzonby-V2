@@ -39,10 +39,10 @@ class CsvExport
      * @param  list<string>  $headers
      * @param  iterable<array<int,mixed>>  $rows
      */
-    public function download(User $user, string $report, array $headers, iterable $rows): StreamedResponse
+    public function download(User $user, string $report, array $headers, iterable $rows, Permission $permission = Permission::ReportsExport): StreamedResponse
     {
-        if (! $user->canDo(Permission::ReportsExport)) {
-            throw new AuthorizationException('You are not permitted to export reports.');
+        if (! $user->canDo($permission)) {
+            throw new AuthorizationException('You are not permitted to export this.');
         }
         $materialised = [];
         foreach ($rows as $row) {

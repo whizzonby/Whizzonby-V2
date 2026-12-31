@@ -1,0 +1,2125 @@
+# WHIZZONBY — SPRINT 6 DEVELOPMENT SPECIFICATION
+
+## Marketing, Insights, Analytics, SEO and Customer Acquisition
+
+**Project:** Whizzonby Corporate Website & Procurement Platform  
+**Domain:** https://whizzonby.com  
+**Previous sprint:** Sprint 5 — Administration, Business Development CRM and Commercial Management  
+**Current sprint:** Sprint 6  
+**Development approach:** Incremental development using the established architecture.
+
+---
+
+## 1. Your Role
+
+Act as a multidisciplinary senior team consisting of:
+
+- Principal Software Architect.
+- Senior Full-Stack Engineer.
+- Senior Laravel and Filament Engineer.
+- Senior Enterprise UI/UX Designer.
+- B2B Marketing Strategist.
+- Technical SEO Specialist.
+- Technology Content Strategist.
+- Conversion Rate Optimisation Specialist.
+- Digital Analytics Engineer.
+- Email Marketing Specialist.
+- Data Protection Engineer.
+- Application Security Engineer.
+- Quality Assurance Engineer.
+
+Your responsibility is to transform Whizzonby's existing corporate platform into a credible, discoverable and measurable customer acquisition platform.
+
+The objective is not simply to generate website traffic.
+
+The objective is to attract relevant organisations, demonstrate engineering capabilities, generate qualified enquiries, develop strategic partnerships and support commercial growth.
+
+Do not build a generic marketing dashboard or blogging template.
+
+Build a professional marketing infrastructure suitable for a technology engineering and consulting company targeting commercial, government, institutional and international development organisations.
+
+## 2. Review Existing Implementation
+
+Before development, review:
+
+- Original master specification.
+- SPRINT_1_REPORT.md.
+- SPRINT_2_REPORT.md.
+- SPRINT_3_REPORT.md.
+- SPRINT_4_REPORT.md.
+- SPRINT_5_REPORT.md.
+- CRM_OWNER_ACTIONS.md.
+- PROCUREMENT_OWNER_ACTIONS.md.
+- PORTFOLIO_APPROVAL_REGISTER.md.
+- Existing source code.
+- Existing content management architecture.
+- Existing procurement module.
+- Existing CRM and commercial modules.
+- Existing enquiry workflows.
+- Company settings and verification architecture.
+- SEO implementation.
+- Existing design system.
+- Security baseline.
+- Threat model.
+- Access control matrix.
+- Automated tests.
+
+Preserve:
+
+- Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Customised shadcn/ui and Radix UI.
+- Laravel.
+- Filament for internal administration.
+- PostgreSQL.
+- Redis integration architecture.
+- Modular monolith.
+- Versioned REST API.
+- Existing private storage and notification infrastructure.
+
+Confirm actual versions from the existing lock files.
+
+Do not reinitialise the project or introduce unnecessary infrastructure.
+
+## 3. Sprint 5 Remediation
+
+### 3.1 Version Control
+
+Review the uncommitted Sprint 5 implementation.
+
+Run secret scanning.
+
+Verify that confidential commercial documents, customer information, development fixtures, credentials and private evidence are excluded from version control.
+
+Prepare a clean Sprint 5 baseline commit.
+
+Obtain owner approval before committing unless already authorised.
+
+Do not push to an external repository without approval.
+
+### 3.2 First-Request HTTP Status
+
+Investigate the reported first-request soft 404 and streamed redirect behaviour in Next.js.
+
+Ensure:
+
+- Nonexistent public pages return HTTP 404.
+- Unpublished pages return HTTP 404.
+- Withdrawn content returns HTTP 404.
+- Permanent redirects return the appropriate HTTP redirect status.
+- Temporary infrastructure failures are not represented as missing content.
+- API failures do not create cached 404 responses.
+
+Evaluate a Proxy-level slug check, route manifest or another appropriate solution.
+
+Avoid introducing unnecessary API requests on every public page.
+
+Preserve publication consistency and cache invalidation.
+
+Test cold requests, warm requests, publication, withdrawal, redirects and API outages against a production build.
+
+Do not merely hide the problem using noindex metadata.
+
+### 3.3 PostgreSQL Security
+
+Preserve the completed SCRAM-SHA-256 and localhost configuration.
+
+Do not modify shared database settings without approval.
+
+Evaluate pg_trgm for search performance, but do not enable database extensions without appropriate authorisation.
+
+### 3.4 Linux and Container Validation
+
+Review LINUX_VALIDATION.md.
+
+If Docker is available, validate:
+
+- Backend.
+- Frontend.
+- PostgreSQL.
+- Redis.
+- Queue workers.
+- Scheduler.
+- Mailpit.
+- MinIO.
+- File scanning.
+
+Otherwise, continue native development.
+
+Prepare a reproducible Linux staging validation procedure.
+
+Do not claim untested infrastructure is operational.
+
+### 3.5 Malware Scanning
+
+Preserve the existing FileScanner interface.
+
+Integrate ClamAV where available.
+
+Test:
+
+- Clean files.
+- EICAR test files.
+- Scanner unavailable.
+- Scanner timeout.
+- Quarantined files.
+- Rejected files.
+- Authorised release.
+
+Do not weaken existing document security.
+
+Keep malware scanning as a production release blocker until verified.
+
+### 3.6 Email Delivery
+
+Review EMAIL_DELIVERY_SES.md.
+
+Prepare configuration for transactional and marketing email streams.
+
+Verify real delivery only with approved credentials, verified sender identities and authorised test recipients.
+
+Do not send real marketing campaigns during development.
+
+### 3.7 Mobile Performance
+
+Investigate the persistent mobile LCP issue.
+
+Measure:
+
+- Server response time.
+- LCP resource discovery.
+- Image loading.
+- Render delay.
+- Font loading.
+- JavaScript execution.
+- Hydration.
+- Third-party scripts.
+
+Use comparable benchmark conditions.
+
+Do not introduce analytics scripts that materially degrade public website performance.
+
+## 4. Sprint Objectives
+
+Deliver:
+
+1. Professional Insights section.
+2. Article and editorial content management.
+3. Content categories and topics.
+4. Author management.
+5. Editorial approval workflow.
+6. Content scheduling.
+7. Marketing landing pages.
+8. Newsletter subscription management.
+9. Email campaign management.
+10. Audience segmentation.
+11. Consent and suppression management.
+12. Privacy-conscious website analytics.
+13. Marketing attribution.
+14. CRM integration.
+15. Conversion tracking.
+16. Marketing dashboard.
+17. SEO management centre.
+18. Redirect management.
+19. Sitemap improvements.
+20. Open Graph image management.
+21. Structured data improvements.
+22. Search engine integration preparation.
+23. Content strategy and launch content drafts.
+24. Marketing security, accessibility and performance testing.
+
+Prioritise customer acquisition and commercial outcomes over feature quantity.
+
+## 5. Marketing Strategy
+
+Support four primary acquisition channels:
+
+### Organic search
+
+Attract organisations searching for software engineering, cloud infrastructure, cybersecurity, AI, data and technology consultancy services.
+
+### Institutional procurement
+
+Support organisations evaluating potential technology suppliers, subcontractors and implementation partners.
+
+### Strategic partnerships
+
+Support prime contractors, consulting firms, technology companies and development organisations seeking specialist engineering capabilities.
+
+### Thought leadership
+
+Demonstrate technical expertise through credible articles, practical guides, engineering insights and approved case studies.
+
+Do not claim that any acquisition channel is already generating customers without evidence.
+
+## 6. Public Insights Design
+
+Create a premium editorial experience.
+
+Review design references from:
+
+- Thoughtworks.
+- Endava.
+- IBM Think.
+- Softwire.
+- Version 1.
+- McKinsey Insights.
+- Capgemini.
+
+Use these references for research and inspiration only.
+
+Do not copy their layouts, content, branding or assets.
+
+Preserve Whizzonby's established visual identity:
+
+- Navy.
+- Teal.
+- Warm neutral backgrounds.
+- White.
+- Charcoal.
+- Existing logo.
+
+The logo remains the only violet element unless the owner approves a change.
+
+Use:
+
+- Strong editorial typography.
+- Generous whitespace.
+- Large featured article imagery.
+- Clear content hierarchy.
+- Asymmetrical editorial layouts.
+- Readable article previews.
+- Restrained visual styling.
+- Genuine photography.
+- Technical diagrams where appropriate.
+
+Avoid:
+
+- Generic SaaS blog templates.
+- Excessive rounded cards.
+- Gradients.
+- AI-generated corporate imagery.
+- Fake author photographs.
+- Decorative illustrations without purpose.
+- Repetitive card grids.
+- Excessive animations.
+- Fake article engagement statistics.
+
+## 7. Public Route Structure
+
+Implement or complete:
+
+```text
+/insights
+/insights/[slug]
+/insights/topics/[slug]
+/insights/authors/[slug]
+/campaigns/[slug]
+/newsletter
+/newsletter/confirm
+/newsletter/preferences
+/newsletter/unsubscribe
+```
+
+Author and topic pages should only become publicly indexable when they contain meaningful published content.
+
+Do not expose empty directories or unpublished content.
+
+Newsletter confirmation and preference-management pages must not be indexed.
+
+Do not expose subscriber identities in public URLs.
+
+Use secure, expiring or appropriately scoped tokens.
+
+## 8. Insights Landing Page
+
+Proposed headline:
+
+**Ideas, insights and engineering perspectives.**
+
+Supporting copy:
+
+Explore practical perspectives on software engineering, cloud infrastructure, cybersecurity, artificial intelligence and digital transformation.
+
+Potential sections:
+
+1. Editorial hero.
+2. Featured insight.
+3. Latest articles.
+4. Topic navigation.
+5. Engineering perspectives.
+6. Industry insights.
+7. Practical technology guides.
+8. Relevant approved case studies.
+9. Newsletter subscription.
+10. Commercial enquiry CTA.
+
+Only render sections containing approved, published content.
+
+Do not show fake articles to make the page appear populated.
+
+If no articles are approved, keep the Insights directory out of public navigation and indexing.
+
+## 9. Article Types
+
+Support:
+
+- Technical article.
+- Engineering insight.
+- Industry perspective.
+- Practical guide.
+- Research commentary.
+- Company announcement.
+- Technical tutorial.
+- Technology explainer.
+
+Do not create separate unnecessary modules for each article type.
+
+Use a consistent editorial content model with appropriate layout variations.
+
+## 10. Article Management
+
+Suggested fields:
+
+- Title.
+- Slug.
+- Subtitle.
+- Summary.
+- Article type.
+- Primary topic.
+- Secondary topics.
+- Tags.
+- Author.
+- Reviewer.
+- Featured image.
+- Image caption.
+- Alternative text.
+- Article content.
+- References.
+- Related services.
+- Related industries.
+- Related case studies.
+- Related articles.
+- Featured status.
+- Publication date.
+- Last reviewed date.
+- Last updated date.
+- SEO metadata.
+- Open Graph image.
+- Editorial status.
+
+Reuse the existing structured content and media architecture.
+
+Support:
+
+- Headings.
+- Paragraphs.
+- Lists.
+- Tables.
+- Code blocks.
+- Quotations.
+- Images.
+- Technical diagrams.
+- Callouts.
+- References.
+- Relevant CTAs.
+
+Sanitise all rich content.
+
+Do not permit arbitrary executable HTML or JavaScript.
+
+## 11. Article Detail Design
+
+The article page should provide:
+
+1. Breadcrumbs.
+2. Topic and article type.
+3. Article headline.
+4. Summary.
+5. Verified author information.
+6. Publication and updated dates.
+7. Calculated reading time.
+8. Featured image.
+9. Article content.
+10. Table of contents for longer articles.
+11. References.
+12. Related services.
+13. Related insights.
+14. Relevant commercial CTA.
+
+Use a comfortable reading width.
+
+Ensure code examples, tables and diagrams work on mobile.
+
+Do not display fabricated author credentials, views, likes or reading statistics.
+
+Reading time may be calculated from actual article length.
+
+## 12. Editorial Workflow
+
+Implement:
+
+```text
+Draft
+In Review
+Returned for Revision
+Approved
+Scheduled
+Published
+Withdrawn
+Archived
+```
+
+Requirements:
+
+- Author and reviewer attribution.
+- Editorial notes.
+- Version history.
+- Approval history.
+- Scheduled publication.
+- Publication withdrawal.
+- Private previews.
+- Cache invalidation.
+- Audit records.
+
+Material changes to approved content require appropriate review.
+
+Reuse existing approval architecture where practical.
+
+Scheduled content must not leak through public APIs, metadata, sitemap or search before publication.
+
+## 13. Author Management
+
+Support:
+
+- Display name.
+- Professional title.
+- Biography.
+- Areas of expertise.
+- Approved profile photograph.
+- Relevant verified professional links.
+- Public visibility.
+
+Do not invent team members.
+
+Do not invent qualifications or professional experience.
+
+Allow approved organisational authorship such as "Whizzonby Engineering" where appropriate.
+
+Do not use a stock photograph as an actual employee photograph.
+
+## 14. Topics and Content Pillars
+
+Create configurable topics for:
+
+- Software Engineering.
+- Cloud and DevOps.
+- Cybersecurity.
+- AI and Data.
+- Digital Transformation.
+- Mobile Development.
+- Technology Consultancy.
+- Public Sector Technology.
+- International Development.
+- Technology Partnerships.
+
+Allow articles to belong to multiple relevant topics.
+
+Avoid creating thin, automatically generated tag pages.
+
+Only index topic pages with useful content.
+
+## 15. Initial Editorial Content
+
+Prepare 12 substantive draft articles:
+
+1. Modernising Legacy Software Without Disrupting Business Operations.
+2. What Production-Ready Software Architecture Really Requires.
+3. A Practical Guide to AWS Infrastructure Cost Optimisation.
+4. Building Reliable CI/CD Pipelines for Growing Organisations.
+5. Secure Software Development: From Architecture to Deployment.
+6. Protecting Business Web Applications Against Common Security Risks.
+7. Where Artificial Intelligence Creates Practical Business Value.
+8. Designing Responsible AI Systems for Financial Risk and Fraud Detection.
+9. How Organisations Can Approach Digital Transformation Without Unnecessary Complexity.
+10. Designing Accessible and Secure Public Sector Digital Services.
+11. Building Digital Solutions for Low-Connectivity Environments.
+12. Working With Specialist Technology Engineering Partners.
+
+Requirements:
+
+- British English.
+- Natural professional writing.
+- Practical technical substance.
+- Clear audience and search intent.
+- Accurate, verifiable information.
+- Appropriate authoritative references.
+- Relevant diagrams where useful.
+- Clear limitations.
+- Relevant internal links.
+- Appropriate commercial CTA.
+
+Do not invent research findings, project outcomes, statistics or customer experiences.
+
+Do not generate generic keyword-stuffed articles.
+
+Do not publish automatically.
+
+All 12 articles must remain drafts until editorially approved.
+
+## 16. Content Quality Standards
+
+Every article must answer a meaningful question or help its intended reader make a decision.
+
+Avoid:
+
+- Repetitive introductions.
+- Generic AI writing.
+- Unsubstantiated superlatives.
+- Excessive marketing language.
+- Fabricated quotations.
+- Fake statistics.
+- Unsupported regulatory advice.
+- Invented references.
+- Keyword stuffing.
+
+Technical articles must be reviewed for correctness.
+
+Regulatory and compliance content must distinguish general information from professional advice.
+
+Where external facts are cited, record the actual source and access date.
+
+## 17. Homepage Integration
+
+Add or complete the Insights section on the homepage.
+
+Display up to three approved featured articles.
+
+Include:
+
+- Article title.
+- Topic.
+- Summary.
+- Relevant image.
+- Publication date.
+- Link to article.
+
+Omit the section when no approved articles exist.
+
+Do not redesign the entire homepage unnecessarily.
+
+Maintain the established corporate visual hierarchy.
+
+## 18. Service and Industry Integration
+
+Allow relevant published articles to appear on:
+
+- Service detail pages.
+- Industry detail pages.
+- Approved case studies.
+- Procurement capabilities pages.
+
+Use explicitly configured relationships or a transparent relevance rule.
+
+Do not display unrelated articles simply to fill space.
+
+Hide empty related-content sections.
+
+## 19. Campaign Landing Pages
+
+Create a controlled landing-page system for targeted acquisition campaigns.
+
+Potential campaign audiences:
+
+- UK small and medium-sized organisations.
+- Public sector technology buyers.
+- International development organisations.
+- Technology prime contractors.
+- Software modernisation prospects.
+- Cloud infrastructure prospects.
+- Cybersecurity prospects.
+
+Support structured sections:
+
+- Hero.
+- Audience-specific problem.
+- Relevant capabilities.
+- Proposed engagement approach.
+- Approved experience.
+- Frequently asked questions.
+- Enquiry CTA.
+
+Do not create hundreds of near-identical geographic or keyword pages.
+
+Do not publish doorway pages.
+
+Campaign pages should have explicit indexability settings.
+
+## 20. Landing Page Conversion
+
+Support contextual enquiries from campaign pages.
+
+Record:
+
+- Campaign identifier.
+- Landing page.
+- Relevant service.
+- Relevant industry.
+- Permitted attribution information.
+
+Integrate with the existing Enquiries and CRM modules.
+
+Do not create a separate marketing lead database.
+
+Preserve:
+
+- Validation.
+- Anti-spam controls.
+- Rate limiting.
+- Privacy acknowledgement.
+- Idempotency.
+- Existing enquiry conversion workflows.
+
+## 21. Newsletter Subscription
+
+Implement a lightweight newsletter subscription system.
+
+Collect:
+
+- Email address.
+- Optional first name.
+- Optional topic preferences.
+- Explicit subscription consent.
+- Consent timestamp.
+- Consent source.
+- Privacy notice version.
+
+Do not require an account.
+
+Do not preselect consent.
+
+Do not automatically subscribe people who submit project enquiries.
+
+Use double opt-in as the default verification workflow.
+
+Subscription must be independent of commercial enquiry processing.
+
+## 22. Subscriber Management
+
+Support statuses:
+
+```text
+Pending Confirmation
+Subscribed
+Unsubscribed
+Suppressed
+Bounced
+Complained
+Archived
+```
+
+Provide:
+
+- Search.
+- Filters.
+- Subscription history.
+- Consent evidence.
+- Topic preferences.
+- Source attribution.
+- Suppression status.
+- Export permissions.
+- Privacy actions.
+
+Do not allow ordinary staff to bypass suppression controls.
+
+Do not import purchased or scraped email lists.
+
+Any import must require a documented lawful basis, source and appropriate approval.
+
+## 23. Subscription Preferences
+
+Provide secure preference-management pages.
+
+Allow subscribers to:
+
+- Change topic preferences.
+- Unsubscribe from marketing.
+- Review relevant subscription information.
+
+Unsubscribe must be easy and must not require login.
+
+Do not require a reason.
+
+Do not send further marketing after suppression.
+
+Maintain necessary suppression records to prevent accidental resubscription or contact.
+
+## 24. CRM and Marketing Consent
+
+Integrate marketing preferences with existing CRM contacts.
+
+Avoid conflicting consent states across modules.
+
+Requirements:
+
+- Enquiry contacts are not automatically newsletter subscribers.
+- CRM opt-outs suppress relevant marketing.
+- Newsletter opt-outs update applicable CRM marketing restrictions.
+- Suppression checks occur immediately before sending.
+- Record merges preserve the more restrictive preference.
+- Erasure does not inadvertently remove necessary suppression protection.
+
+Distinguish marketing messages from transactional communications.
+
+Do not use transactional email classification to bypass marketing restrictions.
+
+## 25. Marketing Campaign Management
+
+Create an internal campaign management module.
+
+Suggested fields:
+
+- Campaign name.
+- Campaign objective.
+- Audience.
+- Related services.
+- Related industries.
+- Campaign landing page.
+- Channel.
+- Start date.
+- End date.
+- Budget, optional.
+- Responsible staff member.
+- Status.
+- Tracking identifiers.
+- Internal notes.
+
+Statuses:
+
+```text
+Draft
+Planned
+In Review
+Approved
+Active
+Paused
+Completed
+Cancelled
+```
+
+Support tracking campaigns without automatically executing external marketing actions.
+
+Do not create paid advertisements or spend money.
+
+## 26. Email Campaign Management
+
+Support:
+
+- Newsletter.
+- Approved company announcement.
+- Engineering insights digest.
+- Event announcement.
+- Service announcement.
+- Approved marketing communication.
+
+Suggested fields:
+
+- Campaign name.
+- Subject.
+- Preview text.
+- Sender identity.
+- Reply-to address.
+- Audience segment.
+- Email content.
+- Scheduled date.
+- Approval status.
+- Delivery status.
+
+Require approval before sending.
+
+Show an audience preview and eligible recipient count.
+
+Support authorised test emails.
+
+Do not send real campaigns during development.
+
+## 27. Email Template Design
+
+Create professional responsive email templates.
+
+Use:
+
+- Whizzonby logo.
+- Navy and teal branding.
+- Readable typography.
+- Clear editorial hierarchy.
+- Accessible buttons and links.
+- Plain-text alternatives.
+- Appropriate company identification.
+- Unsubscribe link for marketing messages.
+
+Initial templates:
+
+- Newsletter confirmation.
+- Subscription confirmation.
+- Engineering insights digest.
+- Company announcement.
+- Featured technical article.
+- Technology partnership update.
+
+Do not rely on images for essential information.
+
+Avoid misleading subject lines or fake urgency.
+
+## 28. Audience Segmentation
+
+Support simple configurable segments based on:
+
+- Subscription status.
+- Approved topic preferences.
+- Organisation type where legitimately recorded.
+- Country where relevant.
+- Subscription source.
+- Relevant service interests.
+- Campaign participation.
+
+Do not infer sensitive personal characteristics.
+
+Do not create complex behavioural profiling.
+
+Exclude suppressed and ineligible contacts automatically.
+
+Freeze or snapshot the approved audience definition and recheck eligibility before actual sending.
+
+## 29. Email Delivery Architecture
+
+Reuse the existing Laravel queue infrastructure.
+
+Prepare Amazon SES integration.
+
+Support:
+
+- Verified sending identities.
+- Separate transactional and marketing streams where appropriate.
+- Configurable sender details.
+- Idempotent sending.
+- Queue retries.
+- Delivery failure handling.
+- Bounce handling.
+- Complaint handling.
+- Suppression management.
+- Delivery audit records.
+
+Verify authenticity of provider webhooks and notifications.
+
+Prevent replay and duplicate event processing.
+
+Do not treat a queued email as delivered.
+
+Do not claim SES is operational until verified with actual authorised tests.
+
+## 30. Email Performance Reporting
+
+Where provider evidence exists, report:
+
+- Eligible recipients.
+- Queued messages.
+- Provider-accepted messages.
+- Delivered messages.
+- Bounces.
+- Complaints.
+- Unsubscribes.
+- Permitted link engagement.
+
+Clearly distinguish these states.
+
+Do not fabricate delivery statistics.
+
+Do not enable invisible email tracking pixels by default.
+
+If optional tracking is proposed, document privacy implications and obtain approval.
+
+## 31. Privacy-Conscious Website Analytics
+
+Evaluate an appropriate analytics approach.
+
+Consider:
+
+- First-party minimal analytics.
+- Self-hosted Umami.
+- Plausible.
+- Google Analytics 4 as an optional integration.
+
+Document:
+
+- Data collected.
+- Cookies or local storage used.
+- Personal data implications.
+- Hosting requirements.
+- Costs.
+- Performance impact.
+- Consent requirements.
+- Data retention.
+- Maintenance burden.
+
+Prefer a lightweight, privacy-conscious solution.
+
+Do not provision paid services without approval.
+
+Do not implement several competing analytics platforms simultaneously.
+
+Do not assume that cookieless analytics is automatically exempt from all privacy requirements.
+
+## 32. Analytics Events
+
+Define a minimal event taxonomy:
+
+```text
+page_view
+service_view
+industry_view
+case_study_view
+article_view
+campaign_landing_view
+contact_cta_click
+enquiry_submitted
+procurement_enquiry_submitted
+document_request_submitted
+public_document_download
+newsletter_confirmation
+```
+
+Use server-confirmed events for successful form submissions.
+
+Prevent duplicate conversion counting.
+
+Do not send:
+
+- Email addresses.
+- Names.
+- Telephone numbers.
+- Enquiry descriptions.
+- Contract information.
+- Private document names.
+- Access tokens.
+- Authentication identifiers.
+- Confidential query parameters.
+
+Exclude administration, private previews and secure document access pages.
+
+Do not implement session recording or invasive fingerprinting.
+
+## 33. Consent Management
+
+Review the existing cookie and privacy infrastructure.
+
+Implement configurable consent categories where required:
+
+- Essential.
+- Analytics.
+- Marketing.
+
+Requirements:
+
+- Essential functions remain available.
+- Nonessential scripts are blocked before required consent.
+- Accept and reject options are equally accessible.
+- Preferences can be changed.
+- Consent version is recorded.
+- Withdrawal stops relevant future processing.
+- Consent controls work on mobile.
+- No deceptive interface patterns.
+
+Do not load third-party trackers merely because a banner is displayed.
+
+Update draft privacy and cookie notices.
+
+Do not publish unreviewed legal documents.
+
+## 34. Marketing Attribution
+
+Support a minimal allowlist of campaign parameters:
+
+```text
+utm_source
+utm_medium
+utm_campaign
+utm_content
+utm_term
+```
+
+Validate and limit lengths.
+
+Do not retain arbitrary query parameters.
+
+Capture first-touch and last-touch information only where permitted by the selected privacy approach.
+
+If attribution is unavailable, label it unknown.
+
+Avoid unnecessary persistent visitor identifiers.
+
+Do not infer marketing attribution from unsupported assumptions.
+
+## 35. CRM Attribution Integration
+
+Extend existing CRM source information.
+
+Where available, associate:
+
+- Enquiry source.
+- Campaign.
+- Landing page.
+- Marketing channel.
+- Relevant service.
+- Relevant industry.
+
+Preserve attribution when converting an enquiry into a lead or opportunity.
+
+Allow reporting on:
+
+- Campaign enquiries.
+- Qualified leads.
+- Commercial opportunities.
+- Submitted proposals.
+- Closed-won opportunities.
+- Confirmed contract value.
+
+Do not expose CRM information through analytics scripts.
+
+Do not represent attributed contract value as cash received.
+
+Do not double-count procurement and commercial opportunities.
+
+## 36. Marketing Dashboard
+
+Build a practical dashboard based on real data.
+
+Potential metrics:
+
+- Website visits, if measured.
+- Top landing pages.
+- Service page engagement.
+- Article engagement.
+- Enquiries.
+- Procurement enquiries.
+- Newsletter subscribers.
+- Confirmed subscriptions.
+- Qualified leads.
+- Campaign-generated opportunities.
+- Campaign-attributed contract value.
+- Conversion rates.
+
+Provide period and channel filters.
+
+Show appropriate empty states.
+
+Distinguish:
+
+- Zero.
+- Unavailable.
+- Not configured.
+- Not yet measured.
+
+Do not display fake visitor graphs or synthetic marketing performance.
+
+## 37. Marketing Reports
+
+Create reports for:
+
+- Acquisition channels.
+- Landing page performance.
+- Content performance.
+- Enquiry conversions.
+- Campaign performance.
+- Newsletter growth.
+- Marketing-to-CRM conversion.
+- Commercial outcomes by campaign.
+
+Define every metric and denominator.
+
+Report monetary values separately by currency.
+
+Calculate acquisition cost only when actual approved campaign expenditure and relevant outcomes are available.
+
+Do not calculate misleading ROI using estimated pipeline value as realised revenue.
+
+Support permission-controlled CSV export.
+
+Prevent spreadsheet formula injection.
+
+## 38. SEO Strategy
+
+Develop an SEO strategy for Whizzonby's actual capabilities and target audiences.
+
+Research:
+
+- Commercial technology consulting searches.
+- Software development services.
+- Cloud and DevOps consulting.
+- Cybersecurity consulting.
+- AI implementation services.
+- Public sector technology suppliers.
+- International development technology partners.
+- Technology subcontracting opportunities.
+
+Use current, credible research sources.
+
+Distinguish verified search data from keyword hypotheses.
+
+Do not invent search volumes, keyword difficulty scores or ranking positions.
+
+Avoid targeting locations where Whizzonby has no verified presence through misleading local-office claims.
+
+## 39. SEO Keyword Mapping
+
+Create:
+
+`docs/marketing/SEO_KEYWORD_MAP.md`
+
+Map each important page to:
+
+- Target audience.
+- Search intent.
+- Primary topic.
+- Supporting topics.
+- Relevant services.
+- Relevant industries.
+- Recommended title.
+- Recommended description.
+- Internal linking opportunities.
+- Conversion objective.
+
+Avoid keyword cannibalisation.
+
+Do not create duplicate pages solely to target keyword variations.
+
+## 40. SEO Administration Centre
+
+Create a dedicated SEO administration area.
+
+Support:
+
+- Page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Indexability.
+- Open Graph titles.
+- Open Graph descriptions.
+- Social images.
+- Redirects.
+- Sitemap eligibility.
+- Content review dates.
+
+Provide useful warnings for:
+
+- Missing titles.
+- Duplicate titles.
+- Missing descriptions.
+- Broken internal links.
+- Invalid canonical URLs.
+- Missing image alternative text.
+- Unpublished content accidentally exposed.
+- Redirect loops.
+
+Do not present arbitrary SEO scores as guarantees of ranking.
+
+## 41. Technical SEO
+
+Verify:
+
+- Correct HTTP status codes.
+- Canonical consistency.
+- Unique page metadata.
+- Server-rendered primary content.
+- Crawlable internal links.
+- Correct heading hierarchy.
+- Mobile responsiveness.
+- Structured data.
+- XML sitemap.
+- Robots directives.
+- Image optimisation.
+- Redirect consistency.
+- Cache invalidation.
+- Publication controls.
+
+Do not expose private or unpublished content.
+
+Do not index development and staging environments.
+
+Do not rely on robots.txt as an access control mechanism.
+
+## 42. Redirect Management
+
+Implement an internal redirect manager.
+
+Support:
+
+- Permanent redirects.
+- Temporary redirects.
+- Source path.
+- Destination path.
+- Status.
+- Reason.
+- Created date.
+- Responsible staff member.
+
+Validate:
+
+- Redirect loops.
+- Redirect chains.
+- Invalid destinations.
+- Conflicting routes.
+- Open redirect vulnerabilities.
+
+Review the legacy Whizzonby redirect map.
+
+Do not activate unverified legacy redirects.
+
+Do not redirect every missing page to the homepage.
+
+## 43. Sitemap Management
+
+Ensure the sitemap contains only canonical, indexable and published URLs.
+
+Include appropriate:
+
+- Corporate pages.
+- Service pages.
+- Industry pages.
+- Approved portfolio pages.
+- Approved case studies.
+- Published products.
+- Procurement pages with verified content.
+- Published articles.
+- Useful topic pages.
+- Approved indexable campaign pages.
+
+Exclude:
+
+- Draft content.
+- Withdrawn content.
+- Private documents.
+- Secure access links.
+- Admin pages.
+- Newsletter confirmation pages.
+- Preference-management pages.
+- Search filters.
+- Development previews.
+
+Ensure publication and withdrawal update sitemap eligibility consistently.
+
+## 44. Structured Data
+
+Implement appropriate structured data where justified:
+
+- Organization.
+- WebSite.
+- BreadcrumbList.
+- Service.
+- Article.
+- BlogPosting.
+- SoftwareApplication for eligible products.
+
+Use verified company information.
+
+Use actual article authors and publication dates.
+
+Do not invent:
+
+- Review ratings.
+- Awards.
+- Client relationships.
+- Certifications.
+- Office locations.
+- Pricing.
+- Employee counts.
+
+Do not add structured data that misrepresents visible page content.
+
+Validate generated structured data.
+
+## 45. Open Graph Image Management
+
+Provide configurable social sharing images for:
+
+- Homepage.
+- Services.
+- Industries.
+- Case studies.
+- Products.
+- Articles.
+- Campaign landing pages.
+
+Use an appropriate default 1200 × 630 image format.
+
+Maintain consistent typography and branding.
+
+Support approved media and controlled generated templates.
+
+Do not use fake client logos or unverified endorsements.
+
+Ensure private and unpublished pages do not expose social metadata.
+
+## 46. Search Engine Integration
+
+Prepare integration documentation for:
+
+- Google Search Console.
+- Bing Webmaster Tools.
+
+Support approved site-verification methods where appropriate.
+
+Document:
+
+- Domain verification.
+- Sitemap submission.
+- Indexing inspection.
+- Crawl errors.
+- Search performance.
+- Core Web Vitals monitoring.
+
+Do not register external accounts or modify DNS without approval.
+
+Do not submit staging URLs for indexing.
+
+Do not claim search rankings or indexing success without verification.
+
+## 47. Public Website Search
+
+Evaluate a lightweight search capability across:
+
+- Published services.
+- Published industries.
+- Approved case studies.
+- Published products.
+- Published articles.
+- Public procurement information.
+
+Use existing PostgreSQL and API architecture.
+
+Support:
+
+- Query validation.
+- Pagination.
+- Relevant result types.
+- Empty states.
+- Rate limiting.
+
+Exclude:
+
+- CRM records.
+- Private documents.
+- Draft content.
+- Restricted procurement information.
+- Personal information.
+- Administration records.
+
+Do not introduce a separate paid search service without justification.
+
+If the current content volume does not justify public search, document the decision and defer it.
+
+## 48. Administration Information Architecture
+
+Extend the existing Filament administration panel.
+
+Proposed groups:
+
+```text
+Marketing
+├── Overview
+├── Campaigns
+├── Landing Pages
+├── Email Campaigns
+├── Email Templates
+├── Newsletter Subscribers
+├── Audience Segments
+└── Suppression Records
+
+Insights
+├── Articles
+├── Topics
+├── Authors
+├── Editorial Calendar
+└── Content Approvals
+
+Analytics
+├── Acquisition
+├── Website Performance
+├── Conversion Performance
+├── Campaign Performance
+└── Content Performance
+
+SEO
+├── Overview
+├── Page Metadata
+├── Redirects
+├── Sitemap
+├── Social Images
+└── Technical SEO Checks
+```
+
+Adapt this structure to the existing navigation.
+
+Do not duplicate existing CMS, CRM or media resources.
+
+Do not display nonfunctional menu items.
+
+## 49. Roles and Permissions
+
+Extend existing RBAC.
+
+Distinguish permissions for:
+
+- Article creation.
+- Article editing.
+- Editorial review.
+- Content approval.
+- Content publication.
+- Author management.
+- Campaign preparation.
+- Campaign approval.
+- Campaign execution.
+- Subscriber access.
+- Subscriber export.
+- Suppression management.
+- Analytics access.
+- SEO management.
+- Redirect management.
+
+Marketing staff must not automatically gain access to confidential contracts or commercial documents.
+
+Only authorised users may send external marketing communications.
+
+Enforce all permissions server-side.
+
+Update ACCESS_CONTROL.md.
+
+## 50. Database Architecture
+
+Potential structures:
+
+```text
+articles
+article_versions
+article_approvals
+authors
+topics
+article_topics
+article_references
+campaigns
+campaign_landing_pages
+newsletter_subscribers
+subscription_events
+marketing_consents
+marketing_suppressions
+audience_segments
+email_campaigns
+email_campaign_recipients
+email_delivery_events
+analytics_events
+analytics_daily_aggregates
+marketing_attributions
+seo_redirects
+```
+
+These are suggestions, not mandatory table names.
+
+Reuse existing:
+
+- Content models.
+- Media models.
+- Approval infrastructure.
+- Notification infrastructure.
+- CRM contacts.
+- Communication templates.
+- Suppression records.
+- Audit services.
+
+Avoid duplicating personal data.
+
+Create only the tables required by the final architecture.
+
+Document:
+
+- Relationships.
+- Indexes.
+- Unique constraints.
+- Retention.
+- Deletion policies.
+- Event idempotency.
+- Aggregation rules.
+- Module boundaries.
+
+## 51. Security and Privacy
+
+Preserve all existing security controls.
+
+Add or verify:
+
+- Editorial authorisation.
+- Draft content isolation.
+- Secure previews.
+- Rich-content sanitisation.
+- Campaign approval controls.
+- Subscriber access control.
+- Secure unsubscribe tokens.
+- Suppression enforcement.
+- Consent integrity.
+- Webhook signature verification.
+- Webhook replay protection.
+- Email header injection prevention.
+- Redirect validation.
+- Analytics payload validation.
+- Rate limiting.
+- CSV export security.
+- Audit logging.
+- Data minimisation.
+- Retention controls.
+
+Do not log unnecessary personal information or access tokens.
+
+Do not introduce third-party scripts without documenting their purpose and data access.
+
+Prepare privacy and retention decisions for owner and legal review.
+
+## 52. Performance Requirements
+
+Target:
+
+- Mobile Lighthouse performance: 90 or higher.
+- Desktop Lighthouse performance: 90 or higher.
+- Accessibility: 95 or higher.
+- SEO: 95 or higher in an indexable production-like test configuration.
+- LCP: 2.5 seconds or less.
+- CLS: 0.1 or less.
+- INP: 200 milliseconds or less as a field target.
+
+Measure representative pages:
+
+- Homepage.
+- Service page.
+- Industry page.
+- Procurement overview.
+- Insights landing page.
+- Article detail.
+- Campaign landing page.
+- Contact page.
+
+Use comparable test conditions.
+
+Measure before and after analytics integration.
+
+Do not enable public indexing merely to improve a local Lighthouse score.
+
+Document unmet targets honestly.
+
+## 53. Accessibility
+
+Continue targeting WCAG 2.2 AA.
+
+Verify:
+
+- Keyboard navigation.
+- Focus management.
+- Editorial reading order.
+- Heading structure.
+- Alternative text.
+- Article tables.
+- Code blocks.
+- Newsletter forms.
+- Validation messages.
+- Consent dialogs.
+- Preference-management pages.
+- Marketing administration screens.
+- Accessible charts and data tables.
+
+Perform automated checks and manual keyboard testing.
+
+Complete representative screen-reader testing where available.
+
+Do not claim full conformance solely from automated checks.
+
+## 54. Automated Testing
+
+Preserve all existing test suites.
+
+Add tests for:
+
+- Article creation and editing.
+- Editorial approval.
+- Scheduled publication.
+- Publication withdrawal.
+- Draft content isolation.
+- Public article rendering.
+- Topic and author visibility.
+- Private previews.
+- Newsletter subscription.
+- Double opt-in.
+- Unsubscribe.
+- Consent withdrawal.
+- Suppression enforcement.
+- CRM consent synchronisation.
+- Campaign approvals.
+- Audience eligibility.
+- Email idempotency.
+- Bounce and complaint processing.
+- Webhook verification.
+- Analytics event validation.
+- Duplicate conversion prevention.
+- Attribution preservation.
+- CRM reporting integration.
+- Redirect loops.
+- Open redirect prevention.
+- Cold-request HTTP statuses.
+- Sitemap eligibility.
+- Structured data.
+- SEO permissions.
+- Marketing export security.
+- Public API data isolation.
+
+Run:
+
+- Pest.
+- Larastan.
+- Pint.
+- Vitest.
+- TypeScript checks.
+- ESLint.
+- Playwright.
+- Axe.
+- Lighthouse.
+- Production builds.
+- Composer audit.
+- Production dependency audits.
+- Secret scanning.
+
+Run production-build browser tests with real revalidation configured.
+
+Do not disable failing tests.
+
+## 55. End-to-End Marketing Workflows
+
+Demonstrate using labelled development fixtures:
+
+### Organic acquisition
+
+```text
+Published technical article
+    ↓
+Related service page
+    ↓
+Project enquiry
+    ↓
+CRM enquiry
+    ↓
+Qualified lead
+    ↓
+Commercial opportunity
+    ↓
+Marketing attribution report
+```
+
+### Newsletter
+
+```text
+Newsletter subscription
+    ↓
+Confirmation
+    ↓
+Eligible subscriber
+    ↓
+Approved test campaign
+    ↓
+Queued or verified test delivery
+    ↓
+Unsubscribe
+    ↓
+Suppression
+    ↓
+Future marketing blocked
+```
+
+### Editorial publication
+
+```text
+Draft article
+    ↓
+Editorial review
+    ↓
+Approval
+    ↓
+Scheduled publication
+    ↓
+Public article
+    ↓
+Sitemap update
+    ↓
+Withdrawal
+    ↓
+HTTP 404 and sitemap removal
+```
+
+### Campaign acquisition
+
+```text
+Approved campaign landing page
+    ↓
+Permitted attribution capture
+    ↓
+Successful enquiry
+    ↓
+CRM conversion
+    ↓
+Opportunity
+    ↓
+Confirmed commercial outcome
+    ↓
+Campaign performance report
+```
+
+No actual prospect must be contacted during development.
+
+## 56. Marketing Strategy Documents
+
+Create:
+
+```text
+docs/marketing/MARKETING_STRATEGY.md
+docs/marketing/SEO_STRATEGY.md
+docs/marketing/SEO_KEYWORD_MAP.md
+docs/marketing/CONTENT_STRATEGY.md
+docs/marketing/EDITORIAL_GUIDELINES.md
+docs/marketing/CONTENT_CALENDAR_90_DAYS.md
+docs/marketing/EMAIL_MARKETING_GUIDE.md
+docs/marketing/ANALYTICS_EVENT_TAXONOMY.md
+docs/marketing/ATTRIBUTION_MODEL.md
+docs/marketing/CONSENT_AND_PRIVACY.md
+docs/marketing/SEARCH_ENGINE_LAUNCH_CHECKLIST.md
+docs/marketing/MARKETING_OWNER_ACTIONS.md
+```
+
+The marketing strategy must explain how Whizzonby can attract:
+
+- Commercial software development clients.
+- Technology consultancy clients.
+- Cloud and DevOps engagements.
+- Cybersecurity engagements.
+- Prime contractors.
+- Institutional buyers.
+- International development organisations.
+- Strategic technology partners.
+
+Include practical acquisition activities and measurable objectives.
+
+Distinguish proposed targets from achieved results.
+
+## 57. Ninety-Day Content Calendar
+
+Prepare a realistic 90-day editorial calendar.
+
+Proposed cadence:
+
+- One substantial technical article per week.
+- Two professional LinkedIn posts per week.
+- One monthly newsletter.
+- One approved engineering case study per month, where evidence exists.
+- One monthly marketing performance review.
+
+For each planned item, include:
+
+- Topic.
+- Audience.
+- Objective.
+- Channel.
+- Related service.
+- CTA.
+- Required evidence.
+- Responsible role.
+- Approval status.
+
+Do not automatically publish or schedule external social posts.
+
+## 58. Development Fixtures
+
+Create clearly labelled development-only fixtures for:
+
+- Draft articles.
+- Published sample articles.
+- Topics.
+- Editorial review.
+- Newsletter subscribers.
+- Suppressed subscribers.
+- Marketing campaigns.
+- Campaign landing pages.
+- Test email delivery events.
+- Analytics events.
+- Marketing-attributed enquiries.
+
+Use example.test addresses.
+
+Do not use real organisations as fictional customers.
+
+Do not mix synthetic analytics with actual production analytics.
+
+Ensure fixture removal is documented and tested.
+
+## 59. Required Screenshots
+
+Capture actual browser screenshots of:
+
+### Public website
+
+- Insights landing page.
+- Featured article.
+- Technical article.
+- Article table of contents.
+- Topic page.
+- Related articles.
+- Homepage Insights section.
+- Campaign landing page.
+- Newsletter subscription.
+- Subscription confirmation.
+- Preference management.
+- Unsubscribe confirmation.
+- Cookie preferences.
+
+### Mobile
+
+- Insights landing page.
+- Article detail.
+- Technical code example.
+- Campaign landing page.
+- Newsletter form.
+- Consent controls.
+
+### Administration
+
+- Marketing dashboard empty state.
+- Marketing dashboard with labelled fixtures.
+- Article list.
+- Article editor.
+- Editorial review.
+- Content calendar.
+- Author management.
+- Campaign management.
+- Landing page editor.
+- Subscriber management.
+- Audience segments.
+- Email campaign editor.
+- Email preview.
+- Suppression management.
+- Analytics reports.
+- Conversion attribution.
+- SEO overview.
+- Metadata editor.
+- Redirect manager.
+- Sitemap management.
+- Social image management.
+
+Store evidence in:
+
+`docs/screenshots/sprint-6/`
+
+Redact all credentials, private tokens and personal information.
+
+## 60. Sprint Boundaries
+
+Do not implement:
+
+- Automated cold-email outreach.
+- Scraped prospect databases.
+- Purchased mailing lists.
+- Autonomous AI marketing agents.
+- Automated social media publishing.
+- Paid advertising execution.
+- Invasive visitor tracking.
+- Session recording.
+- Customer billing.
+- Full accounting.
+- New ERP modules.
+- Customer-facing dashboards.
+- Production deployment.
+
+Maintain the remaining roadmap:
+
+- Sprint 7: Security, Accessibility and Quality Assurance.
+- Sprint 8: Production Deployment and Launch.
+
+Do not expand Sprint 6 into a general-purpose marketing SaaS.
+
+## 61. Acceptance Criteria
+
+Sprint 6 is complete when:
+
+- Existing corporate website remains operational.
+- Existing procurement functionality remains operational.
+- Existing CRM and commercial functionality remains operational.
+- First-request HTTP status issues are addressed or explicitly documented as unresolved blockers.
+- Insights section works.
+- Articles support editorial approval and publication.
+- Unpublished content remains private.
+- Twelve substantive article drafts exist.
+- Campaign landing pages work.
+- Newsletter subscription and confirmation work.
+- Unsubscribe and suppression work.
+- Marketing consent is integrated with CRM.
+- Campaign approvals work.
+- Email sending is controlled.
+- Analytics architecture is implemented and documented.
+- Conversion events avoid duplicate counting.
+- Attribution reaches the existing CRM.
+- Marketing reports use real records.
+- SEO metadata is manageable.
+- Redirect management is secure.
+- Sitemap reflects actual published content.
+- Structured data is accurate.
+- Search engine integration documentation exists.
+- Performance and accessibility are measured.
+- Automated tests are executed.
+- Production builds succeed.
+- No fake marketing performance is displayed.
+- No confidential information leaks publicly.
+- No unauthorised external communications occur.
+- The live website remains unchanged.
+
+Distinguish functional completion from production readiness.
+
+## 62. Required Documentation
+
+Update existing architecture, design, API, security and deployment documentation.
+
+Create all required marketing documents.
+
+Update:
+
+```text
+README.md
+docs/architecture/DATABASE_ARCHITECTURE.md
+docs/architecture/ARCHITECTURE_DECISIONS.md
+docs/architecture/MODULE_BOUNDARIES.md
+docs/api/OPENAPI.yaml
+docs/design/DESIGN_SYSTEM.md
+docs/design/INFORMATION_ARCHITECTURE.md
+docs/design/ADMIN_INFORMATION_ARCHITECTURE.md
+docs/design/ASSET_REGISTER.md
+docs/security/SECURITY_BASELINE.md
+docs/security/THREAT_MODEL.md
+docs/security/ACCESS_CONTROL.md
+docs/deployment/LOCAL_DEVELOPMENT.md
+SPRINT_6_REPORT.md
+```
+
+Record important implementation decisions using the existing ADR conventions.
+
+## 63. Sprint 6 Implementation Report
+
+Create:
+
+`SPRINT_6_REPORT.md`
+
+Include:
+
+1. Executive summary.
+2. Sprint 5 remediation.
+3. Architecture changes.
+4. Database changes.
+5. Marketing strategy.
+6. Insights design.
+7. Article management.
+8. Editorial workflows.
+9. Initial article drafts.
+10. Campaign landing pages.
+11. Newsletter subscription.
+12. Subscriber management.
+13. Consent and suppression.
+14. CRM integration.
+15. Campaign management.
+16. Email templates.
+17. Email delivery architecture.
+18. Analytics architecture.
+19. Event taxonomy.
+20. Marketing attribution.
+21. Conversion reporting.
+22. Marketing dashboard.
+23. SEO strategy.
+24. Technical SEO.
+25. Redirect management.
+26. Sitemap.
+27. Structured data.
+28. Open Graph management.
+29. Search engine integration.
+30. Administration UX.
+31. Roles and permissions.
+32. Security improvements.
+33. Privacy and data protection.
+34. Accessibility.
+35. Performance.
+36. Automated testing.
+37. End-to-end workflow verification.
+38. Screenshots.
+39. Marketing documentation.
+40. Known issues.
+41. Deferred functionality.
+42. Outstanding owner decisions.
+43. Production release blockers.
+44. Sprint 7 readiness.
+
+Classify each deliverable:
+
+- Implemented and verified.
+- Implemented but not fully verified.
+- Partially implemented.
+- Deferred.
+- Blocked.
+
+Report actual results.
+
+Do not conceal failures or limitations.
+
+## 64. Final Execution Instructions
+
+Begin by reviewing Sprint 5 and the existing implementation.
+
+Prepare a concise implementation plan.
+
+Resolve outstanding technical issues where safely possible.
+
+Implement Sprint 6 systematically.
+
+Prioritise:
+
+- Credible editorial content.
+- Customer acquisition.
+- Search visibility.
+- Qualified enquiries.
+- Privacy-conscious analytics.
+- CRM attribution.
+- Secure marketing communications.
+- Excellent public website UX.
+- Accurate technical SEO.
+- Reliable automated testing.
+
+Do not invent company information.
+
+Do not invent customer relationships.
+
+Do not invent marketing performance.
+
+Do not publish unapproved articles.
+
+Do not send unauthorised external emails.
+
+Do not modify DNS without approval.
+
+Do not provision paid resources without approval.
+
+Do not deploy to production.
+
+Do not proceed automatically to Sprint 7.
+
+Complete Sprint 6, execute all relevant tests, prepare the initial editorial drafts, capture screenshots and produce the implementation report.
+
+Wait for further instructions.
+
+**Begin Sprint 6 now.**

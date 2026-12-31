@@ -28,6 +28,10 @@ use Illuminate\Support\Carbon;
  * Mass assignment is closed: the public endpoint builds records explicitly in EnquiryService, and
  * admin screens may only change status, assignment and notes.
  *
+ * @property ?int $marketing_campaign_id
+ * @property ?string $channel
+ * @property ?int $landing_page_id
+ * @property array<string,mixed>|null $attribution
  * @property int $id
  * @property string $reference
  * @property string $full_name
@@ -75,6 +79,7 @@ class Enquiry extends Model
         return [
             'category' => EnquiryCategory::class,
             'status' => EnquiryStatus::class,
+            'attribution' => 'array',
             'budget' => EnquiryBudget::class,
             'expected_start' => 'date',
             'internal_notified_at' => 'datetime',

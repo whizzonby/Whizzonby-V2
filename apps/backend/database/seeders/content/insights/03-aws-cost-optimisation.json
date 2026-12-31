@@ -1,0 +1,54 @@
+{
+  "slug": "practical-guide-to-aws-infrastructure-cost-optimisation",
+  "title": "A Practical Guide to AWS Infrastructure Cost Optimisation",
+  "subtitle": "Find where the money goes, remove waste, then commit to what you know you will use.",
+  "summary": "A structured approach to reducing AWS spend without harming reliability: make costs visible, remove idle resources, right-size what remains, use purchasing options appropriately and keep the improvements in place.",
+  "article_type": "practical_guide",
+  "primary_topic": "cloud-and-devops",
+  "topics": ["cloud-and-devops"],
+  "tags": ["AWS", "FinOps", "cost optimisation", "cloud"],
+  "services": ["cloud-devops", "managed-services"],
+  "industries": [],
+  "editorial_notes": "Audience: engineering and finance leads with a growing AWS bill. Search intent: how to reduce AWS costs safely. Do not add percentage savings figures: they depend entirely on the account. AWS product names and features change; check each against current AWS documentation before publishing.",
+  "body": [
+    {"type": "paragraph", "html": "Cloud bills tend to grow quietly. Resources are created for a test and never removed, instances are sized generously at launch and never revisited, and data accumulates in storage classes designed for frequent access. None of this is unusual, and most of it can be addressed with a methodical approach."},
+    {"type": "paragraph", "html": "The order matters: first make costs visible, then remove waste, then right-size, and only then commit to longer-term pricing. Committing before cleaning up locks in spending on resources you may not need."},
+    {"type": "heading", "level": 2, "text": "1. Make costs visible and attributable"},
+    {"type": "list", "ordered": false, "items": [
+      "Use <strong>AWS Cost Explorer</strong> to see spend by service, account and region over time, and to spot sudden changes.",
+      "Adopt a <strong>tagging policy</strong> (for example owner, environment and application) and activate the tags as cost allocation tags, so spend can be attributed to the teams that control it.",
+      "Separate workloads into <strong>accounts</strong> by environment or team where practical; account boundaries make attribution much simpler than tags alone.",
+      "Set <strong>AWS Budgets</strong> with alerts, so unexpected growth is noticed in days rather than at the end of the month."
+    ]},
+    {"type": "heading", "level": 2, "text": "2. Remove what is not being used"},
+    {"type": "paragraph", "html": "Idle resources are the safest savings because removing them affects nobody. Common examples include unattached storage volumes, old snapshots, unused Elastic IP addresses, idle load balancers, forgotten development environments and NAT gateways serving little traffic. Confirm ownership before deleting anything, and prefer scheduled shutdown of non-production environments outside working hours to leaving them running."},
+    {"type": "heading", "level": 2, "text": "3. Right-size what remains"},
+    {"type": "paragraph", "html": "Compare the capacity you pay for with what is actually used, over a period long enough to include peaks. <strong>AWS Compute Optimizer</strong> analyses utilisation and recommends instance types and sizes. Treat its recommendations as a starting point: check memory use, burst behaviour and the impact of a resize on availability before changing production systems."},
+    {"type": "list", "ordered": false, "items": [
+      "Consider newer instance generations and, where the software supports it, Arm-based Graviton instances.",
+      "Use <strong>auto scaling</strong> so capacity follows demand instead of being sized for the busiest hour.",
+      "Review <strong>storage classes</strong>: use lifecycle rules to move infrequently accessed data to cheaper tiers and to expire data you no longer need.",
+      "Look at <strong>data transfer</strong>: traffic between availability zones, regions and the internet is charged and is easy to overlook."
+    ]},
+    {"type": "heading", "level": 2, "text": "4. Use purchasing options for steady workloads"},
+    {"type": "table", "caption": "AWS pricing options in outline (check current terms with AWS)", "header": ["Option", "Suits", "Trade-off"], "rows": [
+      ["On-Demand", "Variable or short-lived workloads", "Highest unit price, no commitment"],
+      ["Savings Plans", "Steady compute use across instance families", "One- or three-year spend commitment"],
+      ["Reserved Instances", "Specific steady services, for example some databases", "Commitment to particular resources"],
+      ["Spot Instances", "Interruptible work such as batch jobs and some CI workloads", "Capacity can be reclaimed at short notice"]
+    ]},
+    {"type": "paragraph", "html": "Commit only to the baseline you are confident will persist after right-sizing. A commitment that is too large is a cost in its own right."},
+    {"type": "heading", "level": 2, "text": "5. Keep the savings"},
+    {"type": "paragraph", "html": "Savings erode unless cost becomes part of normal engineering work. Review costs regularly with the teams that own them, include cost in architecture decisions, and define infrastructure as code so that environments are reproducible and easy to remove. The FinOps Foundation's framework is a useful reference for building this practice across engineering and finance."},
+    {"type": "callout", "variant": "warning", "title": "Do not trade reliability for savings by accident", "html": "Removing redundancy, shrinking databases or moving critical workloads to Spot capacity can reduce cost and increase risk at the same time. Make those trade-offs explicitly, with the people responsible for the service."},
+    {"type": "callout", "variant": "limitation", "title": "Limitations", "html": "The potential saving depends entirely on the account: its age, architecture and how it has been managed. This guide does not estimate savings, and any review should start by measuring the current position."},
+    {"type": "cta", "text": "If your AWS costs have grown faster than your usage, we can help you review the account and plan changes that keep the service reliable.", "label": "Discuss a cost review", "href": "/contact?service=cloud-devops"}
+  ],
+  "references": [
+    {"title": "Cost Optimization Pillar - AWS Well-Architected Framework", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html", "accessed_on": null, "note": null},
+    {"title": "Analyzing your costs with AWS Cost Explorer", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html", "accessed_on": null, "note": null},
+    {"title": "What are Savings Plans?", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html", "accessed_on": null, "note": null},
+    {"title": "What is AWS Compute Optimizer?", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html", "accessed_on": null, "note": null},
+    {"title": "FinOps Framework", "publisher": "FinOps Foundation", "url": "https://www.finops.org/framework/", "accessed_on": null, "note": null}
+  ]
+}

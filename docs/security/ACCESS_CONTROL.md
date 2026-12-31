@@ -143,3 +143,12 @@ Enquiries contain personal data, so they are granted only to roles that handle t
 - **Privacy actions** (opt-out, do-not-contact, legal hold, export, erase) need `crm.contacts.privacy`. Erasure is refused while a legal hold is set.
 - **Exports** need `reports.export`, are audited with the report name and row count, and neutralise formula characters.
 - **No public endpoints** exist for CRM or commercial data (ADR-045); a test checks the public route list.
+
+## Sprint 6 permissions
+
+New: `insights.view`, `insights.create`, `insights.edit`, `insights.review`, `insights.approve`, `insights.publish`, `insights.authors.manage`, `insights.topics.manage`, `marketing.campaigns.view`, `marketing.campaigns.manage`, `marketing.campaigns.approve`, `marketing.landing_pages.manage`, `marketing.email.manage`, `marketing.email.approve`, `marketing.email.send`, `marketing.subscribers.view`, `marketing.subscribers.export`, `marketing.suppressions.manage`, `marketing.analytics.view`, `seo.manage`, `seo.redirects.manage` (exact names in `App\Modules\Identity\Permission`).
+
+- **Content Manager**: editorial permissions plus SEO.
+- **Marketing Manager**: read-only base, editorial, campaigns, landing pages, email campaign drafting, subscriber view, analytics, SEO and redirects. **Not** sending, approving email campaigns, exporting subscribers or managing suppressions, and no access to confidential contracts or commercial documents.
+- **Business Development Manager**: adds view access to Insights, campaigns and analytics.
+- **Super Administrator**: everything. Sending and subscriber export are deliberately separate permissions.

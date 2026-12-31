@@ -1,4 +1,7 @@
 import type { Metadata } from "next"
+import { TrackView } from "@/components/analytics/track-view"
+import { RelatedInsights } from "@/components/insights"
+import { getRelatedArticles } from "@/lib/insights-data"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
@@ -55,6 +58,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const { slug } = await params
   const [service, settings, work] = await Promise.all([getService(slug), getSiteSettings(), getProjects({ service: slug }, 3).catch(() => ({ projects: [], pagination: { total: 0, page: 1, per_page: 3, last_page: 1 } }))]) // related work is secondary: never fail the page for it
   if (!service) notFound()
+  const insights = await getRelatedArticles("service", service.slug)
 
   const variant = servicePresentation[service.slug]?.variant ?? "split"
   const photo = photoFor(service)
@@ -79,6 +83,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       breadcrumbs={<Breadcrumbs items={[{ label: "Services", href: "/services" }, { label: service.title }]} />}
       actions={
         <>
+      <TrackView event="service_view" subject={service.slug} />
           <Link href={contactHref} className="inline-flex h-11 items-center bg-navy px-5 type-button text-white hover:bg-navy-900">Discuss this service</Link>
           <a href="#capabilities" className="inline-flex h-11 items-center border border-foreground px-5 type-button hover:bg-foreground/5">What we provide</a>
         </>
@@ -237,6 +242,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </Container>
         </Section>
       ) : null}
+
+      <RelatedInsights articles={insights} id="service-insights-title" />
 
       <ConversionBand
         id="service-cta-title"

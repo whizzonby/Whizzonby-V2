@@ -21,6 +21,8 @@ use LogicException;
 /**
  * A lead (spec §11). Status changes only through LeadWorkflow, which records the history.
  *
+ * @property ?int $marketing_campaign_id
+ * @property ?string $channel
  * @property int $id
  * @property string $reference
  * @property string $title

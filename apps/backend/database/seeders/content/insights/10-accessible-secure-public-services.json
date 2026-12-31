@@ -1,0 +1,51 @@
+{
+  "slug": "designing-accessible-and-secure-public-sector-digital-services",
+  "title": "Designing Accessible and Secure Public Sector Digital Services",
+  "subtitle": "Public services must work for everyone and protect the people who use them. Both start at design.",
+  "summary": "What public sector bodies and their suppliers need to consider when building digital services that are accessible and secure: the legal requirements, the WCAG standard, secure design principles, and practices that keep both in place after launch.",
+  "article_type": "practical_guide",
+  "primary_topic": "public-sector-technology",
+  "topics": ["public-sector-technology", "cybersecurity", "digital-transformation"],
+  "tags": ["accessibility", "WCAG 2.2", "public sector", "secure by design", "GOV.UK"],
+  "services": ["software-engineering", "cybersecurity", "digital-transformation"],
+  "industries": ["government-public-sector"],
+  "editorial_notes": "Audience: public sector service owners, digital teams and suppliers. Search intent: requirements for accessible and secure public sector services. Legal requirements must be checked against current legislation and guidance before publishing; avoid presenting this as legal advice.",
+  "body": [
+    {"type": "paragraph", "html": "People often cannot choose whether to use a public service. They may need it to claim support, pay a bill, register a birth or apply for a licence, and they may be using it at a difficult time, on an old phone, with a disability, or with limited confidence online. That makes accessibility and security essential qualities of a public service rather than optional extras."},
+    {"type": "heading", "level": 2, "text": "The accessibility requirements"},
+    {"type": "paragraph", "html": "In the UK, the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018 require most public sector websites and apps to meet accessibility standards and to publish an accessibility statement. The government's guidance refers to the Web Content Accessibility Guidelines (WCAG) at level AA as the benchmark; WCAG 2.2 is the current version of the guidelines."},
+    {"type": "list", "ordered": false, "items": [
+      "<strong>Perceivable</strong>: text alternatives for images, captions for video, sufficient colour contrast, content that adapts to zoom and small screens.",
+      "<strong>Operable</strong>: everything usable with a keyboard, visible focus, enough time to complete tasks, no content that flashes.",
+      "<strong>Understandable</strong>: plain language, clear labels and instructions, helpful error messages.",
+      "<strong>Robust</strong>: correct use of HTML so that assistive technologies such as screen readers work reliably."
+    ]},
+    {"type": "heading", "level": 2, "text": "Accessibility in practice"},
+    {"type": "list", "ordered": false, "items": [
+      "Use an established design system, such as the GOV.UK Design System, whose components have been tested with assistive technologies.",
+      "Write content in plain English and test it with users.",
+      "Combine automated testing, which catches only some issues, with manual keyboard and screen reader testing.",
+      "Include disabled people in user research throughout, not only in a final audit.",
+      "Keep the accessibility statement accurate, including known issues and how to request an alternative format."
+    ]},
+    {"type": "heading", "level": 2, "text": "Security by design"},
+    {"type": "paragraph", "html": "UK government's Secure by Design approach expects security to be considered from the start of a project and throughout its life, with clear ownership of security risk. For many public bodies, the NCSC's Cyber Assessment Framework provides a structured way to assess how well essential services are protected."},
+    {"type": "list", "ordered": false, "items": [
+      "Identify the data the service holds and the harm that would follow if it were lost, altered or exposed.",
+      "Collect only the personal data the service needs, and keep it only as long as necessary.",
+      "Protect accounts with strong authentication without making the service unusable for people with limited access to technology.",
+      "Plan for monitoring, vulnerability management and incident response before launch."
+    ]},
+    {"type": "heading", "level": 2, "text": "Where accessibility and security meet"},
+    {"type": "paragraph", "html": "The two goals sometimes appear to conflict: a visual CAPTCHA blocks some disabled users, short session timeouts trouble people who need more time, and complicated sign-in steps exclude those without a smartphone. Usually there is an approach that meets both needs, such as accessible anti-abuse measures, warnings before a session ends with an option to extend it, and a choice of authentication methods. Test security controls with the same range of users as the rest of the service."},
+    {"type": "callout", "variant": "limitation", "title": "Limitations", "html": "This article summarises widely published requirements and guidance; it is not legal advice. Obligations vary by type of organisation and service, and the legislation and guidance referred to here should be checked for current requirements."},
+    {"type": "cta", "text": "If you are building or improving a public sector digital service, we can help design and build it to be accessible and secure from the start.", "label": "Discuss a public sector service", "href": "/contact?service=digital-transformation"}
+  ],
+  "references": [
+    {"title": "Web Content Accessibility Guidelines (WCAG) 2.2", "publisher": "W3C", "url": "https://www.w3.org/TR/WCAG22/", "accessed_on": null, "note": null},
+    {"title": "The Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018", "publisher": "legislation.gov.uk", "url": "https://www.legislation.gov.uk/uksi/2018/952/contents/made", "accessed_on": null, "note": null},
+    {"title": "Making your service accessible: an introduction", "publisher": "GOV.UK Service Manual", "url": "https://www.gov.uk/service-manual/helping-people-to-use-your-service/making-your-service-accessible-an-introduction", "accessed_on": null, "note": null},
+    {"title": "Secure by Design", "publisher": "UK Government Security", "url": "https://www.security.gov.uk/policy-and-guidance/secure-by-design/", "accessed_on": null, "note": "Confirm the current address of this guidance."},
+    {"title": "Cyber Assessment Framework", "publisher": "National Cyber Security Centre", "url": "https://www.ncsc.gov.uk/collection/cyber-assessment-framework", "accessed_on": null, "note": null}
+  ]
+}

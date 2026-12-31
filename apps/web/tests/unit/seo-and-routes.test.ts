@@ -11,7 +11,7 @@ describe("information architecture", () => {
       expect(paths).toContain(p)
     }
     // Sprint 4 added the procurement centre: /procurement plus six content pages and the document-request utility route.
-    expect(paths).toHaveLength(37)
+    expect(paths).toHaveLength(38) // Sprint 6 adds /newsletter
   })
 
   it("publishes completed routes; content routes depend on published content; future sections stay planned", () => {
@@ -30,7 +30,9 @@ describe("information architecture", () => {
     // Utility routes (form confirmations, secure access) never reach navigation or the sitemap.
     expect(all.find((r) => r.path === "/procurement/document-request")?.status).toBe("preview")
     expect(all.some((r) => r.path.startsWith("/procurement/access"))).toBe(false)
-    expect(SITE_ROUTES.find((r) => r.path === "/insights")?.status).toBe("planned")
+    // Sprint 6: Insights and the newsletter exist only while articles are live (content routes).
+    expect(SITE_ROUTES.find((r) => r.path === "/insights")?.status).toBe("content")
+    expect(SITE_ROUTES.find((r) => r.path === "/newsletter")?.status).toBe("content")
   })
 })
 

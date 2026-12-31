@@ -17,9 +17,19 @@ import path from "node:path"
 const isMobile = (name: string) => name.startsWith("mobile")
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
-const PAGES = [
+const API = (process.env.API_INTERNAL_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "")
+
+interface PublishedLegal { legal_name?: string; company_number?: string; registered_office?: string; vat_number?: string }
+
+/** The verified, published company facts, as the website receives them (Sprint 6: no hard-coded fixture values). */
+async function publishedLegal(request: import("@playwright/test").APIRequestContext): Promise<PublishedLegal> {
+  return ((await (await request.get(`${API}/api/v1/site/settings`)).json()) as { data: { legal: PublishedLegal } }).data.legal
+}
+
+const PAGES: Array<{ path: string; h1: string | RegExp | "legal_name" }> = [
   { path: "/procurement", h1: "A technology partner for complex procurement requirements." },
-  { path: "/procurement/supplier-profile", h1: /\[DEV FIXTURE\] Whizzonby Example Ltd/ },
+  // The supplier profile is headed with the verified legal name, whatever it currently is.
+  { path: "/procurement/supplier-profile", h1: "legal_name" },
   { path: "/procurement/capabilities", h1: "What we can deliver" },
   { path: "/procurement/documents", h1: "Procurement documents" },
   { path: "/procurement/compliance", h1: "How we protect information and build quality in" },
@@ -80,11 +90,13 @@ function issueAccessToken(slug: string, { revoke = false } = {}): string {
 
 test.describe("procurement pages", () => {
   for (const { path: url, h1 } of PAGES) {
-    test(`${url} renders with one h1, a canonical URL and no internal records`, async ({ page }) => {
+    test(`${url} renders with one h1, a canonical URL and no internal records`, async ({ page, request }) => {
       const res = await page.goto(url)
       expect(res?.status()).toBe(200)
       await expect(page.locator("h1")).toHaveCount(1)
-      await expect(page.locator("h1")).toHaveText(h1)
+      const expected = h1 === "legal_name" ? (await publishedLegal(request)).legal_name : h1
+      expect(expected, "a verified, published legal name is needed for the supplier profile").toBeTruthy()
+      await expect(page.locator("h1")).toHaveText(expected as string | RegExp)
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${url.replace(/\//g, "\\/")}$`))
       const text = await page.locator("body").innerText()
       for (const value of INTERNAL_VALUES) expect(text, `internal value leaked on ${url}`).not.toContain(value)
@@ -100,9 +112,12 @@ test.describe("procurement pages", () => {
     await expect(main.getByRole("link", { name: /discuss a procurement requirement/i }).first()).toBeVisible()
   })
 
-  test("supplier profile shows only verified, published facts and separates credentials from qualifications", async ({ page }) => {
+  test("supplier profile shows only verified, published facts and separates credentials from qualifications", async ({ page, request }) => {
     await page.goto("/procurement/supplier-profile")
-    await expect(page.getByRole("main").getByText("00000000").first()).toBeVisible() // fixture company number, verified and public
+    const legal = await publishedLegal(request)
+    // The company number appears exactly when it is verified and published.
+    if (legal.company_number) await expect(page.getByRole("main").getByText(legal.company_number).first()).toBeVisible()
+    else await expect(page.getByRole("main").getByText(/Company number/)).toHaveCount(0)
     await expect(page.getByText("[DEV FIXTURE] Example supplier register")).toBeVisible()
     await expect(page.getByText("[DEV FIXTURE] Example security certification")).toBeVisible()
     // The structured data never claims certifications or endorsements.
@@ -110,9 +125,13 @@ test.describe("procurement pages", () => {
     expect(ld.join(" ")).not.toMatch(/hasCredential|award|aggregateRating|memberOf/i)
   })
 
-  test("capability statement is offered only because an approved one is published", async ({ page }) => {
+  test("capability statement is offered only while an approved one is published", async ({ page, request }) => {
+    const overview = (await (await request.get(`${API}/api/v1/procurement/overview`)).json()) as { data: { capability_statement: { title: string } | null } }
     await page.goto("/procurement")
-    await expect(page.getByText("[DEV FIXTURE] Corporate Capability Statement").first()).toBeVisible()
+    const statement = overview.data.capability_statement
+    // A statement is withdrawn automatically when the company facts it was generated from change.
+    if (statement) await expect(page.getByText(statement.title).first()).toBeVisible()
+    else await expect(page.getByText(/Capability Statement/i)).toHaveCount(0)
   })
 })
 

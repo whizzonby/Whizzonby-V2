@@ -2,6 +2,7 @@ import { revalidateTag } from "next/cache"
 import { timingSafeEqual } from "node:crypto"
 
 import { env } from "@/lib/env"
+import { invalidateRouteManifest } from "@/lib/route-manifest"
 
 /**
  * Called by the Laravel API (RevalidateFrontend job) when published content changes, so
@@ -31,6 +32,8 @@ export async function POST(request: Request): Promise<Response> {
   // `expire: 0`, not "max": with "max" the next visitor is served the stale page while it
   // regenerates, so withdrawn content would still be shown once (Sprint 5 §3.2, ADR-038).
   for (const tag of tags) revalidateTag(tag, { expire: 0 })
+  // Published paths and redirects may have changed: the Proxy refetches the route manifest (ADR-046).
+  invalidateRouteManifest()
 
   return Response.json({ revalidated: tags })
 }

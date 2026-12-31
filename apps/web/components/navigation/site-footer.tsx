@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { Logo } from "@/components/brand/logo"
+import { CookieSettingsLink } from "@/components/consent/consent-banner"
 import { Container } from "@/components/layout"
 import { NavLink } from "@/components/navigation/nav-link"
 import type { NavItem, PublicSettings, ServiceSummary } from "@/types/api"
@@ -96,15 +97,15 @@ export function SiteFooter({
             <p>© {year} {legal.legal_name ?? brand}</p>
             {legalLine.length > 0 ? <p>{legalLine.join(" · ")}</p> : null}
           </div>
-          {legalLinks.length > 0 ? (
-            <nav aria-label="Legal">
-              <ul className="flex flex-wrap gap-x-5 gap-y-1">
-                {legalLinks.map((item) => (
-                  <li key={item.href}><NavLink item={item} className="underline-offset-4 hover:underline" /></li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap gap-x-5 gap-y-1">
+              {legalLinks.map((item) => (
+                <li key={item.href}><NavLink item={item} className="underline-offset-4 hover:underline" /></li>
+              ))}
+              {/* Always available, so a cookie choice can be changed at any time (Sprint 6 §33). */}
+              <li><CookieSettingsLink className="underline-offset-4 hover:underline" /></li>
+            </ul>
+          </nav>
         </div>
       </Container>
     </footer>

@@ -1,0 +1,4 @@
+{"page":"/","preset":"mobile","scores":{"performance":93,"accessibility":100,"best-practices":100,"seo":69},"perf_runs":[92,93,94],"lcp_ms":3057,"cls":0,"tbt_ms":69,"fcp_ms":1520,"js_kb":221,"main_thread_ms":1471,"bootup_ms":536}
+{"page":"/services/cloud-devops","preset":"mobile","scores":{"performance":91,"accessibility":100,"best-practices":100,"seo":69},"perf_runs":[83,92,91],"lcp_ms":3231,"cls":0,"tbt_ms":125,"fcp_ms":1516,"js_kb":231,"main_thread_ms":1917,"bootup_ms":732}
+{"page":"/procurement","preset":"mobile","scores":{"performance":93,"accessibility":100,"best-practices":100,"seo":69},"perf_runs":[93,94,60],"lcp_ms":3056,"cls":0,"tbt_ms":86,"fcp_ms":1523,"js_kb":222,"main_thread_ms":1623,"bootup_ms":595}
+{"page":"/about","preset":"mobile","scores":{"performance":62,"accessibility":100,"best-practices":100,"seo":69},"perf_runs":[62,61,71],"lcp_ms":3737,"cls":0,"tbt_ms":1312,"fcp_ms":1873,"js_kb":173,"main_thread_ms":6272,"bootup_ms":2011}

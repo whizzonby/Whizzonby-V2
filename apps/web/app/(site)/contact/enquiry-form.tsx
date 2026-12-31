@@ -8,6 +8,7 @@ import { useActionState } from "react"
 
 import { SubmitButton } from "@/components/forms"
 import { Message } from "@/components/system"
+import { readAttribution } from "@/lib/attribution"
 import { budgetOptions, enquiryCategories, isEnquiryCategory } from "@/lib/content/site"
 import { COUNTRIES } from "@/lib/countries"
 import { cn } from "@/lib/utils"
@@ -29,11 +30,12 @@ const SOURCE_FOR: Record<EnquiryContextItem["key"], string> = {
 }
 
 /** Enquiry form (Sprint 2 §19). Accessible validation, preserved values, duplicate-submit protection. */
-export function EnquiryForm({ privacyNoticePublished, context = [] }: { privacyNoticePublished: boolean; context?: EnquiryContextItem[] }) {
+export function EnquiryForm({ privacyNoticePublished, context = [], campaign }: { privacyNoticePublished: boolean; context?: EnquiryContextItem[]; campaign?: string }) {
   const [state, formAction, pending] = useActionState(submitEnquiry, initialState)
   const search = useSearchParams()
   const startedAt = React.useRef<number>(0)
   const elapsedRef = React.useRef<HTMLInputElement>(null)
+  const attributionRef = React.useRef<HTMLInputElement>(null)
   const errorSummaryRef = React.useRef<HTMLDivElement>(null)
   const successRef = React.useRef<HTMLHeadingElement>(null)
 
@@ -76,6 +78,8 @@ export function EnquiryForm({ privacyNoticePublished, context = [] }: { privacyN
       aria-describedby="form-intro"
       onSubmit={() => {
         if (elapsedRef.current) elapsedRef.current.value = String(Date.now() - startedAt.current)
+        // Campaign attribution, only with marketing consent (Sprint 6 §34). Empty otherwise.
+        if (attributionRef.current) attributionRef.current.value = JSON.stringify(readAttribution())
       }}
       className="flex flex-col gap-7"
     >
@@ -168,6 +172,8 @@ export function EnquiryForm({ privacyNoticePublished, context = [] }: { privacyN
         <input id="enq-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <input ref={elapsedRef} type="hidden" name="form_elapsed_ms" defaultValue="0" />
+      <input ref={attributionRef} type="hidden" name="attribution" defaultValue="{}" />
+      {campaign ? <input type="hidden" name="campaign" value={campaign} /> : null}
       <input type="hidden" name="source" value={context.length > 0 ? SOURCE_FOR[context.find((c) => !c.hidden)?.key ?? context[0].key] : preselected && preselected !== "general" ? "service_page" : "website_contact"} />
 
       <div>

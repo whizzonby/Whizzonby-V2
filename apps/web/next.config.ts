@@ -74,6 +74,21 @@ const nextConfig: NextConfig = {
         has: [{ type: "query" as const, key }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       })),
+      // Paginated or filtered Insights listings (Sprint 6 §13): crawlable, never indexed.
+      ...["/insights", "/insights/topics/:slug"].flatMap((source) => ["page", "type"].map((key) => ({
+        source,
+        has: [{ type: "query" as const, key }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      }))),
+      // Newsletter confirmation, preferences and unsubscribe links carry personal tokens (Sprint 6 §21).
+      {
+        source: "/newsletter/:step(confirm|preferences|unsubscribe)",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
       // Secure document access links (Sprint 4 §16): never cached, indexed or leaked through referrers.
       {
         source: "/procurement/access/:path*",

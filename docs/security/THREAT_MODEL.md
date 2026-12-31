@@ -119,3 +119,18 @@ No automated malware scanning; bearer links; cold-start proxy bypass (no data ex
 | Wrong financial figures (float rounding, mixed currencies) | Decimal maths, per-line half-up rounding, per-currency totals, tests |
 | Duplicate or merged records losing data | Merge preview, references re-pointed in a transaction, merged records kept as archived pointers, restrictive marketing status wins |
 | Stale or missing public pages after publication | Immediate revalidation; outages never cached as 404 (ADR-038) |
+
+## Sprint 6 threats and controls
+
+| Threat | Control |
+|---|---|
+| Unreviewed content published, or a published page changed without review | Immutable approved versions; edits return content to Draft; four-eyes configurable |
+| Subscriber enumeration through the newsletter form | Identical 202 answer for every case; throttling; honeypot |
+| Marketing email to people who didn't consent or opted out | Double opt-in; frozen audience; per-message eligibility recheck; suppression wins |
+| Forged delivery webhooks | SNS signature and certificate checks, topic allowlist, timestamp window, dedupe |
+| Open redirects or redirect loops | Internal destinations only; loop, chain and conflict validation |
+| Tracking or profiling visitors | No identifiers, no third parties, consent first, data minimised |
+| Analytics endpoint abuse | Same-origin relay with internal token; allowlisted events; rate limit; 204 always |
+| Arbitrary text on a generated image under our domain | Image renders only published titles looked up by slug |
+| A stale route manifest hiding a publication | Generation counter discards fetches started before invalidation |
+| Fixture removal deleting real company facts | Restore only values still equal to the fixture value |

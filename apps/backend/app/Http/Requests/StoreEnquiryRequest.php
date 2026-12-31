@@ -45,6 +45,16 @@ class StoreEnquiryRequest extends FormRequest
             'context_product' => ['nullable', 'string', 'max:80', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
             'context_industry' => ['nullable', 'string', 'max:80', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
             // Anti-spam signals (never shown as errors)
+            // Sprint 6 attribution (allowlisted, length-limited; never arbitrary query parameters).
+            'campaign' => ['nullable', 'string', 'max:120', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
+            'attribution' => ['nullable', 'array:first_touch,last_touch'],
+            'attribution.*' => ['nullable', 'array:utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_path'],
+            'attribution.*.utm_source' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9 ._+\-:\/]+$/'],
+            'attribution.*.utm_medium' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9 ._+\-:\/]+$/'],
+            'attribution.*.utm_campaign' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9 ._+\-:\/]+$/'],
+            'attribution.*.utm_content' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9 ._+\-:\/]+$/'],
+            'attribution.*.utm_term' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9 ._+\-:\/]+$/'],
+            'attribution.*.landing_path' => ['nullable', 'string', 'max:300', 'regex:#^/[A-Za-z0-9/_\-.]*$#'],
             'website' => ['nullable', 'string', 'max:200'],
             'form_elapsed_ms' => ['nullable', 'integer', 'min:0'],
         ];

@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { RelatedInsights } from "@/components/insights"
+import { getRelatedArticles } from "@/lib/insights-data"
 import Link from "next/link"
 
 import { ConversionBand, Eyebrow, PageHero, PrincipleList } from "@/components/editorial"
@@ -27,7 +29,7 @@ const approach = [
  * content: no empty placeholders, no logos, no implied buyer relationships.
  */
 export default async function ProcurementPage() {
-  const overview = await getProcurementOverview()
+  const [overview, insights] = await Promise.all([getProcurementOverview(), getRelatedArticles("procurement")])
   const { sections } = overview
 
   return (
@@ -175,6 +177,8 @@ export default async function ProcurementPage() {
           </div>
         </Container>
       </Section>
+
+      <RelatedInsights articles={insights} title="Insights for public-sector buyers" id="procurement-insights-title" />
 
       <ConversionBand
         title="Discuss a procurement requirement."

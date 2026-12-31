@@ -28,6 +28,8 @@ use LogicException;
  * Stage changes only through PipelineWorkflow. Values stay optional until known; probability is a
  * manual assumption, never calculated.
  *
+ * @property ?int $marketing_campaign_id
+ * @property ?string $channel
  * @property int $id
  * @property string $reference
  * @property string $title

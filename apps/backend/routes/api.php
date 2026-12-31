@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\V1\ContentController;
 use App\Http\Controllers\Api\V1\EnquiryController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\Api\V1\InsightsController;
+use App\Http\Controllers\Api\V1\MarketingController;
 use App\Http\Controllers\Api\V1\PortfolioController;
 use App\Http\Controllers\Api\V1\ProcurementController;
 use App\Http\Controllers\Api\V1\SiteController;
@@ -24,6 +26,8 @@ Route::prefix('v1')->middleware(ResolveClientIp::class)->group(function () {
             Route::get('navigation', [SiteController::class, 'navigation'])->name('api.v1.site.navigation');
             Route::get('security-contact', [ContentController::class, 'securityContact'])->name('api.v1.site.security-contact');
             Route::get('sitemap', [ContentController::class, 'sitemap'])->name('api.v1.site.sitemap');
+            Route::get('routes', [ContentController::class, 'routes'])->name('api.v1.site.routes');
+            Route::get('social-images', [ContentController::class, 'socialImages'])->name('api.v1.site.social-images');
         });
 
         Route::get('services', [ContentController::class, 'services'])->name('api.v1.services.index');
@@ -39,6 +43,13 @@ Route::prefix('v1')->middleware(ResolveClientIp::class)->group(function () {
         Route::get('products/{slug}', [PortfolioController::class, 'product'])->name('api.v1.products.show');
         Route::get('industries', [PortfolioController::class, 'industries'])->name('api.v1.industries.index');
         Route::get('industries/{slug}', [PortfolioController::class, 'industry'])->name('api.v1.industries.show');
+
+        // Sprint 6: Insights (live content only).
+        Route::get('insights', [InsightsController::class, 'index'])->name('api.v1.insights.index');
+        Route::get('insights/topics', [InsightsController::class, 'topics'])->name('api.v1.insights.topics');
+        Route::get('insights/topics/{slug}', [InsightsController::class, 'topic'])->name('api.v1.insights.topic');
+        Route::get('insights/authors/{slug}', [InsightsController::class, 'author'])->name('api.v1.insights.author');
+        Route::get('insights/{slug}', [InsightsController::class, 'show'])->name('api.v1.insights.show');
 
         // Sprint 4: procurement centre (approved, allowlisted data only).
         Route::prefix('procurement')->group(function () {
@@ -75,6 +86,27 @@ Route::prefix('v1')->middleware(ResolveClientIp::class)->group(function () {
     Route::post('enquiries', [EnquiryController::class, 'store'])
         ->middleware('throttle:enquiries')
         ->name('api.v1.enquiries.store');
+
+    // Sprint 6: marketing (campaign pages, newsletter, analytics, provider webhook).
+    Route::middleware('throttle:public-api')->group(function () {
+        Route::get('campaigns/{slug}', [MarketingController::class, 'landingPage'])->name('api.v1.campaigns.show');
+        Route::get('newsletter/topics', [MarketingController::class, 'topics'])->name('api.v1.newsletter.topics');
+    });
+    Route::post('newsletter/subscribe', [MarketingController::class, 'subscribe'])
+        ->middleware('throttle:newsletter')->name('api.v1.newsletter.subscribe');
+    Route::middleware('throttle:newsletter-token')->group(function () {
+        Route::post('newsletter/confirm', [MarketingController::class, 'confirm'])->name('api.v1.newsletter.confirm');
+        Route::get('newsletter/preferences/{token}', [MarketingController::class, 'preferences'])
+            ->where('token', '[A-Za-z0-9]{48}')->name('api.v1.newsletter.preferences');
+        Route::post('newsletter/preferences/{token}', [MarketingController::class, 'updatePreferences'])
+            ->where('token', '[A-Za-z0-9]{48}')->name('api.v1.newsletter.preferences.update');
+        Route::post('newsletter/unsubscribe/{token}', [MarketingController::class, 'unsubscribe'])
+            ->where('token', '[A-Za-z0-9]{1,64}')->name('api.v1.newsletter.unsubscribe');
+    });
+    Route::post('analytics/events', [MarketingController::class, 'analytics'])
+        ->middleware('throttle:analytics')->name('api.v1.analytics.events');
+    Route::post('webhooks/ses', [MarketingController::class, 'sesWebhook'])
+        ->middleware('throttle:60,1')->name('api.v1.webhooks.ses');
 });
 
 Route::fallback(fn () => ApiResponse::error('not_found', 'The requested resource was not found.', 404));

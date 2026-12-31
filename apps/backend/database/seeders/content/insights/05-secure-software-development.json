@@ -1,0 +1,60 @@
+{
+  "slug": "secure-software-development-from-architecture-to-deployment",
+  "title": "Secure Software Development: From Architecture to Deployment",
+  "subtitle": "Building security into each stage of delivery, rather than testing for it at the end.",
+  "summary": "A stage-by-stage guide to secure software development: threat modelling during design, secure coding and review, automated checks in the pipeline, hardened deployment and the operational practices that keep software secure after launch.",
+  "article_type": "technical_article",
+  "primary_topic": "cybersecurity",
+  "topics": ["cybersecurity", "software-engineering"],
+  "tags": ["secure development", "threat modelling", "DevSecOps", "SSDF"],
+  "services": ["cybersecurity", "software-engineering"],
+  "industries": [],
+  "editorial_notes": "Audience: technical leads and product owners responsible for software that handles sensitive data. Search intent: how to build security into the development lifecycle. Diagram suggestion: the delivery lifecycle with the security activity at each stage.",
+  "body": [
+    {"type": "paragraph", "html": "Security problems found late are expensive to fix. A design flaw discovered in a penetration test a week before launch can mean rework across the system, while the same issue identified during design might have taken an hour of discussion. Secure development is the practice of making security part of every stage of delivery, so that testing at the end confirms the work rather than discovering it."},
+    {"type": "paragraph", "html": "Frameworks such as NIST's Secure Software Development Framework (SSDF) and the NCSC's guidance for developers describe this in detail. The stages below summarise the practical core."},
+    {"type": "heading", "level": 2, "text": "Design: threat modelling"},
+    {"type": "paragraph", "html": "Threat modelling asks four simple questions, as the Threat Modeling Manifesto puts it: what are we working on, what can go wrong, what are we going to do about it, and did we do a good enough job? For most teams, a short session with a data-flow diagram of the system is enough to identify where untrusted data enters, where sensitive data is stored, and which components need the strongest controls."},
+    {"type": "list", "ordered": false, "items": [
+      "Identify <strong>trust boundaries</strong>: the browser, the API, third-party services, administrators.",
+      "List the <strong>assets</strong> that matter: personal data, credentials, financial records, the ability to change content.",
+      "Decide <strong>authentication and authorisation</strong> rules early, including which actions need a second person or a second factor.",
+      "Record decisions and accepted risks so they can be revisited as the system changes."
+    ]},
+    {"type": "heading", "level": 2, "text": "Build: secure coding and review"},
+    {"type": "list", "ordered": false, "items": [
+      "Use the framework's built-in protections, such as parameterised queries, output escaping and CSRF tokens, rather than writing your own.",
+      "Validate input on the server against an allowlist of what is expected.",
+      "Check authorisation on <strong>every</strong> request that reads or changes data, not only on the screens that link to it.",
+      "Keep secrets out of source code and logs.",
+      "Include security in code review, with a short checklist based on the threats identified during design."
+    ]},
+    {"type": "paragraph", "html": "The OWASP Application Security Verification Standard (ASVS) provides a detailed list of requirements that can be used to set the expected level of assurance for an application and to guide both development and testing."},
+    {"type": "heading", "level": 2, "text": "Verify: automated checks in the pipeline"},
+    {"type": "table", "caption": "Automated security checks and what they find", "header": ["Check", "Finds", "When"], "rows": [
+      ["Dependency scanning", "Known vulnerabilities in libraries", "Every build, and on a schedule"],
+      ["Static analysis", "Risky code patterns", "Every pull request"],
+      ["Secret scanning", "Credentials committed by mistake", "Every commit"],
+      ["Container image scanning", "Vulnerable operating system packages", "Every image build"],
+      ["Dynamic testing", "Issues visible in the running application", "Against a test environment"]
+    ]},
+    {"type": "paragraph", "html": "Automated tools produce false positives and miss whole categories of problem, particularly flaws in business logic and access control. They complement, rather than replace, design review and manual testing."},
+    {"type": "heading", "level": 2, "text": "Deploy: hardened configuration"},
+    {"type": "list", "ordered": false, "items": [
+      "Run services with the <strong>least privilege</strong> they need, and separate production access from development access.",
+      "Enforce HTTPS and send security headers such as a Content Security Policy.",
+      "Turn off debugging output and default accounts.",
+      "Restrict network access so that databases and internal services are not reachable from the internet."
+    ]},
+    {"type": "heading", "level": 2, "text": "Operate: keep it secure after launch"},
+    {"type": "paragraph", "html": "New vulnerabilities are published in widely used software every week. Plan for regular dependency updates, monitor logs for suspicious activity, keep an incident response plan that people have actually read, and publish a way for researchers to report vulnerabilities to you."},
+    {"type": "callout", "variant": "limitation", "title": "Limitations", "html": "No process makes software free of vulnerabilities. The aim is to reduce the likelihood and impact of problems and to find and fix them quickly. Independent testing remains valuable for systems that handle sensitive data or high-value transactions."},
+    {"type": "cta", "text": "If you want security built into a new system, or an assessment of how an existing one is developed and deployed, we can help.", "label": "Discuss secure development", "href": "/contact?service=cybersecurity"}
+  ],
+  "references": [
+    {"title": "Secure Software Development Framework (SSDF), NIST SP 800-218", "publisher": "NIST", "url": "https://csrc.nist.gov/pubs/sp/800/218/final", "accessed_on": null, "note": null},
+    {"title": "Developers collection", "publisher": "National Cyber Security Centre", "url": "https://www.ncsc.gov.uk/collection/developers-collection", "accessed_on": null, "note": null},
+    {"title": "Application Security Verification Standard", "publisher": "OWASP", "url": "https://owasp.org/www-project-application-security-verification-standard/", "accessed_on": null, "note": null},
+    {"title": "Threat Modeling Manifesto", "publisher": "threatmodelingmanifesto.org", "url": "https://www.threatmodelingmanifesto.org/", "accessed_on": null, "note": null}
+  ]
+}

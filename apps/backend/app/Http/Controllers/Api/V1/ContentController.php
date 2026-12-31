@@ -4,8 +4,13 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Responses\ApiResponse;
 use App\Modules\Content\PublicContent;
+use App\Modules\Content\Routes\PublicRoutes;
+use App\Modules\Insights\PublicInsights;
+use App\Modules\Marketing\PublicMarketing;
 use App\Modules\Portfolio\PublicPortfolio;
 use App\Modules\Procurement\PublicProcurement;
+use App\Modules\Seo\Models\SocialImage;
+use App\Modules\Seo\SeoAudit;
 use App\Modules\Settings\Models\SiteSetting;
 use Illuminate\Http\JsonResponse;
 
@@ -39,7 +44,34 @@ class ContentController
 
     public function sitemap(PublicContent $content, PublicPortfolio $portfolio, PublicProcurement $procurement): JsonResponse
     {
-        return ApiResponse::ok([...$content->sitemapEntries(), ...$portfolio->sitemapEntries(), ...$procurement->sitemapEntries()])->header('Cache-Control', self::CACHE);
+        // Records marked noindex or excluded in the SEO centre never appear (Sprint 6 §43).
+        $excluded = collect(app(SeoAudit::class)->records())->where('in_sitemap', false)->pluck('path')->flip();
+        $entries = [...$content->sitemapEntries(), ...$portfolio->sitemapEntries(), ...$procurement->sitemapEntries(),
+            ...app(PublicInsights::class)->sitemapEntries(),
+            ...app(PublicMarketing::class)->sitemapEntries()];
+
+        return ApiResponse::ok(array_values(array_filter($entries, fn ($e) => ! $excluded->has($e['path']))))->header('Cache-Control', self::CACHE);
+    }
+
+    /** Default sharing image per page type (Sprint 6 §45); null means the generated template is used. */
+    public function socialImages(): JsonResponse
+    {
+        $out = [];
+        foreach (SocialImage::query()->with('media')->get() as $s) {
+            $out[$s->page_type] = PublicContent::presentImage($s->media);
+        }
+
+        return ApiResponse::ok($out)->header('Cache-Control', self::CACHE);
+    }
+
+    /**
+     * The public route manifest (ADR-046): published detail paths and active redirects, used by the
+     * Next.js Proxy to return real 404 and redirect statuses before rendering. No-store, because
+     * the Proxy keeps its own short in-memory copy and is invalidated on revalidation.
+     */
+    public function routes(PublicRoutes $routes): JsonResponse
+    {
+        return ApiResponse::ok($routes->manifest())->header('Cache-Control', 'no-store');
     }
 
     /**

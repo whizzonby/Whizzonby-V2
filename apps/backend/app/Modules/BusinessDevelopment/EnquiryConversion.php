@@ -95,7 +95,7 @@ class EnquiryConversion
                     'opportunity_type' => $procurement ? OpportunityType::Procurement->value : OpportunityType::DirectEngagement->value,
                     'description' => $locked->description,
                     'assigned_to' => $assignee?->id,
-                ], ['enquiry_id' => $locked->id], $serviceIds);
+                ], ['enquiry_id' => $locked->id, 'marketing_campaign_id' => $locked->marketing_campaign_id, 'channel' => $locked->channel], $serviceIds);
             } else {
                 if (! $actor->canDo(Permission::CrmLeadsManage)) {
                     throw new AuthorizationException('You are not permitted to create leads.');
@@ -110,7 +110,8 @@ class EnquiryConversion
                     'description' => $locked->description,
                     'assigned_to' => $assignee?->id,
                 ]);
-                $lead->forceFill(['enquiry_id' => $locked->id, 'status' => LeadStatus::New]);
+                // Sprint 6: marketing attribution travels with the record (ADR-050).
+                $lead->forceFill(['enquiry_id' => $locked->id, 'status' => LeadStatus::New, 'marketing_campaign_id' => $locked->marketing_campaign_id, 'channel' => $locked->channel]);
                 $lead->save();
                 $lead->services()->sync($serviceIds);
                 app(LeadWorkflow::class)->recordCreated($lead, $actor, "Created from enquiry {$locked->reference}");

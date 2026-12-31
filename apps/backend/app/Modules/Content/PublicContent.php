@@ -162,6 +162,12 @@ class PublicContent
     /** @return array<string,mixed>|null */
     private function image(?MediaAsset $m): ?array
     {
+        return self::presentImage($m);
+    }
+
+    /** A public image for API payloads, or null for private, deleted or missing media. @return array<string,mixed>|null */
+    public static function presentImage(?MediaAsset $m): ?array
+    {
         if ($m === null || $m->isPrivate() || $m->trashed()) {
             return null;
         }
@@ -179,15 +185,25 @@ class PublicContent
     /** @return array<string,mixed>|null */
     private function seo(?Models\SeoMetadata $seo): ?array
     {
+        return self::presentSeo($seo);
+    }
+
+    /** SEO overrides, including Open Graph (Sprint 6 §45). @return array<string,mixed>|null */
+    public static function presentSeo(?Models\SeoMetadata $seo): ?array
+    {
         if ($seo === null) {
             return null;
         }
+        $og = $seo->og_image_id ? self::presentImage($seo->ogImage) : null;
 
         return array_filter([
             'title' => $seo->meta_title,
             'description' => $seo->meta_description,
             'canonical' => $seo->canonical_url,
             'robots' => $seo->robots,
+            'og_title' => $seo->og_title ?? null,
+            'og_description' => $seo->og_description ?? null,
+            'og_image' => $og,
         ]);
     }
 }

@@ -286,3 +286,32 @@ erDiagram
 **Sensitive data:** contact names, emails and phone numbers are personal data. They are redacted in the audit log, erasable through `CrmPrivacy::erase()` (blocked under legal hold), and exportable for subject-access requests. Suppressions store only an HMAC of the address, so an opt-out survives erasure. Commercial files live on the private `commercial_documents` disk (`storage/app/commercial-documents`, git-ignored), named by UUID, with SHA-256 checksums.
 
 **Performance:** foreign keys, `stage`, `status`, `assigned_to`, `due_at` and `organisation_id` are indexed. Global search uses `ILIKE` on name, title and reference columns. Trigram (`pg_trgm`) indexes would speed this up, but creating an extension on the shared PostgreSQL server is an owner action (POSTGRESQL_HARDENING.md), so it's deferred.
+
+## Sprint 6: Insights, SEO, marketing and analytics
+
+Migrations `2026_12_31_000400` (Insights), `000500` (SEO) and `000600` (marketing and analytics). Up/down/up tested.
+
+| Table | Purpose | Notes |
+|---|---|---|
+| `authors` | Article authors (people or the organisation) | Verified and public flags; editing clears verification |
+| `topics` | Content pillars | `display_order`, `is_active` |
+| `articles` | Working copy of an article | `live_version_id`, `approved_version_id`, unique `live_slug`, status, schedule (UTC), `is_fixture` |
+| `article_topic` | Article ↔ topic | Cascade on delete |
+| `article_relations` | Morph links to services, industries, case studies, articles | `sort_order` |
+| `article_versions` | Immutable approved snapshots | Restrict on delete; model refuses updates and deletes |
+| `article_events` | Append-only editorial history | |
+| `seo_redirects` | 301/302/307/308 and 410 records | Unique source; `origin` manual, legacy or automatic; legacy rows inactive |
+| `seo_social_images` | Default sharing image per page type | Unique `page_type` |
+| `seo_metadata` (+2 columns) | `review_on`, `sitemap_include` | Existing morph table |
+| `marketing_campaigns` (+ service and industry pivots) | Campaigns | Planned `budget` as `numeric(15,2)` + currency (never actual spend) |
+| `landing_pages` | Campaign landing pages | Validated JSON content; `indexable` |
+| `newsletter_subscribers` | Double opt-in subscribers | Consent evidence; token **hashes**; encrypted manage token |
+| `subscription_events` | Subscriber history | |
+| `audience_segments` | Transparent audience rules | Topics, sources, campaigns only |
+| `email_campaigns`, `email_campaign_recipients` | Campaigns and per-recipient state | Unique (campaign, subscriber); frozen `audience_snapshot` |
+| `email_delivery_events` | SES events | Unique `provider_event_id` |
+| `analytics_events` | Raw first-party events | No identifiers; unique `dedupe_key` for conversions; pruned after 30 days |
+| `analytics_daily` | Daily aggregates | Unique by day, event, path, source, medium, campaign, `is_fixture` |
+| `enquiries` (+4), `leads` (+2), `commercial_opportunities` (+2) | Attribution | `marketing_campaign_id`, `channel`, enquiry `landing_page_id` and `attribution` JSON |
+
+No PostgreSQL extensions were enabled (pg_trgm still needs authorisation).

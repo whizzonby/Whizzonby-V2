@@ -165,6 +165,34 @@ enum Permission: string
     /** Change approval separation (four-eyes) policies. */
     case ApprovalPoliciesManage = 'approvals.policies.manage';
 
+    // Sprint 6: Insights (editorial).
+    case InsightsView = 'insights.view';
+    case InsightsCreate = 'insights.create';
+    case InsightsEdit = 'insights.edit';
+    case InsightsReview = 'insights.review';
+    case InsightsApprove = 'insights.approve';
+    case InsightsPublish = 'insights.publish';
+    case AuthorsManage = 'insights.authors.manage';
+    case TopicsManage = 'insights.topics.manage';
+
+    // Sprint 6: Marketing.
+    case CampaignsView = 'marketing.campaigns.view';
+    case CampaignsManage = 'marketing.campaigns.manage';
+    case CampaignsApprove = 'marketing.campaigns.approve';
+    case LandingPagesManage = 'marketing.landing_pages.manage';
+    case EmailCampaignsManage = 'marketing.email.manage';
+    case EmailCampaignsApprove = 'marketing.email.approve';
+    /** Send approved marketing email to real recipients (campaign execution). */
+    case EmailCampaignsSend = 'marketing.email.send';
+    case SubscribersView = 'marketing.subscribers.view';
+    case SubscribersExport = 'marketing.subscribers.export';
+    case SuppressionsManage = 'marketing.suppressions.manage';
+    case AnalyticsView = 'marketing.analytics.view';
+
+    // Sprint 6: SEO.
+    case SeoManage = 'seo.manage';
+    case RedirectsManage = 'seo.redirects.manage';
+
     public function label(): string
     {
         return match ($this) {
@@ -267,6 +295,27 @@ enum Permission: string
             self::ReportsView => 'View business development reports',
             self::ReportsExport => 'Export reports to CSV',
             self::ApprovalPoliciesManage => 'Change approval separation policies',
+            self::InsightsView => 'View Insights articles, including drafts',
+            self::InsightsCreate => 'Create articles',
+            self::InsightsEdit => 'Edit articles',
+            self::InsightsReview => 'Review articles and return them for revision',
+            self::InsightsApprove => 'Approve articles for publication',
+            self::InsightsPublish => 'Publish, schedule and withdraw articles',
+            self::AuthorsManage => 'Manage and verify authors',
+            self::TopicsManage => 'Manage topics',
+            self::CampaignsView => 'View marketing campaigns and landing pages',
+            self::CampaignsManage => 'Prepare marketing campaigns',
+            self::CampaignsApprove => 'Approve marketing campaigns and landing pages',
+            self::LandingPagesManage => 'Edit campaign landing pages',
+            self::EmailCampaignsManage => 'Prepare email campaigns and send authorised tests',
+            self::EmailCampaignsApprove => 'Approve email campaigns',
+            self::EmailCampaignsSend => 'Send approved email campaigns to subscribers',
+            self::SubscribersView => 'View newsletter subscribers',
+            self::SubscribersExport => 'Export newsletter subscribers',
+            self::SuppressionsManage => 'Manage marketing suppressions',
+            self::AnalyticsView => 'View website analytics and marketing reports',
+            self::SeoManage => 'Manage SEO metadata, sitemap and social images',
+            self::RedirectsManage => 'Manage redirects',
         };
     }
 

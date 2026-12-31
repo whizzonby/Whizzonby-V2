@@ -8,6 +8,8 @@ use App\Modules\Audit\Listeners\RecordSecurityEvents;
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Audit\Policies\AuditLogPolicy;
 use App\Modules\BusinessDevelopment\CrmNotifications;
+use App\Modules\BusinessDevelopment\Events\MarketingSuppressed;
+use App\Modules\BusinessDevelopment\Listeners\SyncNewsletterConsent;
 use App\Modules\BusinessDevelopment\Models as Bd;
 use App\Modules\BusinessDevelopment\Policies as BdPolicy;
 use App\Modules\BusinessDevelopment\RecordReferences;
@@ -17,6 +19,7 @@ use App\Modules\Content\Jobs\RevalidateFrontend;
 use App\Modules\Content\Models\MediaAsset;
 use App\Modules\Content\Models\NavigationItem;
 use App\Modules\Content\Models\Page;
+use App\Modules\Content\Models\SeoMetadata;
 use App\Modules\Content\Models\Service;
 use App\Modules\Content\Policies\MediaAssetPolicy;
 use App\Modules\Content\Policies\NavigationItemPolicy;
@@ -24,6 +27,8 @@ use App\Modules\Content\Policies\PagePolicy;
 use App\Modules\Content\Policies\ServicePolicy;
 use App\Modules\Content\PublicContent;
 use App\Modules\Content\PublicNavigation;
+use App\Modules\Content\Routes\ContentRoutes;
+use App\Modules\Content\Routes\PublicRoutes;
 use App\Modules\Enquiries\Events\EnquiryReceived;
 use App\Modules\Enquiries\Models\Enquiry;
 use App\Modules\Enquiries\Models\EnquiryNote;
@@ -36,6 +41,15 @@ use App\Modules\Files\Scanning\UnavailableScanner;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Policies\RolePolicy;
 use App\Modules\Identity\Policies\UserPolicy;
+use App\Modules\Insights\Events\ArticleSlugChanged;
+use App\Modules\Insights\InsightsRoutes;
+use App\Modules\Insights\Models\Article;
+use App\Modules\Insights\Models\Author;
+use App\Modules\Insights\Models\Topic;
+use App\Modules\Marketing\Events\NewsletterConsentChanged;
+use App\Modules\Marketing\Listeners\MarketingListeners;
+use App\Modules\Marketing\Models\LandingPage;
+use App\Modules\Marketing\PublicMarketing;
 use App\Modules\Portfolio\Models\CaseStudy;
 use App\Modules\Portfolio\Models\Industry;
 use App\Modules\Portfolio\Models\Product;
@@ -47,9 +61,13 @@ use App\Modules\Portfolio\Policies\IndustryPolicy;
 use App\Modules\Portfolio\Policies\PortfolioRecordPolicy;
 use App\Modules\Portfolio\Policies\ProjectEvidencePolicy;
 use App\Modules\Portfolio\Policies\TechnologyPolicy;
+use App\Modules\Portfolio\PortfolioRoutes;
 use App\Modules\Procurement\Models as Proc;
 use App\Modules\Procurement\Policies as ProcPolicy;
 use App\Modules\Procurement\ProcurementEvents;
+use App\Modules\Seo\Listeners\RecordContentMove;
+use App\Modules\Seo\Models\Redirect;
+use App\Modules\Seo\SeoRoutes;
 use App\Modules\Settings\Models\SiteSetting;
 use App\Modules\Settings\Models\SocialLink;
 use App\Modules\Settings\Policies\SettingsPolicy;
@@ -90,6 +108,14 @@ class AppServiceProvider extends ServiceProvider
         // Catch lazy loading, silently discarded attributes and missing attributes during development.
         Model::shouldBeStrict(! $this->app->isProduction());
 
+        // Public route manifest providers (ADR-046).
+        PublicRoutes::register(ContentRoutes::class);
+        PublicRoutes::register(PortfolioRoutes::class);
+        PublicRoutes::register(InsightsRoutes::class);
+        PublicRoutes::register(SeoRoutes::class);
+        PublicRoutes::register(PublicMarketing::class);
+        Event::listen(ArticleSlugChanged::class, RecordContentMove::class);
+
         if ($this->app->isProduction()) {
             URL::forceScheme('https');
         }
@@ -111,6 +137,11 @@ class AppServiceProvider extends ServiceProvider
 
         // Sprint 5: new enquiries notify staff through the notification centre (no Enquiries → CRM dependency).
         Event::listen(EnquiryReceived::class, fn (EnquiryReceived $e) => app(CrmNotifications::class)->enquiryReceived($e->enquiry));
+
+        // Sprint 6: marketing consent, suppression and conversions across modules (ADR-049, ADR-050).
+        Event::listen(EnquiryReceived::class, [MarketingListeners::class, 'enquiryReceived']);
+        Event::listen(MarketingSuppressed::class, [MarketingListeners::class, 'suppressed']);
+        Event::listen(NewsletterConsentChanged::class, SyncNewsletterConsent::class);
         // Commercial tables that point at organisations and contacts, so merges move them too.
         foreach (['proposals', 'quotations', 'contracts', 'commercial_documents'] as $table) {
             RecordReferences::register('organisation', $table, 'organisation_id');
@@ -185,6 +216,14 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('public-api', fn (Request $request) => Limit::perMinute(config('whizzonby.rate_limits.public_api_per_minute'))
             ->by($clientKey($request)));
 
+        // Sprint 6: newsletter sign-ups, token pages and analytics beacons (keyed by a hash, never the raw IP).
+        RateLimiter::for('newsletter', fn (Request $request) => [
+            Limit::perHour(5)->by('nl-h|'.$clientKey($request)),
+            Limit::perDay(20)->by('nl-d|'.$clientKey($request)),
+        ]);
+        RateLimiter::for('newsletter-token', fn (Request $request) => Limit::perMinute(30)->by('nlt|'.$clientKey($request)));
+        RateLimiter::for('analytics', fn (Request $request) => Limit::perMinute(120)->by('an|'.$clientKey($request)));
+
         // Enquiries: a short-term and a daily limit per visitor (keyed by a hash, never the raw IP).
         RateLimiter::for('enquiries', fn (Request $request) => [
             Limit::perHour(config('whizzonby.enquiries.per_ip_per_hour'))->by('enq-h|'.$clientKey($request)),
@@ -224,6 +263,13 @@ class AppServiceProvider extends ServiceProvider
         foreach ([SiteSetting::class, SocialLink::class] as $model) {
             $model::saved($settingsChanged);
             $model::deleted($settingsChanged);
+        }
+        // Sprint 6: editorial changes (drafts too: cheap, and publication state can change on any save).
+        foreach ([Article::class, Author::class, Topic::class,
+            Redirect::class, SeoMetadata::class,
+            LandingPage::class] as $model) {
+            $model::saved($contentChanged);
+            $model::deleted($contentChanged);
         }
         NavigationItem::saved($navigationChanged);
         NavigationItem::deleted($navigationChanged);

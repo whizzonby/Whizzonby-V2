@@ -2,6 +2,7 @@
 
 namespace App\Modules\BusinessDevelopment\Models;
 
+use App\Modules\BusinessDevelopment\Events\MarketingSuppressed;
 use App\Modules\BusinessDevelopment\Normalise;
 use Illuminate\Database\Eloquent\Model;
 
@@ -37,11 +38,14 @@ class Suppression extends Model
             if ($existing->scope === 'marketing' && $scope === 'all') {
                 $existing->forceFill(['scope' => 'all', 'reason' => $reason])->save();
             }
+            MarketingSuppressed::dispatch($email, $existing->scope, $reason);
 
             return;
         }
         $s = new self;
         $s->forceFill(['email_hash' => self::hash($email), 'scope' => $scope, 'reason' => mb_substr($reason, 0, 255), 'created_by' => auth()->id()])->save();
+        // Other modules (the newsletter) reflect the suppression straight away (Sprint 6 §24).
+        MarketingSuppressed::dispatch($email, $scope, $reason);
     }
 
     /** True when the address is suppressed for the given purpose ("all" also blocks marketing). */

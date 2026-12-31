@@ -1,0 +1,51 @@
+{
+  "slug": "designing-responsible-ai-systems-for-financial-risk-and-fraud-detection",
+  "title": "Designing Responsible AI Systems for Financial Risk and Fraud Detection",
+  "subtitle": "Accuracy is only one requirement. Fairness, explainability, oversight and governance matter as much.",
+  "summary": "How to design AI-supported fraud and financial risk systems responsibly: choosing the right measures of performance, keeping people in the loop, explaining decisions, testing for unfair outcomes, and governing models over their lifetime.",
+  "article_type": "technical_article",
+  "primary_topic": "ai-and-data",
+  "topics": ["ai-and-data", "cybersecurity"],
+  "tags": ["responsible AI", "fraud detection", "model risk", "explainability", "financial services"],
+  "services": ["ai-data"],
+  "industries": ["financial-services"],
+  "editorial_notes": "Audience: risk, compliance and technology leads in financial services and payments. Search intent: how to build responsible AI for fraud or risk. Regulatory references must be checked carefully: confirm the current status and applicability of each before publishing, and avoid implying legal advice.",
+  "body": [
+    {"type": "paragraph", "html": "Fraud detection and credit risk are among the most established uses of machine learning in financial services. They are also areas where the consequences of a poor system fall on real people: a legitimate payment declined at the wrong moment, an account frozen, or an application refused for reasons nobody can explain. Designing these systems responsibly means treating fairness, explainability and oversight as requirements from the start."},
+    {"type": "heading", "level": 2, "text": "Choose measures that reflect the real costs"},
+    {"type": "paragraph", "html": "Fraud is rare relative to legitimate activity, so a model can be highly \"accurate\" while catching very little fraud. Useful measures look at both kinds of error separately:"},
+    {"type": "table", "caption": "The two kinds of error in fraud detection", "header": ["Error", "What happens", "Who bears the cost"], "rows": [
+      ["False negative", "Fraud is not flagged", "The organisation and possibly the customer"],
+      ["False positive", "A legitimate transaction or customer is flagged", "The customer, and the team that reviews the alert"]
+    ]},
+    {"type": "paragraph", "html": "Precision and recall, measured at the threshold that will actually be used, make these trade-offs visible. The threshold itself is a business decision that should involve the people who will review alerts and the people responsible for customer outcomes."},
+    {"type": "heading", "level": 2, "text": "Keep people in the loop where it matters"},
+    {"type": "paragraph", "html": "Many systems work best when the model prioritises and a person decides. Design the review workflow as carefully as the model: reviewers need the reasons for an alert, the relevant history, and a quick way to record their decision so it can improve future versions. Where a decision with legal or similarly significant effects is made solely by automated means, UK data protection law includes specific rights for the individual, and organisations should take advice on how they apply."},
+    {"type": "heading", "level": 2, "text": "Make decisions explainable"},
+    {"type": "list", "ordered": false, "items": [
+      "Prefer the <strong>simplest model that performs adequately</strong>; interpretable models are easier to validate and explain.",
+      "Where more complex models are used, provide <strong>reason codes</strong> or feature contributions for individual decisions, and test that the explanations are faithful.",
+      "Write explanations for their audience: an investigator, a customer and a regulator need different levels of detail.",
+      "The ICO and The Alan Turing Institute's guidance on explaining decisions made with AI sets out practical approaches."
+    ]},
+    {"type": "heading", "level": 2, "text": "Test for unfair outcomes"},
+    {"type": "paragraph", "html": "Models learn from historical data, and historical data can reflect past bias. Removing protected characteristics from the inputs is not enough, because other variables, such as postcode, can act as proxies. Compare error rates and outcomes across relevant groups where it is lawful and appropriate to do so, investigate differences, and document the decisions taken."},
+    {"type": "heading", "level": 2, "text": "Govern the model over its lifetime"},
+    {"type": "list", "ordered": false, "items": [
+      "Keep an <strong>inventory</strong> of models, their purpose, owners, data sources and limitations.",
+      "Validate models <strong>independently</strong> of the team that built them before use and after significant changes.",
+      "<strong>Monitor</strong> for drift: fraud patterns change, often in response to the controls themselves.",
+      "Record <strong>versions</strong> of data, code and model so that any decision can be traced to the model that made it.",
+      "Plan for <strong>retirement</strong> and replacement as well as deployment."
+    ]},
+    {"type": "paragraph", "html": "For banks in the UK, the Prudential Regulation Authority's supervisory statement on model risk management (SS1/23) sets out expectations for model governance. Firms serving retail customers should also consider the FCA's Consumer Duty, which focuses on good outcomes for customers."},
+    {"type": "callout", "variant": "limitation", "title": "Limitations", "html": "This article describes design principles, not legal or regulatory advice. Obligations depend on the type of firm, the decisions being made and the jurisdictions involved, and should be confirmed with compliance and legal specialists."},
+    {"type": "cta", "text": "If you are designing or reviewing an AI-supported risk or fraud system, we can help with the engineering, data and governance design.", "label": "Discuss a risk or fraud system", "href": "/contact?service=ai-data"}
+  ],
+  "references": [
+    {"title": "Explaining decisions made with AI", "publisher": "Information Commissioner's Office and The Alan Turing Institute", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/explaining-decisions-made-with-artificial-intelligence/", "accessed_on": null, "note": null},
+    {"title": "AI Risk Management Framework", "publisher": "NIST", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "accessed_on": null, "note": null},
+    {"title": "SS1/23 Model risk management principles for banks", "publisher": "Bank of England, Prudential Regulation Authority", "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss", "accessed_on": null, "note": "Confirm the address and the statement's current status."},
+    {"title": "Consumer Duty", "publisher": "Financial Conduct Authority", "url": "https://www.fca.org.uk/firms/consumer-duty", "accessed_on": null, "note": null}
+  ]
+}

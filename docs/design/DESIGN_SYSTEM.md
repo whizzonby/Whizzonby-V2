@@ -132,3 +132,10 @@ The admin panel uses Filament 5's components with the platform's navy primary an
 - **Empty states** say what the list is for and what creates records ("Approved proposal PDFs are filed here automatically").
 - **Custom pages** (dashboard values, Kanban, calendar, reports, preferences) are plain Blade with Filament section and button components. Data tables use `<caption>`, `scope` headers and visually hidden labels for icon-only controls.
 - **Commercial PDFs** share `resources/views/pdf/partials/styles.blade.php` with the capability statements: A4, 18 mm margins, Inter and Manrope embedded, a running header (logo, reference, title truncated to 70 characters, version) and footer (legal name, website, "Commercial in confidence", "Page n of N"). Headings stay with the text that follows (`page-break-after: avoid`). Draft previews carry a diagonal "DRAFT: NOT FOR RELEASE" watermark and a banner. The contact panel is two compact lines, so it never strands on its own page.
+
+## Sprint 6 components
+
+- **Insights** (`components/insights`): article meta line, list item and grid, related-insights band, table of contents, article body renderer (heading, paragraph, list, focusable scrollable table with caption, code block with language label, quotation, image with caption, note/warning/limitation callouts, internal CTA), references list, pager.
+- **Newsletter sign-up** (`components/marketing/newsletter-signup`): unticked consent box, honeypot, focus moved to the result, compact variant for article footers.
+- **Consent banner** (`components/consent`): non-modal bottom region, equal Accept/Reject buttons, per-category settings, reopened by "Cookie settings" in the footer.
+- Colours stay navy, teal and warm neutrals; the generated sharing image uses navy and teal only. Violet remains the logo's colour.

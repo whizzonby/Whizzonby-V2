@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test"
 
+import { CONSENT_COOKIE, CONSENT_VERSION } from "./lib/consent"
+
 /**
  * End-to-end and accessibility tests for the public site.
  *
@@ -9,6 +11,18 @@ import { defineConfig, devices } from "@playwright/test"
  * (SITE_ENV=development, so the showcase stays available).
  */
 const PORT = Number(process.env.E2E_PORT ?? 3000)
+
+/**
+ * Sprint 6: tests start with optional cookies already refused, so the consent banner doesn't cover
+ * the page. tests/e2e/marketing.spec.ts clears this to test the banner itself.
+ */
+const consentRefused = {
+  cookies: [{
+    name: CONSENT_COOKIE, value: encodeURIComponent(JSON.stringify({ v: CONSENT_VERSION, analytics: false, marketing: false, at: "2026-12-31T00:00:00.000Z" })),
+    domain: "localhost", path: "/", expires: -1, httpOnly: false, secure: false, sameSite: "Lax" as const,
+  }],
+  origins: [],
+}
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -22,6 +36,7 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",
+    storageState: consentRefused,
   },
   projects: [
     { name: "desktop-chromium", testIgnore: /publication-consistency/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },

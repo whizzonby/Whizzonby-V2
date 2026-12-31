@@ -112,7 +112,7 @@ class CrmFixtures extends Command
             if ($s->exists && $s->isPublished()) {
                 continue;
             }
-            $this->ledger['settings'][] = ['group' => $g, 'key' => $k, 'previous' => $s->exists ? $s->only(['value', 'is_public', 'is_verified']) : null];
+            $this->ledger['settings'][] = ['group' => $g, 'key' => $k, 'previous' => $s->exists ? $s->only(['value', 'is_public', 'is_verified']) : null, 'fixture' => $v];
             $s->value = $v;
             $s->save();
             $s->forceFill(['is_verified' => true, 'is_public' => true])->save();
@@ -387,7 +387,8 @@ class CrmFixtures extends Command
 
             foreach ($l['settings'] ?? [] as $s) {
                 $row = SiteSetting::query()->where(['group' => $s['group'], 'key' => $s['key']])->first();
-                if ($row === null) {
+                // Leave any value changed since the fixtures were created (Sprint 6 fix).
+                if ($row === null || ! SiteSetting::stillFixtureValue($row, $s)) {
                     continue;
                 }
                 if ($s['previous'] === null) {

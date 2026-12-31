@@ -1,4 +1,7 @@
 import type { Metadata } from "next"
+import { TrackView } from "@/components/analytics/track-view"
+import { RelatedInsights } from "@/components/insights"
+import { getRelatedArticles } from "@/lib/insights-data"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
@@ -50,6 +53,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
   const { slug } = await params
   const industry = await getIndustry(slug)
   if (!industry) notFound()
+  const insights = await getRelatedArticles("industry", industry.slug)
   const service = industry.services[0]?.slug
 
   const titled = (items: Array<{ title: string; text?: string | null }>) => (
@@ -65,6 +69,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
 
   return (
     <>
+      <TrackView event="industry_view" subject={industry.slug} />
       {/* 1. Sector hero */}
       <PageHero
         eyebrow={industry.eyebrow ?? industry.title}
@@ -188,6 +193,8 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       ) : null}
 
       {/* 11. Sector-specific CTA */}
+      <RelatedInsights articles={insights} id="industry-insights-title" />
+
       <ConversionBand
         id="industry-cta-title"
         title={industry.cta_heading ?? `Discuss a ${industry.title.toLowerCase()} project`}

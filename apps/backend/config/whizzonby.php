@@ -92,6 +92,42 @@ return [
     | Sprint 5: malware scanning (FileScanner). `none` keeps every upload quarantined until a
     | manual security review is recorded; that is a production release blocker (ADR-039).
     */
+    // Sprint 6: SEO. Coded (non-CMS) public routes: a redirect may point at them but never replace them.
+    'seo' => [
+        'coded_paths' => ['/', '/about', '/our-approach', '/partnerships', '/contact', '/services', '/industries', '/our-work',
+            '/case-studies', '/products', '/insights', '/newsletter', '/procurement', '/procurement/supplier-profile',
+            '/procurement/capabilities', '/procurement/documents', '/procurement/compliance', '/procurement/tender-collaboration',
+            '/procurement/enquiry', '/procurement/document-request'],
+    ],
+
+    // Sprint 6: marketing (ADR-049).
+    'marketing' => [
+        // Mailers for the two streams. In development both use the default (log) mailer.
+        'transactional_mailer' => env('MAIL_TRANSACTIONAL_MAILER'),
+        'marketing_mailer' => env('MAIL_MARKETING_MAILER'),
+        'from_address' => env('MAIL_MARKETING_FROM_ADDRESS', env('MAIL_FROM_ADDRESS', 'no-reply@example.test')),
+        // Real campaign sending is off unless explicitly enabled for an environment with verified SES.
+        'sending_enabled' => (bool) env('MARKETING_SENDING_ENABLED', false),
+        // Comma-separated internal addresses allowed to receive test sends.
+        'test_recipients' => array_values(array_filter(array_map('trim', explode(',', (string) env('MARKETING_TEST_RECIPIENTS', ''))))),
+        'confirm_token_days' => 7,
+        'consent_text_version' => env('NEWSLETTER_CONSENT_VERSION', 'newsletter-consent-draft-2026-12'),
+        // SNS topics allowed to post delivery notifications (ARNs, comma-separated). Empty: webhook disabled.
+        'sns_topic_arns' => array_values(array_filter(array_map('trim', explode(',', (string) env('SES_SNS_TOPIC_ARNS', ''))))),
+    ],
+
+    // Sprint 6: first-party analytics (ADR-050).
+    'analytics' => [
+        'enabled' => (bool) env('ANALYTICS_ENABLED', true),
+        'raw_retention_days' => (int) env('ANALYTICS_RAW_RETENTION_DAYS', 30),
+    ],
+
+    // Sprint 6: Insights.
+    'insights' => [
+        // Live articles a topic needs before its page is indexed (fewer: the page exists but is noindex).
+        'indexable_topic_min' => (int) env('INSIGHTS_INDEXABLE_TOPIC_MIN', 3),
+    ],
+
     'files' => [
         'scanner' => env('FILE_SCANNER', 'none'), // none | clamd | clamscan
         'clamd_address' => env('CLAMD_ADDRESS', 'tcp://127.0.0.1:3310'),

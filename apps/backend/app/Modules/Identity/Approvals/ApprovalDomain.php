@@ -9,6 +9,8 @@ enum ApprovalDomain: string
     case CapabilityStatements = 'capability_statements';
     case Proposals = 'proposals';
     case Quotations = 'quotations';
+    case Articles = 'articles';
+    case EmailCampaigns = 'email_campaigns';
 
     public function label(): string
     {
@@ -17,6 +19,8 @@ enum ApprovalDomain: string
             self::CapabilityStatements => 'Capability statements',
             self::Proposals => 'Commercial proposals',
             self::Quotations => 'Quotations',
+            self::Articles => 'Insights articles',
+            self::EmailCampaigns => 'Marketing email campaigns',
         };
     }
 
@@ -28,6 +32,8 @@ enum ApprovalDomain: string
             self::CapabilityStatements => 'the person who last edited or submitted the statement',
             self::Proposals => 'the person who prepared or submitted the proposal version',
             self::Quotations => 'the person who prepared or submitted the quotation version',
+            self::Articles => 'the person who last edited the article or submitted it for review',
+            self::EmailCampaigns => 'the person who last edited the email campaign or submitted it for approval',
         };
     }
 }

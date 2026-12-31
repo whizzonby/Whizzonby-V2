@@ -101,3 +101,18 @@ The live site (a Laravel "Digital Agency & Creative Portfolio" template, Apache)
 **Industry pages:** Government & Public Sector, International Development, Education, Healthcare and Financial Services carry a "Buying through a procurement process?" block linking to the centre.
 **Sitemap:** procurement pages appear only while they have content. Utility, access and download routes, and request confirmations, are never listed.
 **In-page navigation:** every procurement page carries `ProcurementNav`, listing only the sections that currently have content.
+
+## Sprint 6 routes
+
+| Route | Status | Notes |
+|---|---|---|
+| `/insights` | content | 404 until an article is live; paginated pages `noindex, follow` |
+| `/insights/{slug}` | content | Live articles only |
+| `/insights/topics/{slug}` | content | Indexed with ≥ 3 live articles |
+| `/insights/authors/{slug}` | content | Verified authors with live articles; indexed with ≥ 2 |
+| `/newsletter` | content | Exists once an article is live |
+| `/newsletter/confirm`, `/preferences`, `/unsubscribe` | utility | `noindex`, no-store, no-referrer; actions need a button press |
+| `/campaigns/{slug}` | content | Published landing pages; `noindex` unless marked indexable |
+| `/api/og/{article|campaign}/{slug}` | utility | Generated sharing image for published records only |
+
+The homepage, service, industry, case study and procurement pages show related Insights once articles are live. Cookie settings are a footer control, not a page (`/cookies` stays the CMS cookie policy).

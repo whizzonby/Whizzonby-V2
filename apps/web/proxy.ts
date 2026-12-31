@@ -1,22 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server"
 
+import { decide } from "@/lib/route-manifest"
+
 /**
- * Token gate (Sprint 4 §3.4 and §16).
+ * Request gate, run before rendering so status codes are real on the very first request.
  *
- * Draft previews (/preview/{token}) and restricted-document access links
- * (/procurement/access/{token}) are rendered per request inside a Suspense boundary. With
- * streaming, a page that calls notFound() after the shell has been sent can only show the 404
- * UI: the HTTP status has already gone out as 200. So the token is validated here, before
- * rendering starts. An invalid, expired, revoked or malformed token is rewritten to a path that
- * doesn't exist, with an explicit 404 status, so the visitor sees the normal not-found page and
- * clients and crawlers get a real 404.
+ * 1. Token gate (Sprint 4 §3.4 and §16). Draft previews (/preview/{token}) and restricted-document
+ *    access links (/procurement/access/{token}) are validated against the API (HEAD with the
+ *    internal token). An invalid, expired, revoked or malformed token is rewritten to a path that
+ *    doesn't exist, with an explicit 404. The page validates again when it renders.
  *
- * The check is a HEAD request to the same API endpoint the page uses, with the internal token, so
- * the rules (expiry, revocation, issuer deactivation) live in one place: the API. The page
- * validates again when it renders, so a token that expires between the two checks still fails closed.
+ * 2. Route manifest (Sprint 6 §3.2, ADR-046). With Cache Components, a page that calls notFound()
+ *    or permanentRedirect() at request time has already sent a 200 shell. So the Proxy answers
+ *    from the public route manifest (cached in memory, invalidated on revalidation): managed and
+ *    canonical redirects get their real status, unknown, unpublished or withdrawn dynamic paths
+ *    get a real 404. If the API can't be reached, the request passes through: an outage is never
+ *    reported as missing content.
  *
- * Privacy headers are set here as well as in next.config.ts: a proxy rewrite replaces the
- * headers configured for the original path. Tokens are never logged.
+ * Private headers are set here as well as in next.config.ts: a proxy rewrite replaces the headers
+ * configured for the original path. Tokens are never logged.
  */
 const TOKEN = /^[A-Za-z0-9]{64}$/
 const TIMEOUT_MS = 5000
@@ -54,19 +56,37 @@ function withPrivateHeaders(res: NextResponse): NextResponse {
   return res
 }
 
+function notFound(request: NextRequest): NextResponse {
+  // A path with no route: Next.js renders the not-found page. The status is set explicitly too.
+  return NextResponse.rewrite(new URL("/__invalid-link", request.url), { status: 404 })
+}
+
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname
+
   for (const gate of GATES) {
     const match = gate.pattern.exec(path)
     if (!match) continue
     const token = match[1]
     if (TOKEN.test(token) && (await tokenIsValid(gate.endpoint(token)))) return withPrivateHeaders(NextResponse.next())
-    // A path with no route: Next.js renders the not-found page. The status is set explicitly too.
-    return withPrivateHeaders(NextResponse.rewrite(new URL("/__invalid-link", request.url), { status: 404 }))
+    return withPrivateHeaders(notFound(request))
   }
+
+  const decision = await decide(path)
+  if (decision.kind === "redirect") {
+    // Destinations are validated by the API (internal paths only), never taken from the request.
+    const target = new URL(decision.to, request.url)
+    if (target.origin !== request.nextUrl.origin) return NextResponse.next()
+    return NextResponse.redirect(target, decision.status)
+  }
+  if (decision.kind === "not-found") return notFound(request)
+  // 410 Gone (retired legacy addresses): the not-found page with the Gone status.
+  if (decision.kind === "gone") return NextResponse.rewrite(new URL("/__invalid-link", request.url), { status: 410 })
   return NextResponse.next()
 }
 
 export const config = {
-  matcher: ["/preview/:token*", "/procurement/access/:token*"],
+  // Everything except Next.js internals, the API proxy routes and static files with an extension
+  // that are served from /public (legacy .html paths still reach the redirect manager).
+  matcher: ["/((?!_next/|api/|favicon\\.ico|icon\\.png|apple-icon\\.png|robots\\.txt|sitemap\\.xml|images/|brand/).*)"],
 }

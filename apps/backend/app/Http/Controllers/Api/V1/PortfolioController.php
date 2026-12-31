@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Middleware\ResolveClientIp;
 use App\Http\Responses\ApiResponse;
+use App\Modules\Insights\InsightsPreview;
 use App\Modules\Portfolio\ImplementationStatus;
 use App\Modules\Portfolio\Models\PreviewToken;
 use App\Modules\Portfolio\PortfolioPreview;
@@ -101,7 +102,8 @@ class PortfolioController
     public function preview(Request $request, string $token, PortfolioPreview $preview): JsonResponse
     {
         $previewToken = ResolveClientIp::hasInternalToken($request) ? PreviewToken::findValid($token) : null;
-        $payload = $previewToken ? $preview->build($previewToken, $token) : null;
+        // Portfolio, then Insights (Sprint 6): the token's record type decides which builder answers.
+        $payload = $previewToken ? ($preview->build($previewToken, $token) ?? app(InsightsPreview::class)->build($previewToken)) : null;
         if ($payload === null) {
             return ApiResponse::error('not_found', 'The requested resource was not found.', 404)->header('Cache-Control', 'no-store');
         }

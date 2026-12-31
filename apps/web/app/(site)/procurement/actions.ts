@@ -3,6 +3,7 @@
 import { cookies, headers } from "next/headers"
 
 import { ApiError, apiPost } from "@/lib/api/client"
+import { parseAttribution } from "@/lib/attribution-server"
 import { isAccessToken, postAccess } from "@/lib/procurement-data"
 
 export interface FormState {
@@ -50,6 +51,7 @@ export async function submitProcurementEnquiry(_prev: FormState, formData: FormD
     privacy_acknowledged: formData.get("privacy_acknowledged") === "on",
     website: String(formData.get("website") ?? ""),
     form_elapsed_ms: Number(formData.get("form_elapsed_ms") ?? 0) || null,
+    attribution: parseAttribution(formData.get("attribution")),
   }
   try {
     const data = await apiPost<{ reference: string }>("/procurement/enquiries", payload, await clientIp())

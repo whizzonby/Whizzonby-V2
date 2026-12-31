@@ -1,0 +1,45 @@
+{
+  "slug": "approaching-digital-transformation-without-unnecessary-complexity",
+  "title": "How Organisations Can Approach Digital Transformation Without Unnecessary Complexity",
+  "subtitle": "Start with user needs and outcomes, change one service at a time, and keep technology choices proportionate.",
+  "summary": "Digital transformation does not need to mean a large, risky programme. This article sets out a simpler approach: start from user needs, work on one service at a time, deliver in small increments and choose technology that the organisation can sustain.",
+  "article_type": "industry_perspective",
+  "primary_topic": "digital-transformation",
+  "topics": ["digital-transformation", "technology-consultancy"],
+  "tags": ["digital transformation", "service design", "agile delivery", "user needs"],
+  "services": ["digital-transformation", "software-engineering"],
+  "industries": ["government-public-sector"],
+  "editorial_notes": "Audience: senior leaders and programme owners in organisations starting or restarting a transformation. Search intent: how to approach digital transformation simply. Diagram suggestion: discovery, alpha, beta and live phases with the main question answered in each.",
+  "body": [
+    {"type": "paragraph", "html": "\"Digital transformation\" can describe almost anything, from replacing a paper form to reorganising an entire business around new technology. Because the term is so broad, programmes often begin with large plans, long procurement exercises and an expectation of change everywhere at once. The result is frequently a lot of complexity before anyone has been helped."},
+    {"type": "paragraph", "html": "A simpler approach focuses on outcomes for the people who use a service, and changes things in small, tested steps."},
+    {"type": "heading", "level": 2, "text": "Start with the people who use the service"},
+    {"type": "paragraph", "html": "The first question is not which platform to buy, but what users are trying to do and what stops them. Talk to the people who use the service and the staff who run it, watch the process as it happens, and look at where time is lost, where errors occur and where people need help. The GOV.UK Service Standard, written for government services but useful well beyond them, begins with exactly this: understand users and their needs, and solve a whole problem for them."},
+    {"type": "heading", "level": 2, "text": "Pick one service and define the outcome"},
+    {"type": "paragraph", "html": "Transforming one service well teaches an organisation more than planning the transformation of all of them. Choose a service where the problem is visible and the people involved are willing to change, and agree what better looks like in measurable terms: fewer abandoned applications, faster processing, fewer calls asking for an update."},
+    {"type": "heading", "level": 2, "text": "Work in phases that reduce risk"},
+    {"type": "table", "caption": "A phased approach to changing a service", "header": ["Phase", "Main question", "Typical output"], "rows": [
+      ["Discovery", "What is the problem, and is it worth solving?", "Understanding of users, constraints and a decision to proceed or stop"],
+      ["Alpha", "Which approach is most likely to work?", "Prototypes tested with real users; a preferred approach"],
+      ["Beta", "Can we build and run it for real?", "A working service used by a limited group, then everyone"],
+      ["Live", "Is it meeting needs, and how should it improve?", "A service with an owner, measures and a backlog of improvements"]
+    ]},
+    {"type": "paragraph", "html": "Each phase ends with a decision. Stopping after discovery because the problem is smaller than expected is a successful outcome, not a failure."},
+    {"type": "heading", "level": 2, "text": "Keep technology choices proportionate"},
+    {"type": "list", "ordered": false, "items": [
+      "Prefer <strong>established, well-supported tools</strong> and open standards over novel technology, unless the problem genuinely needs something new.",
+      "Use <strong>off-the-shelf products</strong> for capabilities that are not distinctive, such as email, payroll or document storage.",
+      "Build where the service is <strong>specific to your organisation</strong>, and design it so it can change.",
+      "Make sure the organisation can <strong>support what it adopts</strong>: skills, licences, updates and ownership."
+    ]},
+    {"type": "heading", "level": 2, "text": "Change the process, not just the software"},
+    {"type": "paragraph", "html": "Putting an inefficient process online produces an inefficient online process. Transformation works when policy, operations and technology change together: removing unnecessary steps, simplifying rules, and giving staff the authority and tools to resolve problems. This is why the teams doing the work need people from the service itself, not only technologists."},
+    {"type": "callout", "variant": "limitation", "title": "Limitations", "html": "Some changes cannot be made one service at a time, such as replacing a core finance system or meeting a regulatory deadline. Even then, the same principles help: understand needs first, reduce risk in stages, and keep the scope as small as the goal allows."},
+    {"type": "cta", "text": "If you are planning a transformation and want a practical, staged plan that starts with one service, we can help you shape it.", "label": "Discuss a transformation plan", "href": "/contact?service=digital-transformation"}
+  ],
+  "references": [
+    {"title": "Service Standard", "publisher": "GOV.UK Service Manual", "url": "https://www.gov.uk/service-manual/service-standard", "accessed_on": null, "note": null},
+    {"title": "Agile delivery", "publisher": "GOV.UK Service Manual", "url": "https://www.gov.uk/service-manual/agile-delivery", "accessed_on": null, "note": null},
+    {"title": "The Technology Code of Practice", "publisher": "GOV.UK", "url": "https://www.gov.uk/guidance/the-technology-code-of-practice", "accessed_on": null, "note": null}
+  ]
+}

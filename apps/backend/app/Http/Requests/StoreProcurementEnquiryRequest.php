@@ -46,6 +46,16 @@ class StoreProcurementEnquiryRequest extends FormRequest
             'engagement_model' => ['nullable', Rule::enum(EngagementModel::class)],
             'description' => ['required', 'string', 'min:20', 'max:5000'],
             'privacy_acknowledged' => ['accepted'],
+            // Sprint 6 attribution (allowlisted, length-limited; never arbitrary query parameters).
+            'campaign' => ['nullable', 'string', 'max:120', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/'],
+            'attribution' => ['nullable', 'array:first_touch,last_touch'],
+            'attribution.*' => ['nullable', 'array:utm_source,utm_medium,utm_campaign,utm_content,utm_term,landing_path'],
+            'attribution.*.utm_source' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9 ._+\-:\/]+$/'],
+            'attribution.*.utm_medium' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9 ._+\-:\/]+$/'],
+            'attribution.*.utm_campaign' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9 ._+\-:\/]+$/'],
+            'attribution.*.utm_content' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9 ._+\-:\/]+$/'],
+            'attribution.*.utm_term' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9 ._+\-:\/]+$/'],
+            'attribution.*.landing_path' => ['nullable', 'string', 'max:300', 'regex:#^/[A-Za-z0-9/_\-.]*$#'],
             'website' => ['nullable', 'string', 'max:200'],
             'form_elapsed_ms' => ['nullable', 'integer', 'min:0'],
         ];

@@ -1,0 +1,57 @@
+{
+  "slug": "protecting-business-web-applications-against-common-security-risks",
+  "title": "Protecting Business Web Applications Against Common Security Risks",
+  "subtitle": "The weaknesses attackers look for first, and the practical controls that address them.",
+  "summary": "An overview of the most common web application security risks, based on the OWASP Top 10, with practical controls for each: access control, authentication, injection, misconfiguration, outdated components and logging.",
+  "article_type": "technology_explainer",
+  "primary_topic": "cybersecurity",
+  "topics": ["cybersecurity"],
+  "tags": ["web security", "OWASP Top 10", "access control", "application security"],
+  "services": ["cybersecurity"],
+  "industries": [],
+  "editorial_notes": "Audience: business owners and managers responsible for a customer-facing web application. Search intent: what are the common web application security risks and how to protect against them. The OWASP Top 10 is revised periodically; check category names against the current edition before publishing.",
+  "body": [
+    {"type": "paragraph", "html": "Business web applications, such as customer portals, booking systems, online shops and internal tools available over the internet, are exposed to automated scanning and targeted attacks from the moment they go live. Most successful attacks do not rely on anything exotic. They exploit a small number of well-known weaknesses."},
+    {"type": "paragraph", "html": "The OWASP Top 10 is the most widely referenced list of those weaknesses. This article explains the risks that matter most for typical business applications and what to do about each."},
+    {"type": "heading", "level": 2, "text": "Broken access control"},
+    {"type": "paragraph", "html": "Access control failures allow users to see or change data that is not theirs: changing an account number in a URL to view another customer's invoice, or calling an administrative function directly without the right role. They are consistently among the most serious findings in application testing."},
+    {"type": "list", "ordered": false, "items": [
+      "Deny access by default and check permissions on the server for every request.",
+      "Check that the record being requested belongs to, or is shared with, the current user.",
+      "Test access control explicitly, including with users of different roles."
+    ]},
+    {"type": "heading", "level": 2, "text": "Authentication and session weaknesses"},
+    {"type": "list", "ordered": false, "items": [
+      "Offer or require <strong>multi-factor authentication</strong>, and require it for administrators.",
+      "Store passwords with a modern, slow hashing algorithm designed for passwords.",
+      "Limit repeated login attempts and avoid revealing whether an account exists.",
+      "Use secure, HTTP-only session cookies and end sessions on logout and after inactivity."
+    ]},
+    {"type": "heading", "level": 2, "text": "Injection"},
+    {"type": "paragraph", "html": "Injection happens when untrusted input is treated as code, for example in a database query or a page's HTML. Parameterised queries, a framework's escaping of output by default, and server-side input validation prevent most injection. A Content Security Policy adds a second layer of protection against cross-site scripting."},
+    {"type": "heading", "level": 2, "text": "Security misconfiguration"},
+    {"type": "paragraph", "html": "Default credentials, verbose error messages, open storage buckets and unnecessary services are common and easy to exploit. Configuration should be defined in code, reviewed and applied consistently across environments, with production hardened by default."},
+    {"type": "heading", "level": 2, "text": "Vulnerable and outdated components"},
+    {"type": "paragraph", "html": "Applications are built largely from open-source libraries and frameworks. When a vulnerability is published in one of them, attackers begin scanning for it quickly. Keep an inventory of dependencies, scan them automatically, and have a routine for applying updates, with a faster route for critical fixes."},
+    {"type": "heading", "level": 2, "text": "Insufficient logging and monitoring"},
+    {"type": "paragraph", "html": "Many breaches are discovered long after they start, often by someone outside the organisation. Log authentication events, access-control failures and administrative actions, keep the logs somewhere an attacker cannot easily alter, and make sure someone reviews alerts."},
+    {"type": "table", "caption": "Risks and first controls", "header": ["Risk", "First controls"], "rows": [
+      ["Broken access control", "Server-side permission checks on every request; tests with several roles"],
+      ["Weak authentication", "Multi-factor authentication; rate limiting; secure session cookies"],
+      ["Injection", "Parameterised queries; output escaping; Content Security Policy"],
+      ["Misconfiguration", "Configuration as code; hardened defaults; no debug output in production"],
+      ["Outdated components", "Dependency inventory; automated scanning; regular updates"],
+      ["Poor logging", "Security event logging; protected log storage; reviewed alerts"]
+    ]},
+    {"type": "heading", "level": 2, "text": "A baseline for the wider organisation"},
+    {"type": "paragraph", "html": "In the UK, the government-backed Cyber Essentials scheme sets out five technical controls (firewalls, secure configuration, user access control, malware protection and security update management) that protect organisations against many common internet-based attacks. It is a sensible baseline for the systems around a web application as well as the application itself."},
+    {"type": "callout", "variant": "limitation", "title": "Limitations", "html": "This is an overview, not a complete security standard. Applications that handle payments, health information or other sensitive data need a more detailed assessment against their specific risks and regulatory obligations."},
+    {"type": "cta", "text": "If you would like an independent view of how well a business web application is protected, we can review it with you.", "label": "Ask about a security review", "href": "/contact?service=cybersecurity"}
+  ],
+  "references": [
+    {"title": "OWASP Top Ten", "publisher": "OWASP", "url": "https://owasp.org/www-project-top-ten/", "accessed_on": null, "note": null},
+    {"title": "OWASP Cheat Sheet Series", "publisher": "OWASP", "url": "https://cheatsheetseries.owasp.org/", "accessed_on": null, "note": null},
+    {"title": "Cyber Essentials overview", "publisher": "National Cyber Security Centre", "url": "https://www.ncsc.gov.uk/cyberessentials/overview", "accessed_on": null, "note": null},
+    {"title": "Content Security Policy (CSP)", "publisher": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP", "accessed_on": null, "note": null}
+  ]
+}

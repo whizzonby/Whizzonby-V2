@@ -6,9 +6,11 @@ use App\Http\Middleware\ResolveClientIp;
 use App\Http\Requests\StoreDocumentRequestRequest;
 use App\Http\Requests\StoreProcurementEnquiryRequest;
 use App\Http\Responses\ApiResponse;
+use App\Modules\Analytics\Analytics;
 use App\Modules\Enquiries\EnquiryCategory;
 use App\Modules\Enquiries\EnquiryService;
 use App\Modules\Enquiries\Models\Enquiry;
+use App\Modules\Marketing\Attribution;
 use App\Modules\Procurement\AccessService;
 use App\Modules\Procurement\DocumentRequestService;
 use App\Modules\Procurement\Models\AccessGrant;
@@ -73,6 +75,7 @@ class ProcurementController
             return $this->notFound();
         }
         DocumentDownload::query()->create(['procurement_document_version_id' => $version->id, 'channel' => 'public', 'downloaded_at' => now()]);
+        app(Analytics::class)->conversion('public_document_download', '', ['path' => '/procurement/documents', 'subject' => $slug]);
 
         $response = AccessService::stream($version);
         // Public documents may be cached briefly by the browser, never by shared caches, so a
@@ -106,6 +109,7 @@ class ProcurementController
 
         try {
             $result = $enquiries->submit($data, $this->ipHash($request), $spamReason, function (Enquiry $e) use ($v) {
+                app(Attribution::class)->apply($e, $v);
                 $detail = new EnquiryProcurementDetail;
                 $detail->forceFill([
                     'enquiry_id' => $e->id,
@@ -145,6 +149,11 @@ class ProcurementController
             Log::error('Document request could not be stored', ['exception' => $e::class]);
 
             return ApiResponse::error('server_error', 'Your request could not be sent. Please try again later.', 500);
+        }
+
+        // Server-confirmed conversion, once per request, never for spam (Sprint 6 §32).
+        if ($result['request']->spam_reason === null) {
+            app(Analytics::class)->conversion('document_request_submitted', 'document-request:'.$result['request']->id, ['path' => '/procurement/document-request']);
         }
 
         return ApiResponse::ok(['reference' => $result['reference']], status: $result['duplicate'] ? 200 : 201)->header('Cache-Control', 'no-store');

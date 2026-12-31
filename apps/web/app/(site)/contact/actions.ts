@@ -3,6 +3,7 @@
 import { headers } from "next/headers"
 
 import { ApiError, apiPost } from "@/lib/api/client"
+import { parseAttribution } from "@/lib/attribution-server"
 import { isEnquiryCategory } from "@/lib/content/site"
 
 export interface EnquiryFormState {
@@ -45,6 +46,8 @@ export async function submitEnquiry(_prev: EnquiryFormState, formData: FormData)
     source: String(formData.get("source") ?? "website_contact"),
     website: String(formData.get("website") ?? ""),
     form_elapsed_ms: Number(formData.get("form_elapsed_ms") ?? 0) || null,
+    campaign: contextSlug(formData.get("campaign")),
+    attribution: parseAttribution(formData.get("attribution")),
     // Optional page context (Sprint 3 §37). Slugs only; the API drops anything unpublished.
     ...Object.fromEntries(
       CONTEXT_FIELDS.map((f) => [f, contextSlug(formData.get(f))]).filter(([, v]) => v !== null),

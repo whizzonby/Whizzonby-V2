@@ -45,3 +45,7 @@ All 13 are stock photographs under the **Unsplash License** (free commercial use
 - **No new photography.** Sector-specific photography was intended for the industry pages, but Unsplash now blocks automated access (a browser check), and it was not bypassed. Each industry page uses a licensed photograph already in this register (`industryPresentation` in `apps/web/lib/content/site.ts`), none implying a client. **Outstanding:** licensed sector photography, uploaded via the Media library and selected in each industry's *Hero image* field.
 - **Development fixtures:** generated placeholder PNGs ("DEVELOPMENT FIXTURE: NOT A REAL SCREENSHOT") and a labelled SVG diagram, created by `php artisan portfolio:fixtures --images`, stored with `is_fixture = true`. Never publishable; not company assets.
 - **Project screenshots, logos and diagrams:** none approved yet. When added, they are recorded in the media library with source, creator and licence, and published only through each project's approval.
+
+## Sprint 6
+
+No new photographs or third-party images. The generated sharing image (`/api/og/...`) is drawn in code with brand colours and the published title; it doesn't reproduce the logo. Article and author images, when added, come from the media library with alternative text and must not be stock photographs presented as real people.

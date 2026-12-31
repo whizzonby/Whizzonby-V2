@@ -25,6 +25,12 @@ tags:
   - name: Portfolio
   - name: Procurement
     description: Sprint 4 procurement centre. Explicit field allowlists; internal records never appear.
+  - name: Insights
+    description: Sprint 6 articles, topics and authors. Live (approved, published) versions only.
+  - name: Marketing
+    description: Sprint 6 campaign pages, newsletter subscription and the SES webhook.
+  - name: Analytics
+    description: Sprint 6 first-party, consented, identifier-free events (ADR-049).
 
 paths:
   /health:
@@ -528,6 +534,179 @@ paths:
       responses:
         "200": { description: PDF file, content: { application/pdf: {} } }
         "404": { $ref: "#/components/responses/NotFound" }
+  # ---------- Sprint 6: route manifest, Insights, marketing, analytics, SES ----------
+  /site/routes:
+    get:
+      tags: [Site]
+      summary: Public route manifest for the Next.js Proxy (ADR-046)
+      description: Every published detail path and every active redirect (301/302/307/308, or 410 with no destination). Redirects that would shadow a published page are omitted. Cache-Control no-store.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - properties:
+                      data:
+                        type: object
+                        properties:
+                          version: { type: integer }
+                          paths: { type: array, items: { type: string } }
+                          redirects:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                from: { type: string }
+                                to: { type: string, nullable: true }
+                                status: { type: integer, enum: [301, 302, 307, 308, 410] }
+  /site/social-images:
+    get:
+      tags: [Site]
+      summary: Default sharing image per page type (null means the generated template is used)
+      responses:
+        "200": { description: "OK: object keyed by page type (default, home, services, industries, case_studies, products, articles, campaigns)" }
+  /insights:
+    get:
+      tags: [Insights]
+      summary: Live articles (paginated), featured articles, or articles related to a page
+      parameters:
+        - { name: topic, in: query, schema: { type: string } }
+        - { name: type, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1, maximum: 500 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 48 } }
+        - { name: featured, in: query, schema: { type: boolean } }
+        - { name: related_type, in: query, schema: { type: string, enum: [service, industry, case_study, procurement] } }
+        - { name: related_slug, in: query, schema: { type: string } }
+      responses:
+        "200": { description: "OK: article summaries; meta.pagination and meta.topics on the paginated form" }
+        "422": { description: Invalid filters }
+  /insights/topics:
+    get:
+      tags: [Insights]
+      summary: Active topics with live article counts
+      responses:
+        "200": { description: OK }
+  /insights/topics/{slug}:
+    get:
+      tags: [Insights]
+      summary: A topic with its live articles; indexable only with enough articles
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer } }
+      responses:
+        "200": { description: OK }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /insights/authors/{slug}:
+    get:
+      tags: [Insights]
+      summary: A verified, public author with their live articles
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /insights/{slug}:
+    get:
+      tags: [Insights]
+      summary: One live article (its approved, published version only)
+      description: Body blocks (heading, paragraph, list, table, code, quote, image, callout, cta) with sanitised inline HTML, table of contents, references, topics, author, related services, industries, case studies and articles, and search metadata. Drafts, scheduled and withdrawn articles are 404.
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /campaigns/{slug}:
+    get:
+      tags: [Marketing]
+      summary: A published campaign landing page
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "OK: hero, problem, capabilities, approach, approved experience, FAQs, CTA, indexable flag, search metadata" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /newsletter/topics:
+    get:
+      tags: [Marketing]
+      summary: Topics a subscriber can choose
+      responses:
+        "200": { description: OK }
+  /newsletter/subscribe:
+    post:
+      tags: [Marketing]
+      summary: Start a double opt-in subscription
+      description: Always answers 202 "check_your_email", whatever happened (existing, suppressed or honeypot submissions included), so it can't be used to discover subscribers. Rate limited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, consent, source]
+              properties:
+                email: { type: string, format: email }
+                first_name: { type: string, maxLength: 80 }
+                topics: { type: array, items: { type: string } }
+                consent: { type: boolean, enum: [true] }
+                source: { type: string, enum: [newsletter_page, article, footer, campaign, insights] }
+                campaign: { type: string }
+                website: { type: string, description: Honeypot (must be empty) }
+                form_elapsed_ms: { type: integer }
+      responses:
+        "202": { description: Accepted }
+        "422": { description: Validation failed }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /newsletter/confirm:
+    post:
+      tags: [Marketing]
+      summary: Confirm a subscription with the emailed token
+      responses:
+        "200": { description: "OK: confirmed flag and, when confirmed, the manage token" }
+  /newsletter/preferences/{token}:
+    get:
+      tags: [Marketing]
+      summary: Masked address, status and topic choices for a manage token
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [Marketing]
+      summary: Update topic preferences
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /newsletter/unsubscribe/{token}:
+    post:
+      tags: [Marketing]
+      summary: One-click unsubscribe (RFC 8058); always 200
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+  /analytics/events:
+    post:
+      tags: [Analytics]
+      summary: Record an allowlisted, consented analytics event (Next.js server only)
+      description: Requires the internal token. Stores path, referrer host, UTM values and a content slug only. No identifiers.
+      parameters:
+        - { name: X-Internal-Token, in: header, required: true, schema: { type: string } }
+      responses:
+        "204": { description: Recorded or ignored }
+        "403": { description: Missing internal token }
+  /webhooks/ses:
+    post:
+      tags: [Marketing]
+      summary: Amazon SES delivery notifications through SNS
+      description: Verifies the SNS signature and certificate host, the topic allowlist and the timestamp window; deduplicates by provider event id. Disabled (403) unless SES_SNS_TOPIC_ARNS is set.
+      responses:
+        "200": { description: Processed }
+        "403": { description: Rejected }
 components:
   headers:
     RequestId:

@@ -118,7 +118,7 @@ class ProcurementFixtures extends Command
             if ($s->exists && $s->isPublished()) {
                 continue; // never overwrite a real, published fact
             }
-            $ledger['settings'][] = ['group' => $group, 'key' => $key, 'previous' => $s->exists ? $s->only(['value', 'is_public', 'is_verified']) : null];
+            $ledger['settings'][] = ['group' => $group, 'key' => $key, 'previous' => $s->exists ? $s->only(['value', 'is_public', 'is_verified']) : null, 'fixture' => $value];
             $s->value = $value;
             $s->save();
             $s->forceFill(['is_verified' => true, 'is_public' => true])->save();
@@ -346,7 +346,9 @@ class ProcurementFixtures extends Command
 
             foreach ($ledger['settings'] ?? [] as $entry) {
                 $s = SiteSetting::query()->where(['group' => $entry['group'], 'key' => $entry['key']])->first();
-                if ($s === null) {
+                // Only undo our own value: a fact someone has since changed (for example the real
+                // company details entered in the admin) is left exactly as it is (Sprint 6 fix).
+                if ($s === null || ! SiteSetting::stillFixtureValue($s, $entry)) {
                     continue;
                 }
                 if ($entry['previous'] === null) {

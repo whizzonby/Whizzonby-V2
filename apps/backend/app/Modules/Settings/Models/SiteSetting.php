@@ -105,4 +105,21 @@ class SiteSetting extends Model
         return $this->is_public && $this->is_verified && filled($this->value)
             && SettingsRegistry::isPublishable($this->group, $this->key);
     }
+
+    /**
+     * Whether a setting still holds the value a development fixture command wrote (Sprint 6). Fixture
+     * removal restores only such settings, so real values entered later are never deleted. Older
+     * ledgers have no recorded fixture value; those fall back to the fixture markers.
+     *
+     * @param  array<string,mixed>  $entry  a fixture ledger entry
+     */
+    public static function stillFixtureValue(self $setting, array $entry): bool
+    {
+        $value = (string) $setting->value;
+        if (array_key_exists('fixture', $entry)) {
+            return $value === (string) $entry['fixture'];
+        }
+
+        return str_contains($value, '[DEV FIXTURE]') || str_contains($value, 'example.test') || $value === '00000000';
+    }
 }

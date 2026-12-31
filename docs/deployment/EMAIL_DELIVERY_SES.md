@@ -42,3 +42,14 @@ Only after the owner provides credentials, a verified sender and **named, author
 2. Check DKIM, SPF and DMARC pass in the received headers, and that the links are correct and contain no record contents.
 3. Send to the SES mailbox simulator (`bounce@simulator.amazonses.com`, `complaint@simulator.amazonses.com`) and confirm the notifications arrive.
 4. Record the date, message IDs and results in the release checklist.
+
+## Sprint 6: transactional and marketing streams
+
+Configuration is prepared but **not verified with real credentials** (none were provided), and no marketing email has been sent.
+
+1. Verify the domain identity in SES (DKIM), publish SPF and DMARC, request production access.
+2. Create two configuration sets: one for transactional mail, one for marketing (`SES_MARKETING_CONFIGURATION_SET`), each publishing delivery, bounce and complaint events to an SNS topic.
+3. Subscribe `https://<api-host>/api/v1/webhooks/ses` to the topics (HTTPS); set `SES_SNS_TOPIC_ARNS` to the topic ARNs. The endpoint confirms the subscription automatically once the topic is allowed.
+4. Set `MAIL_TRANSACTIONAL_MAILER=ses` and `MAIL_MARKETING_MAILER=ses-marketing`, `MAIL_MARKETING_FROM_ADDRESS` to a verified address.
+5. Set `MARKETING_TEST_RECIPIENTS` and send a test from Marketing → Email campaigns; use the SES mailbox simulator to check bounce, complaint and unsubscribe handling.
+6. Only then set `MARKETING_SENDING_ENABLED=true` in that environment.

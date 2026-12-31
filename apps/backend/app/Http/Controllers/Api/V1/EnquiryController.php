@@ -6,6 +6,8 @@ use App\Http\Middleware\ResolveClientIp;
 use App\Http\Requests\StoreEnquiryRequest;
 use App\Http\Responses\ApiResponse;
 use App\Modules\Enquiries\EnquiryService;
+use App\Modules\Enquiries\Models\Enquiry;
+use App\Modules\Marketing\Attribution;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -27,7 +29,9 @@ class EnquiryController
         $ip = (string) $request->attributes->get(ResolveClientIp::ATTRIBUTE, $request->ip());
 
         try {
-            $result = $service->submit($data, ResolveClientIp::hash($ip), $spamReason);
+            // Sprint 6: attribution is stored in the same transaction (Marketing owns the rules).
+            $result = $service->submit($data, ResolveClientIp::hash($ip), $spamReason,
+                fn (Enquiry $e) => app(Attribution::class)->apply($e, $request->validated()));
         } catch (Throwable $e) {
             Log::error('Enquiry could not be stored', ['exception' => $e::class]);
 

@@ -1,0 +1,46 @@
+{
+  "slug": "where-artificial-intelligence-creates-practical-business-value",
+  "title": "Where Artificial Intelligence Creates Practical Business Value",
+  "subtitle": "Starting from the problem rather than the technology, and knowing when not to use AI.",
+  "summary": "How to identify where AI can genuinely help an organisation: the kinds of problems it suits, the data and processes it depends on, how to run a sensible first project, and the signs that a simpler solution would be better.",
+  "article_type": "industry_perspective",
+  "primary_topic": "ai-and-data",
+  "topics": ["ai-and-data", "technology-consultancy"],
+  "tags": ["artificial intelligence", "machine learning", "AI strategy", "data"],
+  "services": ["ai-data", "digital-transformation"],
+  "industries": [],
+  "editorial_notes": "Audience: business leaders being asked to 'do something with AI'. Search intent: where AI is genuinely useful for businesses. Do not add market-size or adoption statistics. Keep the tone practical and balanced.",
+  "body": [
+    {"type": "paragraph", "html": "Interest in artificial intelligence has made it easy to start with the technology and look for somewhere to apply it. The projects that deliver value usually work the other way round: they start with a specific, costly problem and ask whether AI is the best way to address it."},
+    {"type": "heading", "level": 2, "text": "Problems AI tends to suit"},
+    {"type": "list", "ordered": false, "items": [
+      "<strong>Classification and routing</strong>: sorting incoming documents, emails or support requests so they reach the right team faster.",
+      "<strong>Extraction</strong>: pulling structured information, such as dates, amounts and names, from documents that arrive in many formats.",
+      "<strong>Prediction from historical data</strong>: forecasting demand, estimating the likelihood of late payment, or flagging equipment that may need maintenance.",
+      "<strong>Anomaly detection</strong>: highlighting unusual transactions or behaviour for a person to review.",
+      "<strong>Search and summarisation</strong>: helping staff find and digest information in large collections of internal documents."
+    ]},
+    {"type": "paragraph", "html": "What these have in common is a repeated task, a clear definition of a good result, and enough examples to learn from or test against."},
+    {"type": "heading", "level": 2, "text": "Questions to ask before starting"},
+    {"type": "list", "ordered": true, "items": [
+      "<strong>What does the problem cost today</strong>, in time, errors or missed opportunities? If nobody can say, it is hard to know whether a solution has helped.",
+      "<strong>What data exists</strong>, who owns it, how good is it, and are you permitted to use it for this purpose?",
+      "<strong>What happens when the system is wrong?</strong> A misrouted support ticket is a minor delay; a wrongly declined loan application affects a person and may have legal consequences.",
+      "<strong>Who will act on the output</strong>, and how will it fit into their work?",
+      "<strong>Would a simpler approach work?</strong> Rules, better forms, or a cleaner process sometimes solve the problem at a fraction of the cost."
+    ]},
+    {"type": "heading", "level": 2, "text": "Run a focused first project"},
+    {"type": "paragraph", "html": "A good first project is narrow, measurable and reversible. Agree the measure of success before building anything, establish a baseline for how the task is done now, and test against real examples that were not used to build the system. Keep a person in the loop until the system's behaviour is understood, and design the workflow so that people can correct it easily."},
+    {"type": "heading", "level": 2, "text": "Plan for operation, not just the pilot"},
+    {"type": "paragraph", "html": "Many AI projects stall between a successful pilot and everyday use. A system in production needs monitoring for changes in the data it sees, a way to collect corrections, periodic re-evaluation and an owner. These costs belong in the business case from the start."},
+    {"type": "heading", "level": 2, "text": "Data protection and governance"},
+    {"type": "paragraph", "html": "Where personal data is involved, UK GDPR applies to AI systems as it does to any other processing. The Information Commissioner's Office publishes guidance on AI and data protection, covering lawful basis, fairness, transparency and data protection impact assessments. The NIST AI Risk Management Framework offers a broader structure for identifying and managing AI risks across an organisation."},
+    {"type": "callout", "variant": "limitation", "title": "When AI is the wrong tool", "html": "AI is a poor fit where decisions must be fully explainable and the system cannot provide that, where there is too little data to learn from or test against, where errors carry serious consequences that cannot be caught by review, or where the underlying process is broken and automation would only make it fail faster."},
+    {"type": "cta", "text": "If you are considering AI for a specific business problem and want an honest assessment of whether and how it could help, we can talk it through.", "label": "Discuss an AI opportunity", "href": "/contact?service=ai-data"}
+  ],
+  "references": [
+    {"title": "Guidance on AI and data protection", "publisher": "Information Commissioner's Office", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/", "accessed_on": null, "note": null},
+    {"title": "AI Risk Management Framework", "publisher": "NIST", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "accessed_on": null, "note": null},
+    {"title": "Rules of Machine Learning: Best Practices for ML Engineering", "publisher": "Google for Developers", "url": "https://developers.google.com/machine-learning/guides/rules-of-ml", "accessed_on": null, "note": null}
+  ]
+}

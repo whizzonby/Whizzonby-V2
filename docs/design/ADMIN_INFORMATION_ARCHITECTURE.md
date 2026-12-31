@@ -28,3 +28,12 @@ The Sprint 3 "Portfolio" group was folded into Website Management, because it pu
 - **Mobile:** the sidebar collapses behind the menu button, tables scroll horizontally inside their card, and forms stack to one column.
 
 Screenshots: `docs/screenshots/sprint-5/admin/` and `docs/screenshots/sprint-5/mobile/`.
+
+## Sprint 6 navigation groups
+
+- **Insights**: Articles (workflow actions, versions, history, preview), Topics, Authors (verify), Editorial calendar, Content approvals.
+- **Marketing**: Overview, Campaigns, Landing pages, Email templates (previews), Email campaigns (preview, test, submit, approve, send, cancel), Newsletter subscribers (consent evidence, suppress, erase, export with its own permission), Audience segments (live eligible count), Suppression records (hashed; check, add, lift with evidence).
+- **Analytics**: Acquisition, Website performance, Conversion performance, Campaign performance, Content performance (period filter, metric definitions, formula-safe CSV export).
+- **SEO**: Overview and checks, Page metadata, Redirects, Sitemap, Social images.
+
+Every screen is permission-gated (`GatedByPermission`), and empty states say what will appear and how.

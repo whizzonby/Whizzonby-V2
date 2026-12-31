@@ -17,6 +17,7 @@ use App\Modules\BusinessDevelopment\Reporting\Forecasts;
 use App\Modules\BusinessDevelopment\TaskService;
 use App\Modules\Commercial\ContractWorkflow;
 use App\Modules\Commercial\Models\Contract;
+use App\Modules\Enquiries\EnquiryCategory;
 use App\Modules\Enquiries\EnquiryStatus;
 use App\Modules\Enquiries\Models\Enquiry;
 use App\Modules\Identity\Role;
@@ -39,7 +40,9 @@ function convertOptions(array $overrides = []): array
 
 describe('enquiry conversion', function () {
     it('creates organisation, contact (with source and purpose), lead and follow-up, and keeps the enquiry', function () {
-        $enquiry = Enquiry::factory()->create(['organisation' => 'Example Council', 'full_name' => 'Ada Lovelace', 'email' => 'ada@example.gov.uk']);
+        // A website (non-procurement) enquiry: the factory's random category could otherwise be procurement.
+        $enquiry = Enquiry::factory()->create(['organisation' => 'Example Council', 'full_name' => 'Ada Lovelace', 'email' => 'ada@example.gov.uk',
+            'category' => EnquiryCategory::SoftwareEngineering, 'service_slug' => EnquiryCategory::SoftwareEngineering->serviceSlug()]);
         $result = app(EnquiryConversion::class)->convert($enquiry, admin(), convertOptions());
 
         expect($result['created'])->toBeTrue()

@@ -32,3 +32,7 @@ Then confirm, writing each result down:
 - Playwright: `pnpm exec playwright test` against the container web service.
 
 Record the date, commit and outcome in the next sprint report. Until then, these components remain unverified.
+
+## Sprint 6 status
+
+Docker is still unavailable on this machine (no WSL distribution), so no container validation was possible this sprint. Add to the staging procedure: run `php artisan schedule:list` to confirm `insights:publish-scheduled` and `analytics:aggregate`; start ClamAV (`clamd`) and run `CLAMD_TEST_ADDRESS=tcp://127.0.0.1:3310 php artisan test --filter=ClamdProtocol` to verify real EICAR detection; confirm the SES webhook with the SNS test notification. None of these has been run.

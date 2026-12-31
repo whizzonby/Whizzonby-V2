@@ -1,0 +1,53 @@
+{
+  "slug": "modernising-legacy-software-without-disrupting-business-operations",
+  "title": "Modernising Legacy Software Without Disrupting Business Operations",
+  "subtitle": "How to replace an ageing system gradually, keeping the business running while the risk comes down.",
+  "summary": "A practical approach to modernising legacy software in stages: understanding what the system really does, choosing what to change first, and replacing it piece by piece so the business keeps running.",
+  "article_type": "practical_guide",
+  "primary_topic": "software-engineering",
+  "topics": ["software-engineering", "digital-transformation"],
+  "tags": ["legacy modernisation", "strangler fig", "migration", "technical debt"],
+  "services": ["software-engineering", "digital-transformation"],
+  "industries": [],
+  "editorial_notes": "Audience: operations and technology leads who depend on an ageing business system. Search intent: how to modernise without a risky big-bang rewrite. Diagram suggestion: the strangler fig pattern, with a routing layer sending some requests to the new service and the rest to the legacy system.",
+  "body": [
+    {"type": "paragraph", "html": "Most organisations depend on at least one system that is older than anyone would like. It works, mostly, but it is hard to change, expensive to run and understood by fewer people every year. The tempting answer is a complete rewrite. In practice, a rewrite is often the riskiest option available, because it asks the business to stop changing the old system while the new one catches up, and to switch over in a single step."},
+    {"type": "paragraph", "html": "This guide sets out an incremental approach instead: replace the system in small, reversible steps, so that each step delivers something useful and the business never depends on one large cut-over."},
+    {"type": "heading", "level": 2, "text": "Start by understanding what the system actually does"},
+    {"type": "paragraph", "html": "Legacy systems accumulate behaviour that nobody wrote down: a report a finance team relies on every month end, a nightly job that corrects data from another system, a validation rule added after an incident years ago. Before deciding what to replace, establish what the system does today and who depends on it."},
+    {"type": "list", "ordered": false, "items": [
+      "<strong>Map the users and their tasks</strong>, not just the screens. Ask people what they would do if the system disappeared tomorrow.",
+      "<strong>Inventory the integrations</strong>: files, databases, scheduled jobs and APIs that other systems read from or write to.",
+      "<strong>Measure real usage</strong> where you can, from logs or database activity, so that rarely used features are not rebuilt by default.",
+      "<strong>Record the business rules</strong> you discover, with examples, as tests you can later run against the new system."
+    ]},
+    {"type": "heading", "level": 2, "text": "Choose an approach that allows gradual replacement"},
+    {"type": "paragraph", "html": "The most widely used pattern for incremental replacement is the one Martin Fowler named the <em>strangler fig</em>: new functionality is built alongside the old system, and traffic for one part of the system at a time is routed to the new implementation. Over time the legacy system handles less and less until it can be switched off."},
+    {"type": "paragraph", "html": "This needs a place where requests can be routed, such as a reverse proxy, an API gateway or a thin facade in front of the old application. It also needs a clear rule for which system owns which data at each stage, so that the two do not disagree."},
+    {"type": "table", "caption": "Common modernisation options and when they fit", "header": ["Approach", "What it involves", "Fits when"], "rows": [
+      ["Rehost", "Move the existing application to new infrastructure with minimal change", "The main problem is the hosting, not the software"],
+      ["Refactor in place", "Improve the existing code base step by step", "The code is maintainable and the platform is still supported"],
+      ["Incremental replacement", "Rebuild one capability at a time behind a routing layer", "The system must keep running and needs substantial change"],
+      ["Replace with a product", "Adopt an off-the-shelf or SaaS product", "The capability is not distinctive to the organisation"],
+      ["Full rewrite", "Build a new system and switch over in one go", "The system is small, well understood and easy to test end to end"]
+    ]},
+    {"type": "heading", "level": 2, "text": "Decide what to move first"},
+    {"type": "paragraph", "html": "A good first candidate is valuable enough to matter but contained enough to be safe. Capabilities with clear boundaries, a small number of integrations and a visible problem, such as a slow report or a process that relies on manual workarounds, make good early steps. Avoid starting with the most tangled part of the system: a successful first step builds the confidence and the tooling the harder steps will need."},
+    {"type": "heading", "level": 2, "text": "Keep every step reversible"},
+    {"type": "list", "ordered": false, "items": [
+      "<strong>Use feature toggles</strong> to switch individual users or teams to the new implementation before everyone moves.",
+      "<strong>Run old and new side by side</strong> for a period and compare results, particularly for calculations and reports.",
+      "<strong>Plan data migration as its own workstream</strong>, with rehearsals, reconciliation checks and a tested way back.",
+      "<strong>Keep a rollback route</strong> until the new component has run in production through a full business cycle, such as a month end."
+    ]},
+    {"type": "callout", "variant": "limitation", "title": "Limitations", "html": "Incremental replacement is not free. Running two systems at once costs more for a time, the routing layer is extra infrastructure to operate, and keeping data consistent between old and new can be the hardest part of the work. For a small system that is easy to test end to end, a well-planned replacement in one step may be simpler."},
+    {"type": "heading", "level": 2, "text": "Make the improvement visible"},
+    {"type": "paragraph", "html": "Modernisation programmes lose support when they look like years of cost with nothing to show. Agree with the business what each step should improve, such as fewer manual corrections, faster processing or the ability to retire a licence, and report against those measures as each step lands."},
+    {"type": "cta", "text": "If you are planning to modernise a business system and want to discuss a practical, staged approach, we can help you assess the options.", "label": "Discuss a modernisation project", "href": "/contact?service=software-engineering"}
+  ],
+  "references": [
+    {"title": "Strangler Fig Application", "publisher": "Martin Fowler", "url": "https://martinfowler.com/bliki/StranglerFigApplication.html", "accessed_on": null, "note": null},
+    {"title": "Feature Toggles (aka Feature Flags)", "publisher": "Martin Fowler", "url": "https://martinfowler.com/articles/feature-toggles.html", "accessed_on": null, "note": null},
+    {"title": "Managing legacy technology", "publisher": "GOV.UK", "url": "https://www.gov.uk/government/publications/managing-legacy-technology", "accessed_on": null, "note": "Check the current title and location of this guidance before publishing."}
+  ]
+}

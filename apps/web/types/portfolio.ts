@@ -1,4 +1,5 @@
 import type { ApiImage, PageSection, SeoOverrides } from "@/types/api"
+import type { ArticleDetail } from "@/types/insights"
 
 /** Shapes returned by the Sprint 3 portfolio endpoints (allowlisted by PortfolioPresenter). */
 
@@ -178,6 +179,8 @@ export type PreviewPayload =
   | { type: "case_study"; data: CaseStudyDetail }
   | { type: "product"; data: ProductDetail }
   | { type: "portfolio"; data: { projects: Array<ProjectSummary & { publication_status: string }> } }
+  // Sprint 6: an article's current (unreviewed) content.
+  | { type: "article"; data: Omit<ArticleDetail, "seo" | "is_featured"> & { is_featured?: boolean; publication_status: string } }
 
 export interface ProjectFilters {
   service?: string

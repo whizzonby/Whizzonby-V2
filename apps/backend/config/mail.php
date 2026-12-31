@@ -51,6 +51,15 @@ return [
 
         'ses' => [
             'transport' => 'ses',
+            // Transactional stream (Sprint 6 §3.6): its own SES configuration set for monitoring.
+            'options' => array_filter(['ConfigurationSetName' => env('SES_TRANSACTIONAL_CONFIGURATION_SET')]),
+        ],
+
+        // Marketing stream (Sprint 6 §29): a separate SES configuration set, so bounces and
+        // complaints from marketing never affect the transactional reputation metrics.
+        'ses-marketing' => [
+            'transport' => 'ses',
+            'options' => array_filter(['ConfigurationSetName' => env('SES_MARKETING_CONFIGURATION_SET')]),
         ],
 
         'postmark' => [

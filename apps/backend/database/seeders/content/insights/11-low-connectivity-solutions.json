@@ -1,0 +1,55 @@
+{
+  "slug": "building-digital-solutions-for-low-connectivity-environments",
+  "title": "Building Digital Solutions for Low-Connectivity Environments",
+  "subtitle": "Design for slow, expensive and intermittent connections, and the service works better for everyone.",
+  "summary": "Practical techniques for building digital services that work where connectivity is slow, costly or unreliable: offline-first design, lightweight pages, careful data synchronisation, alternative channels and testing in realistic conditions.",
+  "article_type": "technical_article",
+  "primary_topic": "international-development",
+  "topics": ["international-development", "mobile-development", "software-engineering"],
+  "tags": ["offline first", "low bandwidth", "progressive web apps", "international development"],
+  "services": ["software-engineering", "mobile-app-development"],
+  "industries": ["international-development"],
+  "editorial_notes": "Audience: programme and technology leads delivering services in rural areas or low- and middle-income countries. Search intent: how to build apps for low connectivity. Do not add connectivity statistics unless they are taken from a current, cited source. Diagram suggestion: an offline-first sync flow with a local store, a sync queue and conflict handling.",
+  "body": [
+    {"type": "paragraph", "html": "Many digital services are designed on fast office connections and tested on recent phones. For people in rural areas, in places with limited infrastructure, or paying for every megabyte, the same service can be slow, expensive or unusable. Field workers collecting data, health workers recording visits and farmers checking prices often work exactly where the connection is weakest."},
+    {"type": "paragraph", "html": "Designing for low connectivity is not only about speed. It means assuming the connection will drop, that data costs the user money, and that devices may be older and shared."},
+    {"type": "heading", "level": 2, "text": "Start by understanding the real conditions"},
+    {"type": "list", "ordered": false, "items": [
+      "Which <strong>devices</strong> do users have, how old are they, and how much storage is free?",
+      "How do people <strong>pay for data</strong>, and how much does a typical session cost them?",
+      "Where will they <strong>use the service</strong>: at home, in the field, in a clinic, on the move?",
+      "How long are typical periods <strong>without any connection</strong>?",
+      "What <strong>channels</strong> do they already use, such as SMS, USSD, messaging apps or voice?"
+    ]},
+    {"type": "heading", "level": 2, "text": "Design offline-first where people work in the field"},
+    {"type": "paragraph", "html": "An offline-first application treats the device as the primary place where work happens. Data is saved locally first and synchronised with the server when a connection is available, so that a lost signal never loses a record. On the web, service workers can cache the application itself, and IndexedDB can store data locally; native apps have equivalent local databases."},
+    {"type": "list", "ordered": false, "items": [
+      "Show clearly what has been <strong>saved locally</strong> and what has been <strong>sent</strong>.",
+      "Queue changes and <strong>retry automatically</strong> when the connection returns, with backoff.",
+      "Decide in advance how to resolve <strong>conflicts</strong> when the same record changes in two places.",
+      "Give each record a <strong>unique identifier created on the device</strong> so it can be synchronised safely.",
+      "Protect data stored on shared or easily lost devices, for example with encryption and sign-in."
+    ]},
+    {"type": "heading", "level": 2, "text": "Make every byte count"},
+    {"type": "table", "caption": "Techniques for reducing data use", "header": ["Area", "Technique"], "rows": [
+      ["Pages", "Render on the server and send minimal JavaScript; avoid large frameworks for simple forms"],
+      ["Images", "Use modern compressed formats, appropriate sizes, and load them only when needed"],
+      ["Data", "Send only changed records, compress responses, and paginate long lists"],
+      ["Updates", "Keep app updates small and avoid forcing large downloads"],
+      ["Fonts", "Use system fonts or a small, subsetted web font"]
+    ]},
+    {"type": "heading", "level": 2, "text": "Offer channels people already use"},
+    {"type": "paragraph", "html": "For some users and tasks, SMS, USSD menus, interactive voice response or messaging apps are more practical than an app or website. They work on basic phones and over weak connections. A service can combine them: an SMS reminder, a short USSD form, and a fuller web interface for staff."},
+    {"type": "heading", "level": 2, "text": "Test in realistic conditions"},
+    {"type": "paragraph", "html": "Browser developer tools can throttle network speed and simulate going offline, and testing on inexpensive, older devices reveals problems a new phone hides. Nothing replaces testing with users in the places they work."},
+    {"type": "paragraph", "html": "The Principles for Digital Development, endorsed by many international organisations, offer a broader framework for this work, including designing with the people who will use a service and understanding the existing ecosystem."},
+    {"type": "callout", "variant": "limitation", "title": "Limitations", "html": "Offline-first design adds real complexity, particularly around synchronisation and conflicts, and is not needed for every service. Where users are reliably connected, a lightweight online service is simpler to build and maintain."},
+    {"type": "cta", "text": "If you are delivering a service to people with limited or unreliable connectivity, we can help you design and build something that works in their conditions.", "label": "Discuss a low-connectivity project", "href": "/contact?service=mobile-app-development"}
+  ],
+  "references": [
+    {"title": "Service Worker API", "publisher": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API", "accessed_on": null, "note": null},
+    {"title": "IndexedDB API", "publisher": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API", "accessed_on": null, "note": null},
+    {"title": "Learn PWA: Service workers", "publisher": "web.dev", "url": "https://web.dev/learn/pwa/service-workers", "accessed_on": null, "note": null},
+    {"title": "Principles for Digital Development", "publisher": "Digital Impact Alliance", "url": "https://digitalprinciples.org/", "accessed_on": null, "note": "Confirm the current publisher and address."}
+  ]
+}

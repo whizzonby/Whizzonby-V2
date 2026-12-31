@@ -148,3 +148,12 @@ The test suite refuses to run against any database other than `whizzonby_test`.
   Use two workers locally: `php artisan serve` handles one request at a time, and more parallel workers cause API timeouts. The `publication-consistency` project runs after the others.
 - **Screenshots:** `DEV_ADMIN_PASSWORD=… node apps/web/scripts/capture-sprint5.mjs` (requires no CRM records; it creates the fixtures itself after the empty-dashboard shot).
 - **Docker / Linux:** still unavailable here. See docs/deployment/LINUX_VALIDATION.md. Email: docs/deployment/EMAIL_DELIVERY_SES.md.
+
+## Sprint 6
+
+- `php artisan migrate` adds the Insights, SEO and marketing tables; `php artisan db:seed --class=InsightsEditorialSeeder` adds the ten topics, the unverified organisational author and the twelve article **drafts** (idempotent, never overwrites edits); `SeoLegacyRedirectSeeder` imports legacy redirects as inactive.
+- `php artisan marketing:fixtures` / `--remove`: labelled marketing fixtures (nothing published or sent; analytics fixtures excluded from reports).
+- Scheduler: `insights:publish-scheduled` (every minute) and `analytics:aggregate` (daily 00:20).
+- New environment variables are listed in `apps/backend/.env.example` (marketing sending stays false).
+- Production-build testing: `pnpm build && REVALIDATE_SECRET=x pnpm start --port 3200`, then `E2E_PORT=3200 FRONTEND_INTERNAL_URL=http://localhost:3200 FRONTEND_REVALIDATE_SECRET=x pnpm exec playwright test --workers=2`. Playwright starts with optional cookies refused (consent cookie in `storageState`); the consent specs clear it.
+- `pnpm build` against the single-threaded `php artisan serve` can occasionally time out while prerendering (11 build workers, one PHP process); re-run the build. It fails closed, never caching an outage.

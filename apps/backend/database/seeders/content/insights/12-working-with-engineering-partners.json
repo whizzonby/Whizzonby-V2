@@ -1,0 +1,58 @@
+{
+  "slug": "working-with-specialist-technology-engineering-partners",
+  "title": "Working With Specialist Technology Engineering Partners",
+  "subtitle": "How to choose, contract and work with an engineering partner so the relationship delivers what you need.",
+  "summary": "A guide for organisations bringing in a specialist engineering partner: when it makes sense, what to look for, how to structure the engagement, how to keep ownership of your systems and knowledge, and how to work well together day to day.",
+  "article_type": "practical_guide",
+  "primary_topic": "technology-partnerships",
+  "topics": ["technology-partnerships", "technology-consultancy", "public-sector-technology"],
+  "tags": ["technology partners", "outsourcing", "supplier management", "procurement"],
+  "services": ["software-engineering", "managed-services"],
+  "industries": [],
+  "editorial_notes": "Audience: organisations and procurement teams considering an external engineering partner. Search intent: how to choose and work with a software engineering partner. This is a commercial topic for us: keep it balanced and useful, and do not make claims about our own experience or clients.",
+  "body": [
+    {"type": "paragraph", "html": "Few organisations can keep every technical skill in-house. A specialist engineering partner can bring experience in a particular technology, extra capacity for a deadline, or an independent view of a difficult problem. Partnerships work best when both sides are clear about why the partner is involved, what they are responsible for, and how the organisation keeps control of its own systems."},
+    {"type": "heading", "level": 2, "text": "When a partner makes sense"},
+    {"type": "list", "ordered": false, "items": [
+      "You need <strong>specialist skills</strong> for a period, such as cloud migration, security engineering or machine learning, that would be hard to recruit for.",
+      "You have a <strong>defined piece of work</strong> with a start and an end.",
+      "You want an <strong>independent assessment</strong> of a system, architecture or supplier.",
+      "Your team needs <strong>extra capacity</strong> while it grows, with knowledge transferred along the way."
+    ]},
+    {"type": "paragraph", "html": "A partner is a less good fit for capabilities at the heart of what the organisation does and must keep improving indefinitely. Those usually justify building an internal team, perhaps with a partner's help to start."},
+    {"type": "heading", "level": 2, "text": "What to look for"},
+    {"type": "list", "ordered": false, "items": [
+      "<strong>Relevant, verifiable experience</strong>: ask for examples you can discuss in detail and references you can contact.",
+      "<strong>The people who will do the work</strong>: meet them, not only the people who sell it.",
+      "<strong>How they work</strong>: delivery approach, quality practices, testing, security and how they report progress and problems.",
+      "<strong>Security and data protection</strong> arrangements proportionate to the data they will handle.",
+      "<strong>Openness about limitations</strong>: a partner who says what they do not do is easier to trust on what they do."
+    ]},
+    {"type": "heading", "level": 2, "text": "Structure the engagement"},
+    {"type": "table", "caption": "Common engagement models", "header": ["Model", "Suits", "Watch for"], "rows": [
+      ["Fixed scope and price", "Well-understood work with clear requirements", "Change requests when requirements turn out to be less clear"],
+      ["Time and materials", "Evolving work where learning is expected", "Needs active management of priorities and budget"],
+      ["Phased", "Larger work: a short discovery, then delivery phases", "Decision points must be real, with the option to stop"],
+      ["Managed service", "Ongoing operation and support", "Clear service levels and a route to exit"]
+    ]},
+    {"type": "heading", "level": 2, "text": "Keep ownership of what matters"},
+    {"type": "list", "ordered": false, "items": [
+      "Hold <strong>source code, infrastructure accounts and credentials</strong> in your own organisation's accounts, with the partner given access.",
+      "Agree <strong>intellectual property</strong> and licensing terms clearly in the contract.",
+      "Require <strong>documentation</strong> as part of the work: architecture decisions, runbooks and how to deploy.",
+      "Plan <strong>knowledge transfer</strong> and an <strong>exit</strong> from the start, so that you could change supplier or bring the work in-house."
+    ]},
+    {"type": "heading", "level": 2, "text": "Work as one team"},
+    {"type": "paragraph", "html": "The most productive partnerships feel like a single team: shared planning, shared tools, regular demonstrations of working software and honest conversations about risks. Give the partner access to the people who understand the problem, and expect them to raise concerns early rather than report them at the end."},
+    {"type": "heading", "level": 2, "text": "Buying in the public sector"},
+    {"type": "paragraph", "html": "Public bodies must follow procurement rules. In England, the Procurement Act 2023 governs most public procurement, and frameworks run by Crown Commercial Service provide routes to buy digital and technology services. The NCSC's supply chain security guidance is useful for any organisation assessing the security of its suppliers."},
+    {"type": "callout", "variant": "limitation", "title": "Limitations", "html": "This is general guidance, not legal or procurement advice. Contract terms, procurement routes and obligations depend on the organisation and the work, and should be agreed with the appropriate specialists."},
+    {"type": "cta", "text": "If you are looking for an engineering partner for a specific piece of work, we are happy to discuss whether we are the right fit, and to say so if we are not.", "label": "Start a conversation", "href": "/contact"}
+  ],
+  "references": [
+    {"title": "Procurement Act 2023", "publisher": "legislation.gov.uk", "url": "https://www.legislation.gov.uk/ukpga/2023/54/contents", "accessed_on": null, "note": null},
+    {"title": "Agreements", "publisher": "Crown Commercial Service", "url": "https://www.crowncommercial.gov.uk/agreements", "accessed_on": null, "note": null},
+    {"title": "Supply chain security guidance", "publisher": "National Cyber Security Centre", "url": "https://www.ncsc.gov.uk/collection/supply-chain-security", "accessed_on": null, "note": null},
+    {"title": "Technology (choosing and managing technology)", "publisher": "GOV.UK Service Manual", "url": "https://www.gov.uk/service-manual/technology", "accessed_on": null, "note": null}
+  ]
+}

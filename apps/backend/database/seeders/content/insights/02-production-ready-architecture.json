@@ -1,0 +1,50 @@
+{
+  "slug": "what-production-ready-software-architecture-really-requires",
+  "title": "What Production-Ready Software Architecture Really Requires",
+  "subtitle": "The difference between software that works in a demonstration and software that keeps working.",
+  "summary": "Production readiness is less about choosing a fashionable architecture and more about a set of practical properties: observability, safe deployment, failure handling, security, data protection and clear ownership. This article explains each one.",
+  "article_type": "technical_article",
+  "primary_topic": "software-engineering",
+  "topics": ["software-engineering", "cloud-and-devops"],
+  "tags": ["architecture", "reliability", "observability", "production readiness"],
+  "services": ["software-engineering", "cloud-devops"],
+  "industries": [],
+  "editorial_notes": "Audience: product owners and engineering leads preparing a system for launch. Search intent: what makes software production ready. Diagram suggestion: a request path showing load balancer, application, database and where logs, metrics and traces are collected.",
+  "body": [
+    {"type": "paragraph", "html": "Many systems work well in a demonstration and struggle in their first months of real use. The cause is rarely the choice between a monolith and microservices. It is usually the absence of the unglamorous properties that let a team see what the system is doing, change it safely and recover when something goes wrong."},
+    {"type": "paragraph", "html": "This article describes those properties. None of them depends on a particular language, framework or cloud provider."},
+    {"type": "heading", "level": 2, "text": "Choose the simplest architecture that fits"},
+    {"type": "paragraph", "html": "A well-structured single application, split into clear modules with defined boundaries, is easier to build, test, deploy and debug than a set of distributed services. Distribution adds network failures, versioning between services and operational overhead. It is worth paying that cost when parts of the system genuinely need to scale, deploy or fail independently, and not before."},
+    {"type": "heading", "level": 2, "text": "Observability: being able to answer questions about the running system"},
+    {"type": "list", "ordered": false, "items": [
+      "<strong>Structured logs</strong> with a request identifier, so one user action can be followed across components. Logs must not contain passwords, tokens or unnecessary personal data.",
+      "<strong>Metrics</strong> for the things users notice: request rate, error rate and response time, plus saturation of key resources such as database connections and queues.",
+      "<strong>Traces</strong> where requests cross several services, showing where time is spent.",
+      "<strong>Alerts on symptoms</strong> that affect users, rather than on every internal fluctuation, so that people respond to the alerts they receive."
+    ]},
+    {"type": "heading", "level": 2, "text": "Safe, repeatable deployment"},
+    {"type": "paragraph", "html": "If deploying is manual, rare and stressful, changes queue up and each release carries more risk. A production-ready system is built and deployed by an automated pipeline, the same way every time, with configuration kept separate from code and secrets held in a secrets manager rather than in the repository. Database changes are versioned and applied by the pipeline, and written so that the previous version of the application keeps working while they run."},
+    {"type": "heading", "level": 2, "text": "Designing for failure"},
+    {"type": "list", "ordered": false, "items": [
+      "Set <strong>timeouts</strong> on every call to another system; a call without a timeout can hold resources indefinitely.",
+      "<strong>Retry carefully</strong>, with backoff and limits, and only for operations that are safe to repeat.",
+      "Make important operations <strong>idempotent</strong>, so that a repeated request, such as a payment or an order, has the same effect as one.",
+      "Decide how the system should <strong>degrade</strong> when a dependency is unavailable: a clear message is better than a page that hangs.",
+      "Move slow or unreliable work to <strong>background jobs</strong> with visible queues and a way to handle jobs that keep failing."
+    ]},
+    {"type": "heading", "level": 2, "text": "Data protection and recovery"},
+    {"type": "paragraph", "html": "Backups only count if they can be restored. Agree how much data the business could tolerate losing and how long it could be without the system, then test restoration against those targets on a schedule. Apply the principle of least privilege to database access, encrypt data in transit and at rest, and keep personal data only for as long as it is needed."},
+    {"type": "heading", "level": 2, "text": "Security as part of the design"},
+    {"type": "paragraph", "html": "Authentication, authorisation checks on every request, input validation, dependency updates and security headers are part of the architecture, not a final checklist. Writing down the main threats to the system early, and how each is addressed, makes later security testing far more productive."},
+    {"type": "heading", "level": 2, "text": "Ownership and operational readiness"},
+    {"type": "paragraph", "html": "Someone needs to own the system once it is live: to receive alerts, apply updates and decide on changes. Short runbooks for common tasks and incidents, and a clear route for users to report problems, matter as much as any technical choice."},
+    {"type": "callout", "variant": "note", "title": "Proportion matters", "html": "Not every system needs every practice at the same depth. An internal tool used by ten people needs backups, security and basic monitoring, but probably not distributed tracing. Match the investment to the impact of the system failing."},
+    {"type": "cta", "text": "If you are preparing a system for launch or want an independent view of its production readiness, we can review it with you.", "label": "Talk to us about your system", "href": "/contact?service=software-engineering"}
+  ],
+  "references": [
+    {"title": "Site Reliability Engineering (book)", "publisher": "Google", "url": "https://sre.google/sre-book/table-of-contents/", "accessed_on": null, "note": null},
+    {"title": "The Twelve-Factor App", "publisher": "12factor.net", "url": "https://12factor.net/", "accessed_on": null, "note": null},
+    {"title": "AWS Well-Architected Framework", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html", "accessed_on": null, "note": null},
+    {"title": "OpenTelemetry documentation", "publisher": "OpenTelemetry", "url": "https://opentelemetry.io/docs/", "accessed_on": null, "note": null}
+  ]
+}

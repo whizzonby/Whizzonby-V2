@@ -7,6 +7,7 @@ import { AccentRule, Eyebrow } from "@/components/editorial"
 import { Container, Section } from "@/components/layout"
 import { PreviewBanner, ProjectFeature, ProjectRow } from "@/components/portfolio"
 import { CaseStudyView, ProductView, ProjectView } from "@/components/portfolio/views"
+import { ArticleBody, ArticleMeta, References, TableOfContents } from "@/components/insights"
 import { LoadingSkeleton } from "@/components/system"
 import { getPreview } from "@/lib/portfolio-data"
 
@@ -73,6 +74,32 @@ async function Preview({ params }: { params: PageProps<"/preview/[token]">["para
           <ProductView product={payload.data} preview />
         </>
       )
+    case "article": {
+      const a = { ...payload.data, is_featured: false }
+      return (
+        <>
+          <PreviewBanner status={a.publication_status} expiresAt={expiresAt} />
+          <article aria-labelledby="page-title">
+            <header className="border-b border-border">
+              <Container className="flex max-w-4xl flex-col gap-6 py-12 md:py-16">
+                <ArticleMeta article={a} />
+                <h1 id="page-title" className="type-h1 max-w-[24ch]">{a.title}</h1>
+                {a.subtitle ? <p className="type-lead text-muted-foreground">{a.subtitle}</p> : null}
+                <AccentRule />
+                {a.author ? <p className="type-small text-muted-foreground">By {a.author.name}</p> : null}
+              </Container>
+            </header>
+            <Container className="grid gap-12 py-12 lg:grid-cols-12 lg:py-16">
+              <aside className="lg:order-2 lg:col-span-3"><TableOfContents toc={a.toc} /></aside>
+              <div className="flex flex-col gap-12 lg:order-1 lg:col-span-9">
+                <ArticleBody blocks={a.body} />
+                <References references={a.references} />
+              </div>
+            </Container>
+          </article>
+        </>
+      )
+    }
     case "portfolio": {
       // Links are inert in the layout preview: draft records have no public page yet.
       const projects = payload.data.projects.map((p) => ({ ...p, href: "#" }))

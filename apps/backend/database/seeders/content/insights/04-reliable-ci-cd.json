@@ -1,0 +1,54 @@
+{
+  "slug": "building-reliable-ci-cd-pipelines-for-growing-organisations",
+  "title": "Building Reliable CI/CD Pipelines for Growing Organisations",
+  "subtitle": "Pipelines that teams trust: fast feedback, repeatable builds and safe releases.",
+  "summary": "How growing organisations can build continuous integration and delivery pipelines that are fast, trustworthy and secure: what to automate first, how to keep pipelines reliable, and how to protect the software supply chain.",
+  "article_type": "technical_article",
+  "primary_topic": "cloud-and-devops",
+  "topics": ["cloud-and-devops", "software-engineering"],
+  "tags": ["CI/CD", "continuous delivery", "DevOps", "supply chain security"],
+  "services": ["cloud-devops", "software-engineering"],
+  "industries": [],
+  "editorial_notes": "Audience: engineering leads in organisations moving from manual releases to automated delivery. Search intent: how to build a reliable CI/CD pipeline. Diagram suggestion: pipeline stages from commit to production with the checks at each stage. Code example uses GitHub Actions syntax; confirm action versions are current before publishing.",
+  "body": [
+    {"type": "paragraph", "html": "As an organisation grows, the way software reaches production often stays the same: a few people who know the steps, a checklist and a release window. That works until the number of changes, people and services makes it a bottleneck. Continuous integration and continuous delivery replace that with an automated, repeatable path from a code change to a deployable release."},
+    {"type": "paragraph", "html": "The aim is not automation for its own sake. It is a pipeline that the team trusts enough to release small changes often, because small changes are easier to review, test and roll back."},
+    {"type": "heading", "level": 2, "text": "What to automate first"},
+    {"type": "list", "ordered": true, "items": [
+      "<strong>Build on every change</strong>, in a clean environment, so that \"it works on my machine\" stops being a release risk.",
+      "<strong>Run fast automated tests</strong> on every pull request and block merging when they fail.",
+      "<strong>Produce one artefact</strong> (for example a container image) per change, and promote that same artefact through each environment rather than rebuilding it.",
+      "<strong>Automate deployment</strong> to a test environment, then to production, with database migrations applied by the pipeline.",
+      "<strong>Add checks after deployment</strong>, such as health checks and smoke tests, with an automated or one-step rollback."
+    ]},
+    {"type": "heading", "level": 2, "text": "Keep the pipeline fast and trustworthy"},
+    {"type": "paragraph", "html": "A slow pipeline encourages large batches of changes; an unreliable one teaches people to ignore failures. Both undermine the purpose."},
+    {"type": "list", "ordered": false, "items": [
+      "Order stages so the <strong>quickest checks run first</strong>: formatting, static analysis and unit tests before slower integration and browser tests.",
+      "<strong>Cache dependencies</strong> and run independent jobs in parallel.",
+      "Treat <strong>flaky tests</strong> as defects: quarantine and fix them rather than re-running until they pass.",
+      "Keep <strong>pipeline definitions in version control</strong> and review changes to them like any other code."
+    ]},
+    {"type": "code", "language": "yaml", "code": "name: ci\non:\n  pull_request:\n  push:\n    branches: [main]\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm\n      - run: npm ci\n      - run: npm run lint\n      - run: npm test"},
+    {"type": "paragraph", "html": "The example above shows a few habits worth copying regardless of tool: the workflow's permissions are restricted to reading the repository, jobs have a timeout, and dependencies are installed from the lock file with <code>npm ci</code> so builds are reproducible."},
+    {"type": "heading", "level": 2, "text": "Protect the software supply chain"},
+    {"type": "paragraph", "html": "A pipeline has access to source code, secrets and production, which makes it an attractive target. Supply chain frameworks such as SLSA describe levels of assurance for how software is built; a growing organisation can start with the basics:"},
+    {"type": "list", "ordered": false, "items": [
+      "Give pipeline jobs the <strong>least privilege</strong> they need, and use short-lived credentials (for example OpenID Connect federation to the cloud provider) instead of long-lived keys.",
+      "<strong>Pin third-party actions and dependencies</strong> to specific versions, and review updates.",
+      "<strong>Scan dependencies and container images</strong> for known vulnerabilities, and decide in advance which findings block a release.",
+      "<strong>Protect the main branch</strong>: required reviews, required checks and no direct pushes.",
+      "Keep secrets in the CI platform's secret store or a secrets manager, never in the repository or in logs."
+    ]},
+    {"type": "heading", "level": 2, "text": "Measure delivery, not activity"},
+    {"type": "paragraph", "html": "The DORA research programme describes four widely used measures of software delivery performance: how often you deploy, how long a change takes to reach production, how often changes cause failures, and how quickly service is restored. Tracking these over time shows whether pipeline improvements are helping, and keeps attention on outcomes rather than on the number of tools in use."},
+    {"type": "callout", "variant": "limitation", "title": "Limitations", "html": "Automation exposes weaknesses rather than removing them. If there are few automated tests, a fast pipeline will deploy untested code quickly. Building the test suite and the pipeline together, starting with the most critical paths, gives the best results."},
+    {"type": "cta", "text": "If releases are slow, manual or stressful, we can help you design a delivery pipeline that suits your team and platform.", "label": "Discuss your delivery pipeline", "href": "/contact?service=cloud-devops"}
+  ],
+  "references": [
+    {"title": "Continuous Integration", "publisher": "Martin Fowler", "url": "https://martinfowler.com/articles/continuousIntegration.html", "accessed_on": null, "note": null},
+    {"title": "DORA research programme", "publisher": "DORA", "url": "https://dora.dev/", "accessed_on": null, "note": null},
+    {"title": "Supply-chain Levels for Software Artifacts (SLSA)", "publisher": "OpenSSF", "url": "https://slsa.dev/", "accessed_on": null, "note": null},
+    {"title": "Security hardening for GitHub Actions", "publisher": "GitHub Docs", "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions", "accessed_on": null, "note": "GitHub reorganises its documentation; confirm the current address."}
+  ]
+}

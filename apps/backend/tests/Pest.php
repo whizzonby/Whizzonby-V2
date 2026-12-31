@@ -6,6 +6,10 @@ use App\Modules\BusinessDevelopment\Models\Organisation;
 use App\Modules\BusinessDevelopment\PipelineWorkflow;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Role;
+use App\Modules\Insights\ArticleWorkflow;
+use App\Modules\Insights\Models\Article;
+use App\Modules\Insights\Models\Author;
+use App\Modules\Insights\Models\Topic;
 use App\Modules\Portfolio\Models\PortfolioRecord;
 use App\Modules\Portfolio\Models\Project;
 use App\Modules\Portfolio\Models\Technology;
@@ -196,4 +200,52 @@ function crmOpportunity(array $attributes = [], ?User $actor = null): Commercial
     return app(PipelineWorkflow::class)->create($actor ?? admin(), $attributes + [
         'title' => '[TEST] Opportunity', 'opportunity_type' => 'software_development',
     ]);
+}
+
+/*
+| Sprint 6: Insights helpers.
+*/
+
+/** A verified, public author (organisational byline by default). */
+function insightsAuthor(array $attributes = []): Author
+{
+    $attributes += ['display_name' => '[TEST] Whizzonby Engineering', 'is_organisation' => true];
+    $a = Author::query()->where('slug', Str::slug($attributes['display_name']))->first()
+        ?? new Author;
+    $a->fill($attributes);
+    $a->save();
+    $a->forceFill(['is_public' => true, 'verified_at' => now()])->saveQuietly();
+
+    return $a;
+}
+
+function insightsTopic(string $slug = 'cloud-and-devops', string $title = 'Cloud and DevOps'): Topic
+{
+    return Topic::query()->firstOrCreate(['slug' => $slug], ['title' => $title]);
+}
+
+/** A draft article ready for review. */
+function insightsArticle(array $attributes = []): Article
+{
+    $a = new Article;
+    $a->fill($attributes + [
+        'title' => '[TEST] Building reliable pipelines', 'summary' => 'How to build pipelines that teams trust.',
+        'article_type' => 'technical_article', 'primary_topic_id' => insightsTopic()->id, 'author_id' => insightsAuthor()->id,
+        'body' => [['type' => 'heading', 'data' => ['text' => 'Why it matters', 'level' => 2]], ['type' => 'paragraph', 'data' => ['html' => '<p>Reliable pipelines reduce risk.</p>']]],
+    ]);
+    $a->save();
+
+    return $a;
+}
+
+/** Runs an article through review, approval and publication. */
+function publishArticle(Article $a, ?User $actor = null): Article
+{
+    $actor ??= admin();
+    $wf = app(ArticleWorkflow::class);
+    $wf->submitForReview($a->refresh(), $actor);
+    $wf->approve($a->refresh(), $actor);
+    $wf->publish($a->refresh(), $actor);
+
+    return $a->refresh();
 }

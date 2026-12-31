@@ -49,7 +49,7 @@ class PipelineWorkflow
         return DB::transaction(function () use ($actor, $attributes, $links, $serviceIds) {
             $o = new CommercialOpportunity;
             $o->fill($attributes);
-            $o->forceFill(array_intersect_key($links, array_flip(['lead_id', 'enquiry_id', 'procurement_opportunity_id', 'is_fixture'])));
+            $o->forceFill(array_intersect_key($links, array_flip(['lead_id', 'enquiry_id', 'procurement_opportunity_id', 'is_fixture', 'marketing_campaign_id', 'channel'])));
             $o->stage = PipelineStage::New;
             $o->save();
             $o->services()->sync($serviceIds);

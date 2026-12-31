@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { RelatedInsights } from "@/components/insights"
+import { getFeaturedArticles } from "@/lib/insights-data"
 import Link from "next/link"
 
 import { AccentRule, ConversionBand, DirectoryList, Eyebrow, Photograph, PrincipleList, StageTimeline } from "@/components/editorial"
@@ -26,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default async function HomePage() {
-  const [services, settings, featured, industries] = await Promise.all([getServices(), getSiteSettings(), getFeaturedProjects(3), getIndustries()])
+  const [services, settings, featured, industries, articles] = await Promise.all([getServices(), getSiteSettings(), getFeaturedProjects(3), getIndustries(), getFeaturedArticles(3)])
   const publishedIndustries = new Set(industries.map((i) => i.slug))
   const brand = brandName(settings)
   const org = organizationJsonLd(settings)
@@ -206,6 +208,9 @@ export default async function HomePage() {
       </Section>
 
       {/* 10. Final conversion */}
+      {/* Insights appear only once articles are live (Sprint 6 §16). */}
+      <RelatedInsights articles={articles} title="Latest insights" id="home-insights-title" />
+
       <ConversionBand
         title="Let's build something that makes a difference."
         body="Tell us about the challenge you are facing. We'll discuss it with you and suggest a sensible next step, whether or not that involves working with us."

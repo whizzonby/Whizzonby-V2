@@ -67,24 +67,26 @@ test.describe("public pages", () => {
     expect(types).toEqual(expect.arrayContaining(["Service", "FAQPage", "BreadcrumbList"]))
   })
 
-  test("never publishes unverified company information or fake proof", async ({ page }) => {
+  test("never publishes unverified company information or fake proof", async ({ page, request }) => {
+    // Company facts may appear only when they are verified and published (read from the API the
+    // website uses), never hard-coded or guessed.
+    const api = (process.env.API_INTERNAL_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "")
+    const settings = ((await (await request.get(`${api}/api/v1/site/settings`)).json()) as {
+      data: { legal: Record<string, string | undefined>; contact: Record<string, unknown> }
+    }).data
     await page.goto("/")
     const text = await page.locator("body").innerText()
-    // procurement:fixtures deliberately publishes labelled "[DEV FIXTURE]" company facts as verified.
-    // When they are loaded, the only company facts shown must be those labelled fixtures.
-    if (text.includes("[DEV FIXTURE] Whizzonby Example Ltd")) {
-      expect(text).toMatch(/Registered office: \[DEV FIXTURE\]/)
-      expect(text).not.toMatch(/VAT /)
-    } else {
-      expect(text).not.toMatch(/Company number|Registered office|VAT /)
+    const footer = await page.getByRole("contentinfo").innerText()
+    for (const [label, key] of [["Company number", "company_number"], ["Registered office", "registered_office"], ["VAT ", "vat_number"]] as const) {
+      if (settings.legal[key]) expect(footer).toContain(label)
+      else expect(footer, `${label} shown without a verified, published value`).not.toContain(label)
     }
+    if (settings.legal.company_number) expect(footer).toContain(settings.legal.company_number)
     expect(text).not.toMatch(/award-winning|trusted by|world-leading|ISO 27001 certified|Cyber Essentials certified/i)
-    // Contact links appear only for verified facts (here, only the labelled fixture addresses).
-    const contacts = page.getByRole("contentinfo").locator("a[href^='mailto:'], a[href^='tel:']")
-    if (text.includes("[DEV FIXTURE] Whizzonby Example Ltd")) {
-      for (const href of await contacts.evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""))) expect(href).toMatch(/@example\.test$/)
-    } else {
-      await expect(contacts).toHaveCount(0)
+    // Contact links appear only for verified, published contact details.
+    const published = JSON.stringify(settings.contact)
+    for (const href of await page.getByRole("contentinfo").locator("a[href^='mailto:'], a[href^='tel:']").evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""))) {
+      expect(published).toContain(href.replace(/^mailto:|^tel:/, ""))
     }
   })
 

@@ -25,3 +25,9 @@ Schedule::command('procurement:prune')->dailyAt('03:15')->onOneServer();
 // Sprint 5: CRM and commercial. Overdue-task notifications are deduplicated, so frequent runs are harmless.
 Schedule::command('crm:refresh --notify-only')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
 Schedule::command('crm:refresh')->dailyAt('01:30')->onOneServer();
+
+// Sprint 6: scheduled article publication (idempotent).
+Schedule::command('insights:publish-scheduled')->everyMinute()->withoutOverlapping();
+
+// Sprint 6: analytics daily aggregation and raw-event pruning (ADR-050).
+Schedule::command('analytics:aggregate')->dailyAt('00:20')->onOneServer();

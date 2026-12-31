@@ -124,3 +124,13 @@ Reporting a vulnerability: `security.txt` appears automatically once **Settings 
 - **Money:** decimal arithmetic only (ADR-044).
 
 Accepted risks for Sprint 5: no malware scanner (above); global search without trigram indexes (performance, not security); a first-hit soft 404 on unknown public URLs (status 200 with `noindex`, ADR-038).
+
+## Sprint 6 additions
+
+- **Analytics**: first-party only; allowlisted events; no cookies, IPs, user agents or identifiers; relay checks origin and uses the internal token; raw events pruned after 30 days.
+- **Consent**: nothing optional runs before opt-in; versioned record; attribution cleared on withdrawal.
+- **Newsletter**: double opt-in; neutral responses (no enumeration); throttled subscribe and token endpoints; token hashes; one-click unsubscribe; hashed suppression shared with the CRM and kept after erasure.
+- **Email**: live sending off by default; test sends to configured internal addresses only; header-injection stripping; internal CTAs only; no tracking pixels; SNS webhook signature, certificate host, topic allowlist, replay window and event dedupe.
+- **Content**: article HTML sanitised to an inline allowlist; drafts never reach the API; redirects internal only and validated; generated images render only published titles.
+- **Fixtures**: `procurement:fixtures --remove` and `crm:fixtures --remove` now restore a setting only if it still holds the fixture value, so real company details entered later can't be deleted.
+- **Malware scanning**: still a **production release blocker**. The ClamAV client is now tested over a real socket against a protocol-level stand-in (clean, EICAR including across chunk boundaries, timeout, error, quarantine, rejection, authorised release); a real ClamAV daemon has not been available here (`CLAMD_TEST_ADDRESS` test skipped).
