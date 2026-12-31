@@ -2,12 +2,13 @@
 
 namespace App\Filament\Widgets;
 
+use App\Filament\Support\IndicatorStat;
 use App\Modules\Content\Models\Page;
 use App\Modules\Identity\Models\User;
 use App\Modules\Settings\Models\SiteSetting;
 use App\Modules\Settings\SettingsRegistry;
+use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
-use Filament\Widgets\StatsOverviewWidget\Stat;
 
 /**
  * Counts taken straight from the platform database: the setup state of the platform itself,
@@ -30,14 +31,19 @@ class PlatformStatusWidget extends StatsOverviewWidget
         $pagesPublished = Page::query()->published()->count();
         $pagesDraft = Page::query()->where('status', Page::STATUS_DRAFT)->count();
 
+        $pct = fn (int $part, int $whole) => $whole > 0 ? round($part / $whole * 100, 1) : null;
+
         return [
-            Stat::make('Active administrators', $admins)
-                ->description("{$withMfa} of {$admins} have MFA enabled")
-                ->color($withMfa === $admins ? 'success' : 'warning'),
-            Stat::make('Verified public company information', "{$published} / {$publishable}")
-                ->description($published === 0 ? 'Nothing published yet: verify details in Settings' : 'Fields verified and published'),
-            Stat::make('Pages', $pagesPublished.' published')
-                ->description("{$pagesDraft} in draft"),
+            IndicatorStat::make('Active administrators', $admins)->icon(Heroicon::OutlinedShieldCheck)
+                ->description($withMfa === $admins ? 'Everyone has MFA enabled' : 'Some administrators have no MFA')
+                ->descriptionColor($withMfa === $admins ? 'success' : 'warning')->attention($withMfa < $admins)
+                ->progress($pct($withMfa, $admins), "{$withMfa} of {$admins} have MFA enabled", $withMfa === $admins ? 'success' : 'warning'),
+            IndicatorStat::make('Verified company information', "{$published} / {$publishable}")->icon(Heroicon::OutlinedBuildingOffice2)
+                ->description($published === 0 ? 'Nothing published yet: verify details in Settings' : 'Fields verified and published')
+                ->progress($pct($published, $publishable), $publishable > 0 ? $pct($published, $publishable).'% of public fields verified' : null, 'primary'),
+            IndicatorStat::make('Pages', $pagesPublished.' published')->icon(Heroicon::OutlinedDocumentText)
+                ->description("{$pagesDraft} in draft")
+                ->progress($pct($pagesPublished, $pagesPublished + $pagesDraft), ($pagesPublished + $pagesDraft) > 0 ? "{$pagesPublished} of ".($pagesPublished + $pagesDraft).' pages live' : null, 'success'),
         ];
     }
 }

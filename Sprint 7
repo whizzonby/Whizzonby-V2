@@ -1,0 +1,2164 @@
+# WHIZZONBY — SPRINT 7 DEVELOPMENT SPECIFICATION
+
+## Security, Accessibility, Quality Assurance and Production Readiness
+
+**Project:** Whizzonby Corporate Website & Procurement Platform  
+**Domain:** https://whizzonby.com  
+**Previous sprint:** Sprint 6 — Marketing, Insights, Analytics and SEO  
+**Current sprint:** Sprint 7  
+**Development status:** Major feature freeze  
+**Next sprint:** Production Deployment and Launch
+
+---
+
+## 1. Your Role
+
+Act as a multidisciplinary senior technology assurance team consisting of:
+
+- Principal Software Architect.
+- Senior Application Security Engineer.
+- DevSecOps Engineer.
+- AWS Solutions Architect.
+- PostgreSQL Database Administrator.
+- Senior Laravel Engineer.
+- Senior Next.js Engineer.
+- Senior Filament Engineer.
+- Senior Enterprise UI/UX Designer.
+- Accessibility Specialist.
+- Performance Engineer.
+- Data Protection Engineer.
+- Site Reliability Engineer.
+- Senior Quality Assurance Engineer.
+- Release Engineering Manager.
+
+Your responsibility is to audit, harden, optimise and validate the complete Whizzonby platform developed across Sprints 1–6.
+
+This is not a feature development sprint.
+
+The objective is to establish whether Whizzonby is genuinely ready to operate as a professional technology consultancy, procurement, business development and marketing platform.
+
+Do not confuse successful compilation, passing automated tests or attractive screenshots with production readiness.
+
+Every readiness claim must be supported by evidence.
+
+## 2. Mandatory Feature Freeze
+
+Do not introduce new major modules.
+
+Do not expand the platform into an ERP, accounting system, customer support system, marketing SaaS or project management platform.
+
+Permitted development includes:
+
+- Defect correction.
+- Security improvements.
+- Accessibility improvements.
+- Performance optimisation.
+- UX improvements.
+- Infrastructure preparation.
+- Operational tooling.
+- Monitoring.
+- Backup and recovery.
+- Regression tests.
+- Documentation.
+- Release controls.
+
+Any proposed architectural change must have a clear justification and documented impact.
+
+Preserve existing functionality.
+
+## 3. Review Existing Implementation
+
+Before beginning, review:
+
+- Original master specification.
+- SPRINT_1_REPORT.md.
+- SPRINT_2_REPORT.md.
+- SPRINT_3_REPORT.md.
+- SPRINT_4_REPORT.md.
+- SPRINT_5_REPORT.md.
+- SPRINT_6_REPORT.md.
+- All architecture decisions.
+- Database architecture.
+- Module boundaries.
+- Security baseline.
+- Threat model.
+- Access control matrix.
+- Existing deployment documentation.
+- LINUX_VALIDATION.md.
+- EMAIL_DELIVERY_SES.md.
+- POSTGRESQL_HARDENING.md.
+- PORTFOLIO_APPROVAL_REGISTER.md.
+- PROCUREMENT_OWNER_ACTIONS.md.
+- CRM_OWNER_ACTIONS.md.
+- MARKETING_OWNER_ACTIONS.md.
+- Existing automated tests.
+- Existing screenshots and generated PDF samples.
+- Existing dependency lock files.
+
+Preserve the established architecture:
+
+- Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Customised shadcn/ui and Radix UI.
+- Laravel.
+- Filament for internal administration.
+- PostgreSQL.
+- Redis integration architecture.
+- Modular monolith.
+- Versioned REST API.
+- Private document storage.
+- Queued notifications.
+
+Do not reinitialise the project.
+
+## 4. Consolidated Technical Audit
+
+Create:
+
+`docs/quality/CONSOLIDATED_TECHNICAL_AUDIT.md`
+
+Review every module developed across the previous six sprints.
+
+For each module, document:
+
+- Purpose.
+- Implemented functionality.
+- Dependencies.
+- Known defects.
+- Security risks.
+- Accessibility risks.
+- Performance risks.
+- Data protection implications.
+- Test coverage.
+- Operational dependencies.
+- Outstanding owner decisions.
+- Production readiness.
+
+Classify findings:
+
+- Critical.
+- High.
+- Medium.
+- Low.
+- Informational.
+
+Distinguish confirmed defects from theoretical risks.
+
+Do not inflate findings merely to make the audit appear comprehensive.
+
+## 5. Sprint 6 Remediation
+
+### 5.1 Version control
+
+Review the uncommitted Sprint 6 implementation.
+
+Run secret scanning against:
+
+- Working tree.
+- Committable files.
+- Git history.
+- Generated artifacts.
+- Configuration examples.
+
+Ensure confidential documents, credentials, personal data and development fixtures are excluded.
+
+Prepare a clean Sprint 6 baseline commit.
+
+Obtain owner approval before committing unless already authorised.
+
+Do not push to an external repository without approval.
+
+### 5.2 Backend regression tests
+
+The final Sprint 6 backend suite reported:
+
+- 531 passed.
+- One failed.
+- One skipped.
+
+The failed test was subsequently corrected and its test file passed 13/13.
+
+Run the complete backend suite again.
+
+Do not describe the entire suite as passing until a complete run confirms it.
+
+Investigate any intermittent failures.
+
+Do not weaken assertions or disable tests to obtain a successful result.
+
+### 5.3 Production build reliability
+
+Investigate intermittent prerendering failures caused by API timeouts against the single-threaded development server.
+
+Use a representative Linux application server for production-like validation.
+
+Review:
+
+- Build concurrency.
+- Backend worker capacity.
+- API timeouts.
+- Prerendering strategy.
+- Dependency readiness.
+- Resource constraints.
+
+The build must fail clearly when required dependencies are unavailable.
+
+Do not cache infrastructure failures as missing content.
+
+Do not rely on repeated manual build retries.
+
+### 5.4 Startup soft 404
+
+Resolve the remaining startup window during which missing content may return HTTP 200.
+
+Evaluate:
+
+- Route manifest initialisation.
+- Startup readiness checks.
+- Reverse proxy traffic gating.
+- Manifest version consistency.
+- Safe last-known-good manifest behaviour.
+- Publication invalidation.
+- Multi-process deployment behaviour.
+
+Ensure the application does not accept normal public traffic until required routing state is ready.
+
+During temporary unavailability, return an appropriate service-unavailable response rather than a false 404 or soft 404.
+
+Test cold startup, restart, publication, withdrawal, redirects, API outages and recovery.
+
+### 5.5 Development data isolation
+
+Investigate the 34 previously recorded E2E enquiries and other development records.
+
+Separate automated browser testing from normal development and production databases.
+
+Use dedicated test environments and explicit fixture markers.
+
+Never identify disposable records solely by email domain or similar heuristics.
+
+Prepare a dry-run cleanup report.
+
+Do not delete existing records without owner approval.
+
+### 5.6 Fixture safety
+
+Audit all fixture creation and removal commands.
+
+Verify:
+
+- Idempotent creation.
+- Explicit fixture ownership.
+- Transactional cleanup.
+- Preservation of genuine records.
+- Preservation of owner-modified settings.
+- Foreign key safety.
+- Dry-run support.
+- Environment restrictions.
+- Production execution protection.
+
+Extend regression tests for the fixture-removal defect discovered in Sprint 6.
+
+## 6. Environment Architecture
+
+Define and document three isolated environments:
+
+### Development
+
+Local development with test services and development fixtures.
+
+### Staging
+
+Production-like Linux infrastructure with:
+
+- Separate database.
+- Separate credentials.
+- Separate storage.
+- Separate email configuration.
+- Restricted access.
+- Search indexing disabled.
+- Marketing sending disabled.
+- No genuine customer data unless explicitly authorised and appropriately protected.
+
+### Production
+
+Live corporate website and administration platform.
+
+Production must never contain development fixtures or test credentials.
+
+Do not share secrets, database credentials or private storage namespaces between environments.
+
+## 7. Linux Staging Validation
+
+Validate the complete platform on a representative Linux environment.
+
+Review:
+
+- Supported Ubuntu LTS release.
+- PHP runtime and required extensions.
+- Composer.
+- Node.js runtime.
+- Package manager.
+- PostgreSQL.
+- Redis.
+- Nginx or approved reverse proxy.
+- Laravel application server.
+- Next.js production server.
+- Queue workers.
+- Scheduler.
+- Private storage.
+- Malware scanner.
+- Email infrastructure.
+
+Validate the existing Docker Compose configuration where appropriate.
+
+Do not introduce Docker as an absolute production requirement if a documented native Linux deployment is more suitable.
+
+Compare:
+
+- Native Linux deployment.
+- Containerised deployment.
+
+Recommend one production approach based on operational simplicity, security, reproducibility and existing infrastructure.
+
+Do not provision paid infrastructure without owner approval.
+
+If no Linux environment is available, prepare the exact validation procedure and classify execution as blocked.
+
+## 8. AWS Production Architecture
+
+Prepare the final proposed AWS architecture.
+
+Consider:
+
+- Route 53.
+- CloudFront.
+- EC2.
+- Nginx.
+- Next.js.
+- Laravel.
+- PostgreSQL.
+- Redis.
+- S3.
+- SES.
+- CloudWatch.
+- Systems Manager or another approved management approach.
+- Encrypted EBS volumes.
+- Automated backups.
+
+The existing preference is PostgreSQL on EC2 rather than RDS unless the owner approves a change.
+
+Do not introduce unnecessary managed services.
+
+Document:
+
+- Network boundaries.
+- Public endpoints.
+- Private application services.
+- Security groups.
+- IAM permissions.
+- Data flows.
+- Backup locations.
+- Monitoring.
+- Failure scenarios.
+- Recovery procedures.
+- Estimated infrastructure costs using clearly identified assumptions.
+
+Do not provision resources during this sprint without approval.
+
+## 9. Infrastructure Hardening
+
+Prepare and validate appropriate Linux security controls:
+
+- Supported operating system.
+- Security updates.
+- Restricted administrative access.
+- SSH key authentication.
+- Disabled unnecessary password authentication where appropriate.
+- Restricted root login.
+- Least-privilege application accounts.
+- Firewall rules.
+- Restricted database access.
+- Restricted Redis access.
+- Secure file permissions.
+- Log rotation.
+- Time synchronisation.
+- Service restart policies.
+- Encrypted storage.
+- Secure secret handling.
+
+Avoid locking the owner out of existing infrastructure.
+
+Do not make machine-wide changes to shared systems without explicit approval.
+
+Document rollback procedures.
+
+## 10. Application Security Review
+
+Use the current applicable OWASP Top 10 and OWASP Application Security Verification Standard as review references.
+
+Target an appropriate ASVS Level 2 assessment for the authenticated business platform.
+
+Do not claim certification or full compliance unless independently established.
+
+Review:
+
+- Authentication.
+- Session management.
+- Access control.
+- Cryptographic controls.
+- Input validation.
+- Output encoding.
+- File handling.
+- API security.
+- Business logic.
+- Configuration.
+- Logging.
+- Error handling.
+- Dependency security.
+- Data protection.
+- Administrative functionality.
+
+Create a requirement-to-evidence matrix.
+
+## 11. Authentication and Identity
+
+Review and test:
+
+- Administrator provisioning.
+- Password hashing.
+- Password reset.
+- Mandatory MFA.
+- MFA recovery codes.
+- Session regeneration.
+- Session expiration.
+- Logout.
+- Account deactivation.
+- Role changes.
+- Login throttling.
+- Authentication error messages.
+- Secure cookies.
+- Remember-me behaviour, if enabled.
+- Recovery procedures.
+- Privileged account management.
+
+Ensure deactivated users cannot retain usable sessions.
+
+Ensure MFA cannot be bypassed through alternate routes.
+
+Verify that recovery codes are securely stored and single-use.
+
+Do not expose authentication secrets in logs, screenshots or exports.
+
+## 12. Role-Based Access Control
+
+Audit every permission introduced across Sprints 1–6.
+
+Review all administrative roles, including:
+
+- Super Administrator.
+- Administrator.
+- Content Manager.
+- Business Development Manager.
+- Procurement Manager.
+- Marketing Manager.
+- Viewer.
+
+Verify:
+
+- Resource-level permissions.
+- Record-level permissions.
+- Field-level financial restrictions.
+- Confidential document access.
+- Global search.
+- CSV exports.
+- Dashboard widgets.
+- Direct URL access.
+- Bulk actions.
+- Background jobs.
+- Approval actions.
+- Notification content.
+
+Hidden navigation is not sufficient authorisation.
+
+Every restricted operation must be enforced server-side.
+
+Create a complete permission test matrix.
+
+## 13. Approval and Governance Controls
+
+Review approval workflows for:
+
+- Portfolio projects.
+- Case studies.
+- Procurement documents.
+- Capability statements.
+- Proposals.
+- Quotations.
+- Articles.
+- Marketing campaigns.
+- Email campaigns.
+- Company information.
+
+Verify:
+
+- Immutable approved versions.
+- Material changes invalidate approval.
+- Approval history.
+- Reviewer attribution.
+- Publisher attribution.
+- Four-eyes separation.
+- Self-approval restrictions.
+- Withdrawal.
+- Audit records.
+
+Do not silently enable approval policies that make a one-person organisation unable to operate.
+
+Prepare a recommended production approval matrix for owner confirmation.
+
+## 14. API Security
+
+Audit all public and internal API endpoints.
+
+Review:
+
+- Authentication.
+- Authorisation.
+- Rate limiting.
+- Input validation.
+- Pagination limits.
+- Response allowlists.
+- Error responses.
+- Cache behaviour.
+- Request identifiers.
+- Internal service tokens.
+- Proxy trust configuration.
+- CORS.
+- CSRF protection where applicable.
+- Idempotency.
+- Replay protection.
+
+Ensure private CRM, commercial and procurement records cannot leak through public endpoints.
+
+Test direct object access using authorised development fixtures.
+
+Update OpenAPI documentation to match actual behaviour.
+
+## 15. Public Website Security
+
+Review:
+
+- Content Security Policy.
+- Strict Transport Security.
+- Frame restrictions.
+- Referrer Policy.
+- Permissions Policy.
+- MIME sniffing protection.
+- Cross-origin resource policies where appropriate.
+- Secure cookie configuration.
+- Public error pages.
+- Server information disclosure.
+
+Investigate existing CSP exceptions such as unsafe-inline and unsafe-eval.
+
+Reduce them where practical without breaking required framework behaviour.
+
+Use report-only validation before enforcing disruptive policies.
+
+Do not introduce an untested CSP that breaks administration or public functionality.
+
+## 16. Vulnerability Assessment
+
+Perform security testing only against authorised local and staging systems.
+
+Use appropriate tools such as:
+
+- OWASP ZAP baseline scanning.
+- Burp Suite for controlled manual testing.
+- Composer audit.
+- Production JavaScript dependency audits.
+- Gitleaks.
+- Semgrep or an equivalent static analysis tool.
+- Trivy where applicable.
+
+Review common risks:
+
+- Broken access control.
+- SQL injection.
+- Cross-site scripting.
+- Cross-site request forgery.
+- Server-side request forgery.
+- Unsafe redirects.
+- Mass assignment.
+- File upload vulnerabilities.
+- Path traversal.
+- Insecure direct object references.
+- Sensitive information disclosure.
+- Business logic abuse.
+
+Do not scan or exploit the existing live whizzonby.com without separate explicit authorisation.
+
+Do not attack unrelated third-party systems.
+
+Manually validate significant findings before classifying them as confirmed vulnerabilities.
+
+## 17. File and Document Security
+
+Audit all document workflows:
+
+- Procurement documents.
+- Private evidence.
+- Capability statements.
+- Commercial proposals.
+- Quotations.
+- Signed contracts.
+- Supporting commercial documents.
+- Public media.
+- Article media.
+
+Verify:
+
+- Private storage by default.
+- File type validation.
+- File size restrictions.
+- Filename handling.
+- Content validation.
+- Quarantine.
+- Malware scanning.
+- Controlled release.
+- Expiring access links.
+- Authorised downloads.
+- Version integrity.
+- Audit records.
+- Retention.
+- Public visibility controls.
+
+Ensure private documents cannot be accessed through predictable storage URLs.
+
+## 18. Real ClamAV Integration
+
+Install and validate a real ClamAV daemon on an authorised Linux environment.
+
+Reuse the existing FileScanner interface.
+
+Test:
+
+1. Clean PDF upload.
+2. Clean image upload where scanning applies.
+3. EICAR standard antivirus test file.
+4. Scanner unavailable.
+5. Scanner timeout.
+6. Scanner error.
+7. Quarantine behaviour.
+8. Rejected file handling.
+9. Authorised release.
+10. Audit logging.
+
+Verify signature updates and daemon health.
+
+Define monitoring and alerting for scanner failure.
+
+Production must fail safely when required scanning is unavailable.
+
+Manual MIME or PDF structure checks are not substitutes for malware scanning.
+
+Keep this as a production blocker until actual integration passes.
+
+## 19. PDF Generation Security and Quality
+
+Review the existing Dompdf implementation.
+
+Verify:
+
+- Remote resource loading restrictions.
+- Local filesystem restrictions.
+- Disabled executable content.
+- Sanitised document inputs.
+- Resource limits.
+- Approved fonts.
+- Private output storage.
+- Immutable approved versions.
+- File integrity hashes.
+- Secure downloads.
+
+Generate representative capability statements, proposals and quotations.
+
+Inspect every generated page for:
+
+- Clipping.
+- Overlapping content.
+- Broken tables.
+- Incorrect totals.
+- Missing headings.
+- Unnecessary blank pages.
+- Incorrect watermarks.
+- Incorrect company information.
+- Unauthorised information disclosure.
+
+Provide accessible HTML alternatives where appropriate.
+
+Do not claim PDF/UA compliance for untagged PDFs.
+
+## 20. Database Security
+
+Preserve PostgreSQL SCRAM-SHA-256 authentication and restricted listening configuration.
+
+Review:
+
+- Application database privileges.
+- Migration privileges.
+- Administrative privileges.
+- Database connection security.
+- Credentials.
+- Connection limits.
+- Indexes.
+- Foreign keys.
+- Unique constraints.
+- Transaction isolation.
+- Audit records.
+- Sensitive field handling.
+
+Separate runtime privileges from migration and administration privileges where practical.
+
+Do not modify shared database settings without approval.
+
+Evaluate pg_trgm only if search performance evidence justifies it.
+
+## 21. Database Integrity
+
+Audit cross-module relationships.
+
+Verify:
+
+- Enquiry conversion.
+- Organisation and contact merging.
+- Procurement-to-commercial opportunity linking.
+- Proposal versions.
+- Quotation versions.
+- Contract records.
+- Financial totals.
+- Marketing attribution.
+- Subscriber suppression.
+- Editorial approvals.
+- Publication state.
+- Audit history.
+
+Test concurrent operations where duplicate creation or inconsistent state is possible.
+
+Verify decimal-safe financial calculations.
+
+Ensure reports do not double-count linked procurement and commercial opportunities.
+
+## 22. Backup Architecture
+
+Design automated backups covering:
+
+- PostgreSQL.
+- Private documents.
+- Public media.
+- Configuration required for recovery.
+- Approved document versions.
+- Audit records.
+- Necessary encryption keys through a separate secure process.
+
+Use encrypted backups.
+
+Define:
+
+- Backup frequency.
+- Retention.
+- Storage location.
+- Access controls.
+- Integrity verification.
+- Monitoring.
+- Failure alerts.
+- Off-instance copies.
+- Recovery procedures.
+
+Propose initial operational targets:
+
+- Recovery Point Objective: 24 hours or less.
+- Recovery Time Objective: four hours or less.
+
+These are proposed targets requiring owner approval and demonstrated recovery capability.
+
+Do not claim that backups work merely because a scheduled job exists.
+
+## 23. Disaster Recovery Exercise
+
+Perform a complete recovery exercise in an isolated environment.
+
+Demonstrate:
+
+1. Creation of representative test records.
+2. Database backup.
+3. Document and media backup.
+4. Backup integrity verification.
+5. Restoration to a separate environment.
+6. Database consistency checks.
+7. Private document recovery.
+8. Application startup.
+9. Administrator authentication.
+10. Public website validation.
+11. CRM and procurement workflow validation.
+12. Queue and scheduler validation.
+
+Record:
+
+- Backup duration.
+- Backup size.
+- Restoration duration.
+- Actual recoverable data point.
+- Errors.
+- Manual intervention.
+- Missing dependencies.
+- Achieved recovery time.
+
+Never destroy the original database to demonstrate restoration.
+
+## 24. Redis, Queues and Scheduler
+
+Validate the intended production infrastructure.
+
+Test:
+
+- Redis authentication and restricted access.
+- Cache operations.
+- Queue processing.
+- Worker restarts.
+- Failed jobs.
+- Retry behaviour.
+- Idempotency.
+- Job timeouts.
+- Scheduler execution.
+- Distributed locks where required.
+- Duplicate scheduler prevention.
+
+Verify scheduled operations for:
+
+- Tender reminders.
+- Follow-up reminders.
+- Contract deadlines.
+- Proposal expiry.
+- Article publication.
+- Marketing campaign scheduling.
+- Analytics aggregation.
+- Retention processes.
+
+Ensure external marketing remains disabled unless explicitly authorised.
+
+## 25. Amazon SES Verification
+
+Prepare and validate transactional and marketing email infrastructure.
+
+Verify:
+
+- Sending domain.
+- Sender identities.
+- SPF.
+- DKIM.
+- DMARC.
+- Reply-to addresses.
+- SES sandbox or production status.
+- IAM permissions.
+- Configuration sets.
+- Bounce notifications.
+- Complaint notifications.
+- Suppression handling.
+- Webhook authenticity.
+- Duplicate event protection.
+
+Send test messages only to owner-approved recipients.
+
+Test:
+
+- Enquiry acknowledgement.
+- Internal enquiry notification.
+- Newsletter confirmation.
+- Authorised marketing test email.
+- Bounce and complaint handling using appropriate test mechanisms.
+
+Distinguish:
+
+- Queued.
+- Provider accepted.
+- Delivered.
+- Bounced.
+- Complained.
+
+Keep MARKETING_SENDING_ENABLED=false until explicitly approved.
+
+Do not modify DNS without authorisation.
+
+## 26. Data Protection Audit
+
+Review actual personal data processing across:
+
+- Contact enquiries.
+- Procurement enquiries.
+- Document requests.
+- CRM contacts.
+- Commercial communications.
+- Newsletter subscriptions.
+- Marketing attribution.
+- Website analytics.
+- Administrative accounts.
+- Audit logs.
+
+Document:
+
+- Data categories.
+- Collection purpose.
+- Processing basis requiring confirmation.
+- Storage location.
+- Access permissions.
+- Retention.
+- Deletion.
+- Data sharing.
+- External processors.
+- International transfer considerations where applicable.
+
+Prepare a data processing inventory.
+
+Do not invent legal conclusions or statutory retention periods.
+
+## 27. Privacy and Cookie Policies
+
+Sprint 6 updated the seeded policy drafts, but existing database pages still describe the platform as having no analytics.
+
+Correct this inconsistency.
+
+Prepare updated CMS drafts reflecting the actual implementation:
+
+- First-party consented analytics.
+- Marketing attribution.
+- CRM processing.
+- Newsletter subscriptions.
+- Email delivery providers.
+- Suppression records.
+- Private document requests.
+- Data subject rights.
+- Retention decisions.
+- Cookie and session storage usage.
+
+Do not overwrite owner-authored content without approval.
+
+Present proposed changes for review.
+
+Keep legal publication blocked until appropriate approval.
+
+## 28. Consent and Marketing Privacy
+
+Verify:
+
+- Equal accept and reject choices.
+- Granular consent.
+- No analytics before required consent.
+- No marketing attribution before required consent.
+- Withdrawal.
+- Consent version changes.
+- Cookie preferences.
+- Suppression synchronisation.
+- Unsubscribe.
+- Double opt-in.
+- One-click unsubscribe.
+- Subscriber erasure.
+- CRM contact erasure.
+- Legal holds.
+
+Review Global Privacy Control handling.
+
+Where a recognised privacy preference applies, ensure it is respected according to the approved policy.
+
+Do not interpret a browser privacy signal as permission to track.
+
+## 29. Retention and Erasure
+
+Create a proposed retention matrix.
+
+Cover:
+
+- Unconverted enquiries.
+- CRM contacts.
+- Archived organisations.
+- Commercial opportunities.
+- Proposals.
+- Quotations.
+- Contracts.
+- Procurement documents.
+- Private evidence.
+- Newsletter subscriptions.
+- Analytics events.
+- Audit logs.
+- Backups.
+- Suppression records.
+
+For every category, document:
+
+- Proposed retention.
+- Business justification.
+- Legal review requirement.
+- Deletion method.
+- Legal hold behaviour.
+- Backup implications.
+
+Automated destructive retention jobs must remain disabled until approved.
+
+Test deletion and erasure using development fixtures.
+
+## 30. Public Website Visual Audit
+
+Review every public page developed across Sprints 1–6.
+
+Assess the website as a senior enterprise design team, not merely as developers checking whether components render.
+
+Review:
+
+- Homepage.
+- About.
+- Services.
+- Individual service pages.
+- Industries.
+- Industry detail pages.
+- Portfolio.
+- Case studies.
+- Products.
+- Procurement centre.
+- Supplier profile.
+- Document library.
+- Partnerships.
+- Insights.
+- Articles.
+- Campaign landing pages.
+- Contact.
+- Newsletter.
+- Legal pages.
+- Error pages.
+
+Evaluate:
+
+- Typography.
+- Spacing.
+- Alignment.
+- Visual hierarchy.
+- Photography.
+- Image crops.
+- Content density.
+- Navigation.
+- Calls to action.
+- Consistency.
+- Responsiveness.
+- Professional credibility.
+
+Correct visual defects.
+
+Do not redesign the entire platform without a demonstrated need.
+
+## 31. Brand Consistency
+
+Audit the current design tokens and components.
+
+Preserve:
+
+- Existing Whizzonby logo.
+- Navy.
+- Teal.
+- Warm neutral backgrounds.
+- White.
+- Charcoal.
+- Existing approved typography.
+
+Sprint 6 identified violet eyebrow labels and decorative accent rules despite the earlier logo-only violet instruction.
+
+Prepare two representative comparisons:
+
+- Logo-only violet.
+- Restrained violet accent usage.
+
+Do not introduce a third visual direction.
+
+Obtain owner approval before applying a platform-wide colour change.
+
+Remove unnecessary visual inconsistencies.
+
+Avoid generic AI-generated website aesthetics.
+
+## 32. Photography and Media Audit
+
+Review the entire media library.
+
+Verify:
+
+- Source.
+- Creator.
+- Licence.
+- Approved use.
+- Alternative text.
+- Captions.
+- Image dimensions.
+- Compression.
+- Responsive variants.
+- Relevance.
+
+Remove or replace:
+
+- Unlicensed imagery.
+- Broken images.
+- Misleading staff photographs.
+- Fake customer imagery.
+- Unverified client logos.
+- Poor-quality screenshots.
+- Redundant decorative images.
+
+Do not present stock photography as actual Whizzonby employees or customers.
+
+Preserve genuine engineering screenshots and approved project diagrams.
+
+## 33. Administration UX Audit
+
+Review all Filament administration modules.
+
+Assess:
+
+- Navigation hierarchy.
+- Dashboard usefulness.
+- Empty states.
+- Table readability.
+- Search.
+- Filtering.
+- Form organisation.
+- Validation.
+- Status indicators.
+- Action placement.
+- Confirmation dialogs.
+- Responsive layouts.
+- Notifications.
+- Workflow consistency.
+
+Remove:
+
+- Demo labels.
+- Synthetic statistics.
+- Nonfunctional actions.
+- Duplicate navigation.
+- Unnecessary widgets.
+- Confusing terminology.
+- Placeholder functionality.
+
+The administration panel must feel like a mature business operations system.
+
+Do not introduce unnecessary custom UI that compromises Filament reliability.
+
+## 34. Responsive Design
+
+Test representative layouts at:
+
+- 320 px.
+- 375 px.
+- 390 px.
+- 430 px.
+- 768 px.
+- 1024 px.
+- 1280 px.
+- 1440 px.
+- 1920 px.
+
+Review:
+
+- Navigation.
+- Forms.
+- Hero sections.
+- Tables.
+- Article content.
+- Code blocks.
+- Galleries.
+- Procurement documents.
+- Cookie preferences.
+- Administration.
+- Kanban pipeline.
+- Reports.
+- Dialogs.
+
+Check landscape orientation and browser zoom.
+
+Fix unintended horizontal scrolling, clipped content and inaccessible controls.
+
+## 35. Accessibility Assessment
+
+Continue targeting WCAG 2.2 AA.
+
+Create an accessibility assessment covering:
+
+- Perceivable content.
+- Keyboard operation.
+- Understandable interfaces.
+- Robust semantics.
+
+Review:
+
+- Heading hierarchy.
+- Landmark regions.
+- Skip links.
+- Alternative text.
+- Contrast.
+- Focus visibility.
+- Focus order.
+- Focus not obscured.
+- Target sizes.
+- Form labels.
+- Error identification.
+- Error recovery.
+- Dialogs.
+- Menus.
+- Tables.
+- Status announcements.
+- Reduced motion.
+- Accessible authentication.
+- Reflow.
+- Text resizing.
+
+Do not claim WCAG conformance solely from automated results.
+
+## 36. Manual Screen-Reader Testing
+
+Perform representative manual tests using available assistive technologies, such as:
+
+- NVDA with Firefox or Chrome.
+- VoiceOver with Safari.
+- TalkBack with Chrome where available.
+
+Test:
+
+1. Homepage navigation.
+2. Service discovery.
+3. Contact enquiry submission.
+4. Procurement document request.
+5. Article reading.
+6. Newsletter subscription.
+7. Consent management.
+8. Administration authentication.
+9. CRM record navigation.
+10. Sales pipeline operation.
+11. Proposal approval.
+12. Report interpretation.
+
+Document the actual device, browser, assistive technology and results.
+
+If an assistive technology is unavailable, record the limitation rather than inventing test evidence.
+
+## 37. Insights Accessibility
+
+Sprint 6 did not complete axe scans of published Insights pages.
+
+Use labelled published fixtures to test:
+
+- Insights listing.
+- Article detail.
+- Table of contents.
+- Topic page.
+- Author page.
+- Code examples.
+- Tables.
+- Technical diagrams.
+- Newsletter forms.
+- Related content.
+
+Verify keyboard navigation and reading order.
+
+Ensure publication fixtures are removed safely after testing.
+
+## 38. Performance Baseline
+
+Establish a repeatable production-like performance baseline.
+
+Record:
+
+- Hardware.
+- Operating system.
+- Browser version.
+- Application server.
+- Database configuration.
+- Cache configuration.
+- Network throttling.
+- CPU throttling.
+- Benchmark index.
+- Test repetitions.
+
+Measure cold and warm requests separately.
+
+Do not compare results obtained under substantially different host loads without qualification.
+
+## 39. Public Website Performance
+
+Investigate the persistent mobile LCP issue.
+
+Sprint 6 homepage breakdown:
+
+- Server response phase: 457 ms.
+- Resource discovery delay: 94 ms.
+- Resource loading: 374 ms.
+- Render delay: 2,132 ms.
+
+Prioritise render delay.
+
+Evaluate:
+
+- Font preload A/B experiment.
+- Font-display behaviour.
+- Font subsets.
+- Critical CSS.
+- Render-blocking stylesheets.
+- Client component boundaries.
+- Hydration.
+- JavaScript bundle size.
+- Unnecessary dependencies.
+- Server-rendered content.
+- Hero rendering.
+- Cache strategy.
+
+Do not remove important content merely to improve Lighthouse scores.
+
+Do not assume a CDN will resolve client-side rendering delays.
+
+## 40. Performance Targets
+
+Target:
+
+- Mobile Lighthouse performance: 90 or higher.
+- Desktop Lighthouse performance: 90 or higher.
+- Accessibility: 95 or higher.
+- SEO: 95 or higher in an indexable production-like configuration.
+- Best Practices: 95 or higher.
+- LCP: 2.5 seconds or less.
+- CLS: 0.1 or less.
+- INP: 200 milliseconds or less as a field target.
+
+Measure representative pages across every public module.
+
+Repeat the About page measurement under comparable conditions.
+
+Distinguish laboratory measurements from real-user Core Web Vitals.
+
+Document any unmet targets.
+
+Do not remove staging noindex protections to obtain better scores.
+
+## 41. Administration Performance
+
+Measure representative operations using labelled test datasets.
+
+Include:
+
+- Executive dashboard.
+- Organisation list.
+- Contact search.
+- Enquiry list.
+- Sales pipeline.
+- Opportunity detail.
+- Procurement register.
+- Proposal editor.
+- Quotation generation.
+- Contract register.
+- Marketing dashboard.
+- Article management.
+- Analytics reports.
+- Global search.
+
+Review:
+
+- N+1 queries.
+- Database indexes.
+- Pagination.
+- Aggregation queries.
+- Lazy-loaded widgets.
+- Cache opportunities.
+- Expensive relationships.
+- Memory usage.
+- Background job execution.
+
+Use representative data volumes.
+
+Do not insert synthetic records into production.
+
+## 42. Load and Capacity Testing
+
+Perform controlled load testing against authorised staging infrastructure.
+
+Use k6, Locust or an equivalent tool.
+
+Test representative workloads:
+
+- Public page browsing.
+- Service pages.
+- Insights pages.
+- Procurement pages.
+- Contact enquiries using test data.
+- Authenticated administration.
+- Concurrent read operations.
+
+Begin with low load and increase gradually within approved infrastructure limits.
+
+Record:
+
+- Request rate.
+- Concurrent users.
+- Median response time.
+- P95 response time.
+- P99 response time.
+- Error rate.
+- CPU.
+- Memory.
+- Database connections.
+- Queue depth.
+- Cache behaviour.
+
+Stop testing if infrastructure becomes unstable.
+
+Do not perform load testing against the live website.
+
+Do not claim a supported production capacity beyond measured evidence.
+
+## 43. Technical SEO Audit
+
+Audit:
+
+- HTTP response codes.
+- Redirects.
+- Canonical URLs.
+- Page titles.
+- Meta descriptions.
+- Heading hierarchy.
+- Sitemap.
+- Robots directives.
+- Structured data.
+- Open Graph metadata.
+- Internal links.
+- Image alternative text.
+- Publication controls.
+- Mobile usability.
+- Duplicate content.
+- Thin content.
+- Unpublished content isolation.
+
+Verify that withdrawn pages and unknown slugs return appropriate responses.
+
+Ensure private previews and token pages remain excluded from indexing.
+
+Review legacy redirect candidates without activating unapproved redirects.
+
+## 44. Editorial and Corporate Content Audit
+
+Review all public-facing content.
+
+Verify:
+
+- British English.
+- Accurate service descriptions.
+- Professional tone.
+- Consistent company positioning.
+- Genuine engineering experience.
+- Appropriate industry descriptions.
+- Clear conversion objectives.
+- Verified company facts.
+
+Review the twelve draft articles.
+
+Check every external reference against the actual source where access is available.
+
+Record reference access dates only when sources have actually been reviewed.
+
+Do not publish unapproved articles.
+
+Do not invent customers, awards, certifications, partnerships or project outcomes.
+
+## 45. Company Information Verification
+
+Prepare a consolidated verification register for:
+
+- Registered legal name.
+- Company registration number.
+- Registered office.
+- Trading name.
+- General business email.
+- Procurement email.
+- Security contact.
+- Business telephone.
+- VAT status.
+- ICO registration or applicable status.
+- Official social links.
+- Approved company description.
+- Approved authors.
+
+Distinguish:
+
+- Internally marked verified.
+- Independently verified.
+- Owner confirmed.
+- Unverified.
+- Not applicable.
+
+Do not treat an administrator verification flag as independent evidence.
+
+Do not publish unsupported legal or regulatory claims.
+
+## 46. Portfolio and Procurement Readiness
+
+Review the existing portfolio approval register.
+
+Confirm that published projects have:
+
+- Accurate ownership or contribution information.
+- Appropriate publication permission.
+- Accurate implementation status.
+- Verified technologies.
+- Approved screenshots.
+- Appropriate descriptions.
+- No confidential information.
+
+Review procurement materials for:
+
+- Correct company information.
+- Accurate capability descriptions.
+- Appropriate document visibility.
+- Approved capability statements.
+- Valid supporting evidence.
+- No invented certifications.
+- No unsupported supplier eligibility claims.
+
+Keep unverified materials unpublished.
+
+## 47. Observability and Monitoring
+
+Prepare production monitoring for:
+
+- Public website availability.
+- Backend availability.
+- API response times.
+- Application errors.
+- Database availability.
+- Redis availability.
+- Queue depth.
+- Failed jobs.
+- Scheduler execution.
+- Disk usage.
+- Memory usage.
+- CPU utilisation.
+- Malware scanner health.
+- Backup success.
+- Email delivery failures.
+- Certificate expiry.
+
+Use CloudWatch or another approved lightweight monitoring approach.
+
+Avoid unnecessary paid monitoring services.
+
+Ensure health endpoints do not expose sensitive system information.
+
+## 48. Health and Readiness Checks
+
+Distinguish:
+
+### Liveness
+
+Whether the application process is running.
+
+### Readiness
+
+Whether the application can safely accept traffic.
+
+### Operational health
+
+Whether supporting services are functioning.
+
+Readiness should account for essential dependencies and initialisation state.
+
+Do not make nonessential services such as marketing email prevent the entire public website from loading unnecessarily.
+
+However, disable affected workflows safely when required dependencies are unavailable.
+
+Ensure startup readiness resolves the remaining route manifest soft 404 window.
+
+## 49. Logging and Audit Trails
+
+Review application and infrastructure logs.
+
+Ensure:
+
+- Structured logging where appropriate.
+- Request identifiers.
+- Useful error context.
+- Appropriate severity levels.
+- Log rotation.
+- Retention.
+- Restricted access.
+- Sensitive field redaction.
+- No authentication secrets.
+- No raw access tokens.
+- No confidential document contents.
+- No unnecessary personal information.
+
+Audit sensitive operations.
+
+Ensure audit records cannot be modified through normal administration actions.
+
+Document incident investigation procedures.
+
+## 50. Incident Response
+
+Create:
+
+`docs/operations/INCIDENT_RESPONSE_PLAN.md`
+
+Include procedures for:
+
+- Website outage.
+- Database failure.
+- Compromised administrator account.
+- Suspected data breach.
+- Malware upload.
+- Email account compromise.
+- Failed deployment.
+- Accidental data deletion.
+- Backup failure.
+- Expired certificate.
+- Queue failure.
+- Unexpected marketing email delivery.
+
+Define:
+
+- Detection.
+- Initial assessment.
+- Containment.
+- Recovery.
+- Communication.
+- Evidence preservation.
+- Post-incident review.
+
+Do not invent emergency contacts or approved legal notification procedures.
+
+Mark owner decisions explicitly.
+
+## 51. CI/CD Validation
+
+Review existing GitHub Actions workflows.
+
+Ensure appropriate gates for:
+
+- Backend dependencies.
+- Frontend dependencies.
+- Formatting.
+- Static analysis.
+- Unit tests.
+- Feature tests.
+- Browser tests.
+- Accessibility tests.
+- Production builds.
+- Dependency audits.
+- Secret scanning.
+- Migration validation.
+
+Separate fast pull-request checks from comprehensive release checks where practical.
+
+Do not configure automatic production deployment without approval.
+
+If no authorised GitHub remote exists, validate equivalent commands locally and document CI execution as outstanding.
+
+## 52. Dependency and Supply Chain Security
+
+Review:
+
+- Composer dependencies.
+- JavaScript dependencies.
+- Container base images.
+- Operating system packages.
+- Fonts.
+- Third-party scripts.
+- Build tooling.
+
+Create a software bill of materials where practical.
+
+Document:
+
+- Direct dependencies.
+- Significant transitive dependencies.
+- Known advisories.
+- Licence considerations.
+- Unsupported versions.
+- Update recommendations.
+
+Apply necessary security patches.
+
+Avoid unrelated major version upgrades during the feature freeze.
+
+Retest affected functionality.
+
+## 53. Deployment and Rollback Preparation
+
+Prepare the Sprint 8 deployment procedure.
+
+Include:
+
+1. Pre-deployment verification.
+2. Backup of the existing live website.
+3. Database backup.
+4. Artifact preparation.
+5. Environment configuration.
+6. Infrastructure readiness.
+7. Database migration.
+8. Application startup.
+9. Queue startup.
+10. Scheduler startup.
+11. Health checks.
+12. Smoke tests.
+13. Traffic cutover.
+14. DNS changes where required.
+15. Post-deployment verification.
+16. Monitoring.
+17. Rollback.
+
+Review migration compatibility and rollback implications.
+
+Do not assume reversing application code automatically reverses database changes safely.
+
+Do not deploy during Sprint 7.
+
+## 54. Complete Regression Testing
+
+Run the entire existing test suite after all changes.
+
+Include:
+
+- Pest.
+- Larastan.
+- Pint.
+- Vitest.
+- TypeScript checks.
+- ESLint.
+- Playwright.
+- Axe.
+- Lighthouse.
+- Production builds.
+- Composer audit.
+- Production JavaScript dependency audit.
+- Secret scanning.
+- Migration tests.
+- Security regression tests.
+- Backup restoration tests.
+
+Run browser tests against a production build with actual cache revalidation configured.
+
+Use isolated test databases.
+
+Document:
+
+- Total tests.
+- Passed.
+- Failed.
+- Skipped.
+- Reasons for skips.
+- Execution time.
+- Environment.
+- Known limitations.
+
+No unexplained failures are acceptable for release approval.
+
+## 55. End-to-End Operational Testing
+
+Demonstrate the following complete workflows.
+
+### Commercial acquisition
+
+Public service page → enquiry → CRM review → organisation → contact → qualified lead → opportunity → discovery → proposal → quotation → contract record → closed won.
+
+### Procurement
+
+Procurement enquiry → document request → approval → authorised access → tender qualification → go/no-go decision → linked commercial opportunity → proposal → recorded outcome.
+
+### Editorial
+
+Draft → review → approval → scheduled publication → public article → sitemap update → withdrawal → correct HTTP response.
+
+### Marketing
+
+Subscription → confirmation → eligible subscriber → approved test campaign → authorised test delivery → unsubscribe → suppression → blocked future marketing.
+
+### Security
+
+Restricted user → attempted unauthorised action → denied access → appropriate audit evidence.
+
+### Recovery
+
+Backup → isolated restoration → application startup → authentication → recovered business records and documents.
+
+Use development fixtures and authorised test recipients only.
+
+## 56. User Acceptance Testing
+
+Prepare a practical owner UAT guide.
+
+The owner must be able to test:
+
+- Public website navigation.
+- Service presentation.
+- Portfolio presentation.
+- Procurement resource centre.
+- Enquiry submission.
+- Organisation and contact management.
+- Sales pipeline.
+- Proposal creation.
+- Quotation creation.
+- Contract registration.
+- Article publishing.
+- Newsletter management.
+- Marketing reports.
+- Company settings.
+- User management.
+- Approval workflows.
+
+For each scenario, provide:
+
+- Preconditions.
+- Steps.
+- Expected outcome.
+- Actual outcome field.
+- Pass/fail field.
+- Notes.
+- Evidence reference.
+
+Do not mark owner acceptance complete on the owner's behalf.
+
+## 57. Production Readiness Gates
+
+Create a formal release readiness register.
+
+### Mandatory security gates
+
+- No unresolved critical vulnerabilities.
+- No unresolved high-risk vulnerabilities without remediation.
+- Mandatory MFA verified.
+- Access controls verified.
+- Private document protection verified.
+- Real malware scanner verified.
+- Secrets securely managed.
+
+### Mandatory infrastructure gates
+
+- Linux staging validated.
+- Database security verified.
+- Queue workers verified.
+- Scheduler verified.
+- Storage verified.
+- Backup restoration demonstrated.
+- Monitoring prepared.
+- Rollback procedure validated.
+
+### Mandatory business gates
+
+- Company information confirmed.
+- Public claims approved.
+- Legal policies reviewed.
+- Essential transactional email verified.
+- Development data excluded.
+- Required commercial workflows validated.
+
+### Mandatory quality gates
+
+- Complete regression suite passes.
+- Production build succeeds reliably.
+- Critical accessibility defects corrected.
+- Critical responsive defects corrected.
+- Public routing behaves correctly.
+- Owner UAT completed.
+
+Marketing sending may remain disabled at launch if that feature is not operationally approved.
+
+Optional unverified features must be disabled or clearly excluded from the launch scope.
+
+## 58. Defect Register
+
+Create:
+
+`docs/quality/DEFECT_REGISTER.md`
+
+For every defect, record:
+
+- Identifier.
+- Module.
+- Description.
+- Severity.
+- Reproduction steps.
+- Expected behaviour.
+- Actual behaviour.
+- Root cause.
+- Remediation.
+- Regression test.
+- Status.
+- Release impact.
+
+Do not close a defect solely because code has changed.
+
+Require evidence of correction.
+
+## 59. Required Documentation
+
+Create or update:
+
+```text
+docs/quality/CONSOLIDATED_TECHNICAL_AUDIT.md
+docs/quality/DEFECT_REGISTER.md
+docs/quality/ACCESSIBILITY_ASSESSMENT.md
+docs/quality/PERFORMANCE_ASSESSMENT.md
+docs/quality/SECURITY_ASSESSMENT.md
+docs/quality/USER_ACCEPTANCE_TESTING.md
+docs/quality/PRODUCTION_READINESS_MATRIX.md
+
+docs/security/SECURITY_BASELINE.md
+docs/security/THREAT_MODEL.md
+docs/security/ACCESS_CONTROL.md
+docs/security/ASVS_REQUIREMENT_MATRIX.md
+docs/security/DATA_PROCESSING_INVENTORY.md
+docs/security/DATA_RETENTION_MATRIX.md
+
+docs/deployment/LINUX_VALIDATION.md
+docs/deployment/PRODUCTION_ARCHITECTURE.md
+docs/deployment/PRODUCTION_DEPLOYMENT_PLAN.md
+docs/deployment/ROLLBACK_PLAN.md
+docs/deployment/EMAIL_DELIVERY_SES.md
+docs/deployment/MALWARE_SCANNER_SETUP.md
+
+docs/operations/BACKUP_AND_RESTORE.md
+docs/operations/DISASTER_RECOVERY_PLAN.md
+docs/operations/INCIDENT_RESPONSE_PLAN.md
+docs/operations/MONITORING_AND_ALERTING.md
+docs/operations/OPERATIONS_RUNBOOK.md
+
+docs/business/COMPANY_VERIFICATION_REGISTER.md
+docs/business/CONSOLIDATED_OWNER_ACTIONS.md
+
+SPRINT_7_REPORT.md
+```
+
+Reuse existing documents where possible.
+
+Avoid creating contradictory or duplicated documentation.
+
+## 60. Required Evidence
+
+Store redacted evidence in:
+
+`docs/screenshots/sprint-7/`
+
+Include:
+
+### Public website
+
+- Full homepage.
+- Desktop and mobile navigation.
+- About.
+- Services.
+- Representative service pages.
+- Industries.
+- Portfolio.
+- Case study.
+- Procurement centre.
+- Supplier profile.
+- Document library.
+- Insights.
+- Article detail.
+- Campaign landing page.
+- Contact.
+- Newsletter.
+- Consent preferences.
+- Error pages.
+
+### Administration
+
+- Executive dashboard.
+- CRM organisation detail.
+- Sales pipeline.
+- Proposal editor.
+- Quotation editor.
+- Contract register.
+- Procurement register.
+- Marketing dashboard.
+- Article management.
+- SEO centre.
+- Roles and permissions.
+- Approval policies.
+
+### Technical assurance
+
+- Security scan results.
+- Dependency audit results.
+- Accessibility results.
+- Lighthouse reports.
+- Load testing reports.
+- Linux validation results.
+- Queue and scheduler validation.
+- Real malware scanner verification.
+- Backup restoration evidence.
+- Production build results.
+- Regression test summaries.
+
+Never expose secrets, real confidential information or authentication recovery codes.
+
+## 61. Consolidated Owner Actions
+
+Combine outstanding owner decisions from all six previous sprints.
+
+Remove duplicates.
+
+Categorise:
+
+- Critical before launch.
+- Required before enabling a specific feature.
+- Recommended after launch.
+- Optional.
+
+For each action, provide:
+
+- Required decision.
+- Reason.
+- Consequence of deferral.
+- Recommended option.
+- Required evidence.
+- Responsible person.
+
+Do not present every optional enhancement as a production blocker.
+
+Prioritise decisions that genuinely affect safe operation.
+
+## 62. Sprint 7 Implementation Report
+
+Create:
+
+`SPRINT_7_REPORT.md`
+
+Include:
+
+1. Executive summary.
+2. Feature freeze confirmation.
+3. Sprint 6 remediation.
+4. Consolidated technical audit.
+5. Environment architecture.
+6. Linux staging validation.
+7. Infrastructure hardening.
+8. Application security.
+9. Authentication.
+10. Role-based access control.
+11. Approval controls.
+12. API security.
+13. Vulnerability assessment.
+14. File and document security.
+15. Real malware scanner validation.
+16. Database security.
+17. Data integrity.
+18. Backup architecture.
+19. Disaster recovery results.
+20. Redis, queues and scheduler.
+21. Email delivery verification.
+22. Data protection.
+23. Privacy and cookie policies.
+24. Retention.
+25. Public website visual audit.
+26. Administration UX audit.
+27. Responsive design.
+28. Accessibility.
+29. Manual screen-reader testing.
+30. Public performance.
+31. Administration performance.
+32. Load testing.
+33. Technical SEO.
+34. Content verification.
+35. Company information.
+36. Portfolio and procurement readiness.
+37. Monitoring.
+38. Incident response.
+39. CI/CD.
+40. Dependency security.
+41. Deployment preparation.
+42. Rollback preparation.
+43. Regression testing.
+44. End-to-end workflows.
+45. User acceptance testing preparation.
+46. Screenshots and technical evidence.
+47. Remaining defects.
+48. Production release blockers.
+49. Outstanding owner decisions.
+50. Final release recommendation.
+
+Classify every deliverable:
+
+- Implemented and verified.
+- Implemented but not fully verified.
+- Partially implemented.
+- Deferred.
+- Blocked.
+
+## 63. Final Release Recommendation
+
+Provide exactly one overall recommendation:
+
+### GO
+
+All mandatory release gates satisfied, required owner approvals obtained and deployment may proceed when authorised.
+
+### CONDITIONAL GO
+
+Core platform is suitable for deployment only after explicitly listed conditions are satisfied or optional unverified features are disabled.
+
+### NO-GO
+
+Critical security, data integrity, infrastructure, legal, operational or business requirements remain unresolved.
+
+Explain the recommendation using evidence.
+
+Do not declare production readiness merely because Sprint 7 development tasks are complete.
+
+## 64. Final Execution Instructions
+
+Begin with a consolidated audit of Sprints 1–6.
+
+Prepare a prioritised remediation plan.
+
+Address confirmed critical and high-risk defects first.
+
+Prioritise:
+
+1. Security.
+2. Data integrity.
+3. Infrastructure reliability.
+4. Backup and restoration.
+5. Accessibility.
+6. Performance.
+7. Visual quality.
+8. Operational readiness.
+9. Complete regression testing.
+10. Owner acceptance.
+
+Do not introduce new major features.
+
+Do not invent test results.
+
+Do not conceal unresolved issues.
+
+Do not make destructive changes without approval.
+
+Do not delete genuine business records.
+
+Do not scan unrelated systems.
+
+Do not provision paid infrastructure without approval.
+
+Do not send unauthorised emails.
+
+Do not modify DNS without approval.
+
+Do not deploy to production.
+
+Do not proceed automatically to Sprint 8.
+
+Complete Sprint 7, prepare all required evidence, produce the production readiness assessment and wait for owner review.
+
+**Begin Sprint 7 now.**

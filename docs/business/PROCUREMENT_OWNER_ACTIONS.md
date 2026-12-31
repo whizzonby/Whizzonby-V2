@@ -41,3 +41,13 @@
 - [ ] Verify portfolio candidates (PORTFOLIO_APPROVAL_REGISTER.md): approved engineering experience only appears in statements once projects are published.
 - [ ] PostgreSQL hardening (POSTGRESQL_HARDENING.md) and Docker virtualisation (Sprint 3 owner actions).
 - [ ] Commit approval for Sprint 4 (the work is uncommitted).
+
+## Added 31 December 2026 (policy documents)
+
+| Action | Why | Status |
+|---|---|---|
+| Confirm the CEO's name is spelled "Jame Udo Watson" | It appears on every policy | Open |
+| Register with the ICO (data protection fee) and add the number to the Data Protection Policy | Most organisations processing personal data must pay the fee; buyers check it | Open |
+| Arrange employers' liability insurance if Whizzonby employs anyone other than an owner-director | Legal requirement in the UK (Employers' Liability (Compulsory Insurance) Act 1969), with limited exemptions | Open |
+| Consider professional indemnity and public liability insurance | Commonly required by buyers and primes | Open |
+| Review and approve the 13 policy drafts and the two capability documents | Nothing is published until approved | Open |

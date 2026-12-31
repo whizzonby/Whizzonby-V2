@@ -60,6 +60,13 @@ return [
     | Sprint 4: procurement centre. Retention periods are PROPOSED defaults for owner and legal
     | review (docs/business/PROCUREMENT_OWNER_ACTIONS.md); no statutory period is implied.
     */
+    // Company policy documents (procurement:policy-documents): who owns and approves them.
+    'policies' => [
+        'ceo' => env('POLICY_CEO', 'Jame Udo Watson, Chief Executive Officer'),
+        'cto' => env('POLICY_CTO', 'Leonard Makafui Senahey, Chief Technology Officer'),
+        'approver' => env('POLICY_APPROVER', 'Chief Executive Officer'),
+    ],
+
     'procurement' => [
         // Reminder windows before each deadline. Keys: <n>d (days) or <n>h (hours).
         'reminder_offsets' => array_values(array_filter(explode(',', (string) env('PROCUREMENT_REMINDER_OFFSETS', '30d,14d,7d,3d,24h')))),
@@ -105,7 +112,7 @@ return [
         // Mailers for the two streams. In development both use the default (log) mailer.
         'transactional_mailer' => env('MAIL_TRANSACTIONAL_MAILER'),
         'marketing_mailer' => env('MAIL_MARKETING_MAILER'),
-        'from_address' => env('MAIL_MARKETING_FROM_ADDRESS', env('MAIL_FROM_ADDRESS', 'no-reply@example.test')),
+        'from_address' => env('MAIL_MARKETING_FROM_ADDRESS', env('MAIL_FROM_ADDRESS', 'hello@whizzonby.com')),
         // Real campaign sending is off unless explicitly enabled for an environment with verified SES.
         'sending_enabled' => (bool) env('MARKETING_SENDING_ENABLED', false),
         // Comma-separated internal addresses allowed to receive test sends.

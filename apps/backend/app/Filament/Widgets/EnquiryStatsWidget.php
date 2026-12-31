@@ -2,11 +2,13 @@
 
 namespace App\Filament\Widgets;
 
+use App\Filament\Support\IndicatorStat;
+use App\Filament\Support\Trend;
 use App\Modules\Enquiries\EnquiryStatus;
 use App\Modules\Enquiries\Models\Enquiry;
 use App\Modules\Identity\Permission;
+use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
-use Filament\Widgets\StatsOverviewWidget\Stat;
 
 /** Real enquiry counts only. Spam is excluded and shown separately. */
 class EnquiryStatsWidget extends StatsOverviewWidget
@@ -23,15 +25,15 @@ class EnquiryStatsWidget extends StatsOverviewWidget
     protected function getStats(): array
     {
         $counts = Enquiry::query()->selectRaw('status, count(*) as c')->groupBy('status')->pluck('c', 'status');
-        $last30 = Enquiry::query()->where('status', '!=', EnquiryStatus::Spam)->where('created_at', '>=', now()->subDays(30))->count();
+        $new = (int) ($counts[EnquiryStatus::New->value] ?? 0);
+        $trend = Trend::count(Enquiry::query()->where('status', '!=', EnquiryStatus::Spam)->toBase(), 'created_at', now()->subDays(29)->startOfDay(), now()->endOfDay());
 
         return [
-            Stat::make('New', (int) ($counts[EnquiryStatus::New->value] ?? 0))
-                ->description('Awaiting first review')->color('info'),
-            Stat::make('Under review', (int) ($counts[EnquiryStatus::UnderReview->value] ?? 0))
-                ->description('Being handled')->color('warning'),
-            Stat::make('Last 30 days', $last30)
-                ->description(((int) ($counts[EnquiryStatus::Spam->value] ?? 0)).' marked as spam in total'),
+            IndicatorStat::make('New', $new)->icon(Heroicon::OutlinedEnvelope)
+                ->description('Awaiting first review')->attention($new > 0),
+            IndicatorStat::make('Under review', (int) ($counts[EnquiryStatus::UnderReview->value] ?? 0))->icon(Heroicon::OutlinedEye)
+                ->description('Being handled'),
+            IndicatorStat::make('Received', $trend->current)->icon(Heroicon::OutlinedInboxArrowDown)->badge('30 days', 'gray')->trend($trend),
         ];
     }
 }
