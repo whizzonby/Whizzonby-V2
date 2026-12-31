@@ -1,22 +1,29 @@
 #!/usr/bin/env bash
-# Whizzonby production setup, step 1 (non-destructive). Run on the server as ubuntu:
-#   MAIL_FROM=<sender address> bash /tmp/server-setup.sh
+# Whizzonby production setup, step 1 (non-destructive). Run on the server as ubuntu, after
+# cloning the repository to /var/www/whizzonby and uploading the website bundle to /tmp:
+#   MAIL_FROM=<sender address> bash /var/www/whizzonby/release/server-setup.sh
 # Leaves the current whizzonby.com (/var/www/sports) untouched. Safe to re-run: existing
 # .env, database and secrets are kept.
 set -euo pipefail
 
-: "${MAIL_FROM:?Set MAIL_FROM to the address emails are sent from, e.g. MAIL_FROM=you@yourdomain bash /tmp/server-setup.sh}"
+: "${MAIL_FROM:?Set MAIL_FROM to the address emails are sent from, e.g. MAIL_FROM=you@yourdomain bash /var/www/whizzonby/release/server-setup.sh}"
 APP=/var/www/whizzonby
 BACKEND=$APP/apps/backend
-WEB=$APP/apps/web
+WEB=$APP/web-dist   # pre-built Next.js bundle (not in git); apps/web holds the source
+REPO=https://github.com/whizzonby/Whizzonby-V2.git
 DB_NAME=whizzonby
 DB_USER=whizzonby
 
-echo "== 1. Unpack release into $APP"
-mkdir -p "$APP"
-tar -xzf /tmp/whizzonby-backend.tar.gz -C "$APP"
-mkdir -p "$WEB"
-tar -xzf /tmp/whizzonby-web.tar.gz -C "$WEB"
+echo "== 1. Code from GitHub, website bundle from /tmp"
+if [ -d "$APP/.git" ]; then
+  git -C "$APP" pull --ff-only
+else
+  git clone "$REPO" "$APP"
+fi
+[ -f /tmp/whizzonby-web.tar.gz ] || { echo "Upload whizzonby-web.tar.gz to /tmp first"; exit 1; }
+rm -rf "$WEB.new" && mkdir -p "$WEB.new"
+tar -xzf /tmp/whizzonby-web.tar.gz -C "$WEB.new"
+rm -rf "$WEB.old"; [ -d "$WEB" ] && mv "$WEB" "$WEB.old"; mv "$WEB.new" "$WEB"
 
 echo "== 2. PostgreSQL database (own login, separate from the other apps)"
 if ! sudo -u postgres psql -tAc "select 1 from pg_roles where rolname='$DB_USER'" | grep -q 1; then
@@ -149,7 +156,7 @@ EOF
 chmod 600 "$APP/ecosystem.config.cjs"
 
 echo "== 9. Internal-only Laravel endpoint for the website (127.0.0.1:8300)"
-sudo cp /tmp/whizzonby-internal.conf /etc/apache2/sites-available/whizzonby-internal.conf
+sudo cp "$APP/release/whizzonby-internal.conf" /etc/apache2/sites-available/whizzonby-internal.conf
 sudo a2ensite -q whizzonby-internal
 sudo apachectl configtest
 sudo systemctl reload apache2

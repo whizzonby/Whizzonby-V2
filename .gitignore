@@ -25,3 +25,6 @@ release/web/
 release/web.tar
 output
 stats-light.png
+web-dist/
+web-dist.new/
+web-dist.old/
