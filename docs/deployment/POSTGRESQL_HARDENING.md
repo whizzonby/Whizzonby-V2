@@ -1,5 +1,8 @@
 # Local PostgreSQL Hardening Procedure (owner action)
 
+> **Sprint 5 re-inspection (31 Dec 2026, read-only):** the hardening has been applied by the owner. `pg_hba.conf` now uses `scram-sha-256` for every local, IPv4-loopback, IPv6-loopback and replication entry (no `trust`), and `listen_addresses = 'localhost'`. The platform connects with its own `whizzonby` role and password. No settings were changed by the development work. Remaining owner actions: (1) confirm the other applications on this server (`fraud_db`, `hrms`, `queue_db` …) still connect; (2) keep `trust` out of any future edits; (3) production uses a managed or dedicated PostgreSQL with TLS, least-privilege roles and no superuser for the application (see "Production" below). Local `trust` is never acceptable for production. Creating extensions such as `pg_trgm` on this shared server also needs owner approval.
+
+
 **Status: prepared, NOT applied.** Sprint 3 §3.2. Changing machine-wide PostgreSQL settings needs your authorisation and administrator rights, and could interrupt other applications on this machine. Nothing below has been run.
 
 ## Current state (read-only inspection, 16 Dec 2026)

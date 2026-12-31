@@ -6,6 +6,7 @@ use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Projects\Pages\ListProjects;
 use App\Filament\Resources\Projects\RelationManagers\EvidenceRelationManager;
 use App\Modules\Audit\Models\AuditLog;
+use App\Modules\Content\Jobs\RevalidateFrontend;
 use App\Modules\Content\MediaUploader;
 use App\Modules\Content\SvgSanitizer;
 use App\Modules\Identity\Role;
@@ -21,6 +22,7 @@ use Filament\Facades\Filament;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 
@@ -181,11 +183,34 @@ describe('cache invalidation', function () {
         config(['whizzonby.frontend_revalidate.url' => 'http://frontend.test', 'whizzonby.frontend_revalidate.secret' => 's3cret']);
         Http::fake(['frontend.test/*' => Http::response('down', 503)]);
 
+        Queue::fake();
         $project = portfolioProject(publish: true);
         expect($project->refresh()->publication_status)->toBe(PublicationStatus::Published);
+        // Sent once, at the end of the request (tests flush explicitly).
+        Http::assertNothingSent();
+        RevalidateFrontend::flush();
         Http::assertSent(fn ($request) => $request->url() === 'http://frontend.test/api/revalidate'
             && $request->header('X-Revalidate-Secret') === ['s3cret']
             && in_array('site-content', $request['tags'], true));
+        Http::assertSentCount(1);
+        // The frontend was down: a retry is queued, and the save still succeeded.
+        Queue::assertPushed(RevalidateFrontend::class, fn (RevalidateFrontend $job) => in_array('site-content', $job->tags, true));
+    });
+
+    it('revalidates immediately on withdrawal, without needing a queue worker (Sprint 5 §3.2)', function () {
+        config(['whizzonby.frontend_revalidate.url' => 'http://frontend.test', 'whizzonby.frontend_revalidate.secret' => 's3cret']);
+        $project = portfolioProject(publish: true);
+        RevalidateFrontend::flush();
+        Queue::fake();
+        Http::fake(['frontend.test/*' => Http::response(['revalidated' => ['site-content']])]);
+
+        app(PublicationWorkflow::class)->unpublish($project->refresh(), admin(), 'Withdrawn');
+        RevalidateFrontend::flush();
+
+        Http::assertSent(fn ($request) => in_array('site-content', $request['tags'], true));
+        Queue::assertNothingPushed();
+        // The public API stops serving it straight away too.
+        $this->getJson("/api/v1/projects/{$project->slug}")->assertNotFound();
     });
 });
 

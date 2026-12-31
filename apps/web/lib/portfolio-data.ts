@@ -53,8 +53,11 @@ export async function getProjects(filters: ProjectFilters = {}, perPage = 12): P
     const res = await apiGetWithMeta<ProjectSummary[], { pagination: Pagination; facets: ProjectFacets }>(`/projects${query({ ...filters, per_page: perPage })}`)
     return { projects: res.data, pagination: res.meta.pagination, facets: res.meta.facets ?? EMPTY_FACETS }
   } catch (e) {
-    if (!(e instanceof ApiError && e.status === 422)) console.warn("[portfolio] projects unavailable:", (e as Error).message)
-    return { projects: [], pagination: { total: 0, page: 1, per_page: perPage, last_page: 1 }, facets: EMPTY_FACETS }
+    // Invalid filters (422) simply match nothing. Any other failure is rethrown so an outage is never
+    // cached as "no projects" (the listing would then 404).
+    if (e instanceof ApiError && e.status === 422) return { projects: [], pagination: { total: 0, page: 1, per_page: perPage, last_page: 1 }, facets: EMPTY_FACETS }
+    console.warn("[portfolio] projects unavailable:", (e as Error).message)
+    throw e
   }
 }
 
@@ -69,12 +72,18 @@ export async function getFeaturedProjects(limit = 3): Promise<ProjectSummary[]> 
   }
 }
 
+/**
+ * One record, or null only when the API says it does not exist (404). Any other failure (timeout,
+ * 5xx, network) is rethrown: returning null would make the page call notFound() and that 404
+ * would be stored in the "use cache" entry, hiding published content (Sprint 5 §3.2).
+ */
 async function one<T>(path: `/${string}`, label: string): Promise<T | null> {
   try {
     return await apiGet<T>(path)
   } catch (e) {
-    if (!(e instanceof ApiError && e.status === 404)) console.warn(`[portfolio] ${label} unavailable:`, (e as Error).message)
-    return null
+    if (e instanceof ApiError && e.status === 404) return null
+    console.warn(`[portfolio] ${label} unavailable:`, (e as Error).message)
+    throw e
   }
 }
 

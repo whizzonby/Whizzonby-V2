@@ -17,6 +17,19 @@ The draft reflects the processing actually implemented in Sprint 2:
 - Retention: spam after `ENQUIRY_SPAM_RETENTION_DAYS` (30); closed or answered enquiries after `ENQUIRY_RETENTION_DAYS` (730) from last update (scheduled `enquiries:prune`).
 - No marketing use; no mailing list; no analytics or tracking.
 
+**Sprint 5 additions (internal CRM), which the notice must now cover:**
+- Converted enquiries become CRM records (organisation, contact, lead or opportunity). Business contacts may also be added from introductions, events, referrals, published tenders and public business sources; each contact records its **source and purpose**.
+- Interaction history (activities, tasks, records of calls, emails and meetings, emails drafted and sent from templates), proposals, quotations, contracts and commercial documents linked to people.
+- Marketing: none by default (status "unknown"); any future marketing needs recorded consent. Opt-outs are kept as a keyed hash so they survive erasure.
+- Rights: admin export and erase actions exist for contacts (erase is blocked under a legal hold).
+- Retention for CRM records: **not yet decided** (owner action, CRM_OWNER_ACTIONS.md #4).
+
+Reviewer to confirm (Sprint 5):
+- [ ] Lawful basis for B2B prospect and client records (likely 6(1)(f) legitimate interests, with an assessment), and 6(1)(b) where a contract is in preparation.
+- [ ] Notice wording for people whose details come from sources other than themselves (Art. 14), including the categories of source.
+- [ ] CRM retention periods, then add them to the notice and configuration.
+- [ ] PECR position before any electronic marketing.
+
 Reviewer to confirm:
 - [ ] Lawful bases (Art. 6(1)(b) pre-contract steps; 6(1)(f) legitimate interests) and the legitimate-interests assessment.
 - [ ] Processors named (hosting provider, email provider such as Amazon SES) and any international transfers and safeguards.

@@ -76,7 +76,14 @@ class CapabilityStatement extends Model
                 throw new LogicException('Capability statement status changes only through the capability statement workflow.');
             }
         });
-        static::saving(fn (CapabilityStatement $s) => $s->updated_by = auth()->id() ?? $s->updated_by);
+        // updated_by records who last changed the *content* (it is the "author" for four-eyes
+        // approval, Sprint 5 §3.6). Workflow bookkeeping doesn't count as authorship.
+        static::saving(function (CapabilityStatement $s) {
+            $workflowOnly = ['status', 'review_reason', 'flagged_at', 'procurement_document_id', 'submitted_by', 'updated_at'];
+            if (! $s->exists || array_diff(array_keys($s->getDirty()), $workflowOnly) !== []) {
+                $s->updated_by = auth()->id() ?? $s->updated_by;
+            }
+        });
     }
 
     /** @return BelongsTo<CapabilityStatementTemplate, $this> */

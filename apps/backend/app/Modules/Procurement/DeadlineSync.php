@@ -92,6 +92,29 @@ class DeadlineSync
             "Document expires: {$v->document->title} v{$v->version_label}", $owner, cancel: ! $live);
     }
 
+    /**
+     * Shared entry point for other modules (Sprint 5 tasks, contracts, proposals, partnerships;
+     * ADR-041). The source should implement Notifications\Remindable so the engine knows who to
+     * remind and whether it is still active.
+     *
+     * @param  ?list<string>  $offsets  per-deadline reminder windows, e.g. ['1d', '1h']
+     */
+    public function sync(Model $source, DeadlineKind $kind, ?\DateTimeInterface $due, string $tz, string $title, ?int $responsible,
+        bool $cancel = false, bool $complete = false, ?array $offsets = null): void
+    {
+        $this->put($source, $kind, $due, $tz, $title, $responsible, $cancel, $complete);
+        if ($offsets !== null) {
+            Deadline::query()->where('deadlineable_type', $source->getMorphClass())->where('deadlineable_id', $source->getKey())
+                ->where('kind', $kind)->update(['reminder_offsets' => json_encode($offsets)]);
+        }
+    }
+
+    /** Date-only commercial dates fall due at 09:00 UK time, like procurement renewals. */
+    public function dueAtNine(?CarbonInterface $date): ?Carbon
+    {
+        return $this->dateDue($date);
+    }
+
     private function dateDue(?CarbonInterface $date): ?Carbon
     {
         return $date === null ? null : Carbon::parse($date->format('Y-m-d').' 09:00', self::LOCAL_TZ)->utc();

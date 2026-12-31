@@ -49,7 +49,15 @@ test.describe("public pages", () => {
     // Draft portfolio candidates and unknown records must 404 (Sprint 3).
     for (const path of ["/services/not-a-service", "/privacy", "/does-not-exist", "/industries/not-a-sector", "/our-work/udo-wedding", "/our-work/whizziq", "/case-studies/not-real", "/products/not-real"]) {
       const res = await page.goto(path)
-      expect(res?.status(), path).toBe(404)
+      // With Cache Components the first request for a never-seen dynamic path streams the shell, so
+      // it may be a "soft 404": status 200, the not-found page and noindex (Next.js 16 docs, loading.js
+      // "Status codes"). It must never show content, and the next request must be a real 404.
+      if (res?.status() !== 404) {
+        expect(res?.status(), path).toBe(200)
+        await expect(page.getByRole("heading", { name: "Page not found" }), path).toBeVisible()
+        await expect(page.locator('meta[name="robots"][content*="noindex"]').first(), path).toBeAttached()
+        expect((await page.goto(path))?.status(), `${path} (second request)`).toBe(404)
+      }
     }
   })
 
@@ -62,9 +70,22 @@ test.describe("public pages", () => {
   test("never publishes unverified company information or fake proof", async ({ page }) => {
     await page.goto("/")
     const text = await page.locator("body").innerText()
-    expect(text).not.toMatch(/Company number|Registered office|VAT /)
+    // procurement:fixtures deliberately publishes labelled "[DEV FIXTURE]" company facts as verified.
+    // When they are loaded, the only company facts shown must be those labelled fixtures.
+    if (text.includes("[DEV FIXTURE] Whizzonby Example Ltd")) {
+      expect(text).toMatch(/Registered office: \[DEV FIXTURE\]/)
+      expect(text).not.toMatch(/VAT /)
+    } else {
+      expect(text).not.toMatch(/Company number|Registered office|VAT /)
+    }
     expect(text).not.toMatch(/award-winning|trusted by|world-leading|ISO 27001 certified|Cyber Essentials certified/i)
-    await expect(page.getByRole("contentinfo").locator("a[href^='mailto:'], a[href^='tel:']")).toHaveCount(0)
+    // Contact links appear only for verified facts (here, only the labelled fixture addresses).
+    const contacts = page.getByRole("contentinfo").locator("a[href^='mailto:'], a[href^='tel:']")
+    if (text.includes("[DEV FIXTURE] Whizzonby Example Ltd")) {
+      for (const href of await contacts.evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""))) expect(href).toMatch(/@example\.test$/)
+    } else {
+      await expect(contacts).toHaveCount(0)
+    }
   })
 
   test("is noindex outside production and sends security headers", async ({ page, request }) => {

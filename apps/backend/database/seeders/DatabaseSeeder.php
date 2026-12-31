@@ -17,6 +17,8 @@ class DatabaseSeeder extends Seeder
             NavigationMenusSeeder::class,
             // Sprint 4: templates, the readiness checklist (all Missing) and draft compliance statements.
             ProcurementSeeder::class,
+            // Sprint 5: email templates and approval policies (four-eyes off). No business records.
+            CrmSeeder::class,
         ]);
     }
 }

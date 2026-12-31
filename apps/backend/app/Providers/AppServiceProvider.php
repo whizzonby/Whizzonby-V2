@@ -7,6 +7,12 @@ use App\Http\Middleware\ResolveClientIp;
 use App\Modules\Audit\Listeners\RecordSecurityEvents;
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Audit\Policies\AuditLogPolicy;
+use App\Modules\BusinessDevelopment\CrmNotifications;
+use App\Modules\BusinessDevelopment\Models as Bd;
+use App\Modules\BusinessDevelopment\Policies as BdPolicy;
+use App\Modules\BusinessDevelopment\RecordReferences;
+use App\Modules\Commercial\Models as Com;
+use App\Modules\Commercial\Policies as ComPolicy;
 use App\Modules\Content\Jobs\RevalidateFrontend;
 use App\Modules\Content\Models\MediaAsset;
 use App\Modules\Content\Models\NavigationItem;
@@ -18,10 +24,15 @@ use App\Modules\Content\Policies\PagePolicy;
 use App\Modules\Content\Policies\ServicePolicy;
 use App\Modules\Content\PublicContent;
 use App\Modules\Content\PublicNavigation;
+use App\Modules\Enquiries\Events\EnquiryReceived;
 use App\Modules\Enquiries\Models\Enquiry;
 use App\Modules\Enquiries\Models\EnquiryNote;
 use App\Modules\Enquiries\Policies\EnquiryNotePolicy;
 use App\Modules\Enquiries\Policies\EnquiryPolicy;
+use App\Modules\Files\Scanning\ClamdScanner;
+use App\Modules\Files\Scanning\ClamscanScanner;
+use App\Modules\Files\Scanning\FileScanner;
+use App\Modules\Files\Scanning\UnavailableScanner;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Policies\RolePolicy;
 use App\Modules\Identity\Policies\UserPolicy;
@@ -64,6 +75,14 @@ class AppServiceProvider extends ServiceProvider
         // view-only resource) is a 404, never a database cast error. Registered here, before
         // Filament defines its routes.
         Route::pattern('record', '[0-9]+');
+
+        // Sprint 5: malware scanning (ADR-039). Without a configured scanner nothing is released
+        // from quarantine automatically.
+        $this->app->bind(FileScanner::class, fn () => match (config('whizzonby.files.scanner')) {
+            'clamd' => new ClamdScanner((string) config('whizzonby.files.clamd_address'), (int) config('whizzonby.files.timeout')),
+            'clamscan' => new ClamscanScanner((string) config('whizzonby.files.clamscan_binary'), max(60, (int) config('whizzonby.files.timeout'))),
+            default => new UnavailableScanner,
+        });
     }
 
     public function boot(): void
@@ -89,6 +108,16 @@ class AppServiceProvider extends ServiceProvider
 
         Event::subscribe(RecordSecurityEvents::class);
         ProcurementEvents::register();
+
+        // Sprint 5: new enquiries notify staff through the notification centre (no Enquiries → CRM dependency).
+        Event::listen(EnquiryReceived::class, fn (EnquiryReceived $e) => app(CrmNotifications::class)->enquiryReceived($e->enquiry));
+        // Commercial tables that point at organisations and contacts, so merges move them too.
+        foreach (['proposals', 'quotations', 'contracts', 'commercial_documents'] as $table) {
+            RecordReferences::register('organisation', $table, 'organisation_id');
+        }
+        foreach (['proposals', 'quotations', 'contracts'] as $table) {
+            RecordReferences::register('contact', $table, 'contact_id');
+        }
 
         // Windows-only Filament font URL bug (Sprint 4 §3.5): see PortableFont.
         if (DIRECTORY_SEPARATOR === '\\') {
@@ -129,6 +158,24 @@ class AppServiceProvider extends ServiceProvider
         }
         Gate::policy(Proc\CapabilityStatement::class, ProcPolicy\CapabilityStatementPolicy::class);
         Gate::policy(Proc\CapabilityStatementTemplate::class, ProcPolicy\CapabilityStatementPolicy::class);
+
+        // Sprint 5: CRM and commercial records (server-side, per model).
+        Gate::policy(Bd\Organisation::class, BdPolicy\OrganisationPolicy::class);
+        Gate::policy(Bd\Contact::class, BdPolicy\ContactPolicy::class);
+        Gate::policy(Bd\Lead::class, BdPolicy\LeadPolicy::class);
+        Gate::policy(Bd\CommercialOpportunity::class, BdPolicy\CommercialOpportunityPolicy::class);
+        Gate::policy(Bd\QualificationItem::class, BdPolicy\CommercialOpportunityPolicy::class);
+        Gate::policy(Bd\Activity::class, BdPolicy\ActivityPolicy::class);
+        Gate::policy(Bd\CrmTask::class, BdPolicy\CrmTaskPolicy::class);
+        Gate::policy(Bd\Communication::class, BdPolicy\CommunicationPolicy::class);
+        Gate::policy(Bd\CommunicationTemplate::class, BdPolicy\CommunicationTemplatePolicy::class);
+        Gate::policy(Bd\Partnership::class, BdPolicy\PartnershipPolicy::class);
+        Gate::policy(Com\Proposal::class, ComPolicy\ProposalPolicy::class);
+        Gate::policy(Com\Quotation::class, ComPolicy\QuotationPolicy::class);
+        Gate::policy(Com\Contract::class, ComPolicy\ContractPolicy::class);
+        Gate::policy(Com\ContractMilestone::class, ComPolicy\ContractPolicy::class);
+        Gate::policy(Com\CommercialDocument::class, ComPolicy\CommercialDocumentPolicy::class);
+        Gate::policy(Com\TaxRate::class, ComPolicy\TaxRatePolicy::class);
     }
 
     private function registerRateLimiters(): void

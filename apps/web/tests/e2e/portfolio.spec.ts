@@ -86,8 +86,10 @@ test.describe("our work", () => {
   })
 
   test("redirects a project with a case study to its canonical case study", async ({ page }) => {
-    const res = await page.goto("/our-work/dev-fixture-platform")
-    expect(res?.url()).toMatch(/\/case-studies\/dev-fixture-case-study$/)
+    // The first request for a path may stream the redirect (Cache Components); either way the
+    // browser must end up on the canonical case study.
+    await page.goto("/our-work/dev-fixture-platform")
+    await page.waitForURL(/\/case-studies\/dev-fixture-case-study$/)
   })
 })
 

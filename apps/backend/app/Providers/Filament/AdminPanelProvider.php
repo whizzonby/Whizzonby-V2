@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\LocalAvatarProvider;
 use App\Filament\Pages\Dashboard;
+use App\Http\Controllers\AdminCommercialFileController;
 use App\Http\Controllers\AdminMediaPreviewController;
 use App\Http\Controllers\AdminProcurementFileController;
 use App\Http\Middleware\EnsureAdminIsActive;
@@ -82,14 +83,18 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             ->unsavedChangesAlerts()
             ->databaseTransactions()
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('60s')
             ->navigationGroups([
                 NavigationGroup::make('Overview'),
                 NavigationGroup::make('Business Development'),
+                NavigationGroup::make('Commercial Management'),
                 NavigationGroup::make('Procurement'),
-                NavigationGroup::make('Portfolio'),
+                NavigationGroup::make('Partnerships'),
                 NavigationGroup::make('Website Management'),
-                NavigationGroup::make('Administration'),
-                NavigationGroup::make('Settings'),
+                NavigationGroup::make('Reports'),
+                NavigationGroup::make('Administration')->collapsed(),
+                NavigationGroup::make('Settings')->collapsed(),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -122,6 +127,13 @@ class AdminPanelProvider extends PanelProvider
                     ->whereNumber('statement')->name('procurement-files.statement-preview');
                 Route::get('procurement-files/evidence/{type}/{id}', [AdminProcurementFileController::class, 'evidence'])
                     ->whereIn('type', ['registration', 'credential', 'insurance'])->whereNumber('id')->name('procurement-files.evidence');
+                // Sprint 5: commercial documents and draft previews (permission-checked in the services).
+                Route::get('commercial-files/version/{uuid}', [AdminCommercialFileController::class, 'version'])
+                    ->where('uuid', '[0-9a-f\-]{36}')->name('commercial-files.version');
+                Route::get('commercial-files/proposal/{proposal}/preview', [AdminCommercialFileController::class, 'proposalPreview'])
+                    ->whereNumber('proposal')->name('commercial-files.proposal-preview');
+                Route::get('commercial-files/quotation/{quotation}/preview', [AdminCommercialFileController::class, 'quotationPreview'])
+                    ->whereNumber('quotation')->name('commercial-files.quotation-preview');
             });
     }
 }

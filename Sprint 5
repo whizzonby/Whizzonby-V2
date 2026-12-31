@@ -1,0 +1,2069 @@
+# WHIZZONBY — SPRINT 5 DEVELOPMENT SPECIFICATION
+
+## Administration, Business Development CRM and Commercial Management
+
+**Project:** Whizzonby Corporate Website & Procurement Platform  
+**Domain:** https://whizzonby.com  
+**Previous sprint:** Sprint 4 — Procurement, Supplier Resource Centre and Tender Collaboration  
+**Current sprint:** Sprint 5  
+**Development approach:** Incremental development using the established architecture.
+
+---
+
+## 1. Your Role
+
+Act as a multidisciplinary senior technology delivery team consisting of:
+
+- Principal Software Architect.
+- Senior Laravel and Filament Engineer.
+- Senior Full-Stack Engineer.
+- Enterprise CRM Architect.
+- B2B Business Development Specialist.
+- Technology Consultancy Operations Specialist.
+- Procurement Specialist.
+- Senior Enterprise UI/UX Designer.
+- Commercial Management Specialist.
+- Application Security Engineer.
+- Data Protection Engineer.
+- Quality Assurance Engineer.
+
+Your responsibility is to transform Whizzonby's existing administration platform into a unified business development and commercial operations system.
+
+The system must help Whizzonby acquire clients, manage relationships, pursue tenders, develop partnerships, prepare proposals, follow up on opportunities and convert qualified prospects into commercial engagements.
+
+Do not build a generic CRM template.
+
+Build a practical business development platform specifically designed for a technology engineering and consulting company.
+
+## 2. Review Existing Implementation
+
+Before development, review:
+
+- Original master specification.
+- SPRINT_1_REPORT.md.
+- SPRINT_2_REPORT.md.
+- SPRINT_3_REPORT.md.
+- SPRINT_4_REPORT.md.
+- PROCUREMENT_OWNER_ACTIONS.md.
+- PORTFOLIO_APPROVAL_REGISTER.md.
+- Existing source code.
+- Database architecture.
+- Architecture decisions.
+- Module boundaries.
+- Existing procurement module.
+- Existing Enquiries module.
+- Company settings and verification architecture.
+- Document management and approval workflows.
+- Notification infrastructure.
+- Security baseline.
+- Threat model.
+- Access control matrix.
+- Existing design system.
+- Automated tests.
+
+Preserve the existing architecture:
+
+- Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Customised shadcn/ui and Radix UI.
+- Laravel.
+- Filament for internal administration.
+- PostgreSQL.
+- Redis integration architecture.
+- Modular monolith.
+- Versioned REST API.
+- Private document storage.
+
+Confirm actual dependency versions from the existing lock files.
+
+Do not reinitialise the project.
+
+Do not introduce microservices, Kubernetes or a separate CRM application.
+
+## 3. Sprint 4 Remediation
+
+### 3.1 Version Control
+
+Review the uncommitted Sprint 4 implementation.
+
+Run secret scanning and inspect generated files.
+
+Ensure confidential procurement documents, private evidence, credentials and development fixture data are excluded from version control.
+
+Prepare a clean Sprint 4 baseline commit.
+
+Obtain owner approval before committing unless already authorised.
+
+Do not push to an external repository without approval.
+
+### 3.2 Portfolio Cache Timing
+
+Investigate the intermittent portfolio publication cache failure.
+
+Review:
+
+- Next.js cache invalidation.
+- Publication events.
+- Cache tags.
+- API response caching.
+- Test fixture publication.
+- Concurrent requests.
+- Withdrawn content handling.
+
+Ensure publication and withdrawal behave consistently.
+
+Add regression tests.
+
+Do not resolve the issue merely by introducing arbitrary delays or repeated test retries.
+
+### 3.3 PostgreSQL Security
+
+The PostgreSQL server is shared with unrelated applications.
+
+Preserve the existing hardening procedure.
+
+Do not make machine-wide authentication changes without explicit approval.
+
+Document the remaining owner actions.
+
+Local trust authentication must not be accepted as a production configuration.
+
+### 3.4 Docker and Redis
+
+Investigate whether Docker Desktop and WSL virtualisation are now available.
+
+If available, validate the complete Compose environment.
+
+Otherwise, continue native development and prepare a reproducible Linux validation procedure.
+
+Do not claim Redis, MinIO, Mailpit or containerised workers have been verified when they have not.
+
+### 3.5 Malware Scanning
+
+Prepare a reusable file-scanning interface.
+
+Evaluate ClamAV or another appropriate scanning solution.
+
+If a scanner is available, integrate and test it.
+
+Otherwise:
+
+- Preserve quarantine.
+- Prevent automatic release of untrusted uploads.
+- Record scanning as a production release blocker.
+- Document installation and verification procedures.
+
+Manual security review and MIME validation must not be described as malware scanning.
+
+### 3.6 Approval Separation
+
+Introduce configurable four-eyes approval policies for sensitive documents.
+
+Support separation between:
+
+- Document author.
+- Reviewer.
+- Approver.
+- Publisher.
+
+When four-eyes approval is enabled, the author must not approve their own document.
+
+Support the policy for procurement documents, capability statements and commercial proposals.
+
+For a small team where strict separation cannot yet be operationally supported, make the limitation explicit.
+
+Do not silently bypass approval controls.
+
+### 3.7 Mobile Performance
+
+Continue investigating:
+
+- JavaScript execution time.
+- Form hydration.
+- Hero image delivery.
+- Font loading.
+- Server response times.
+- Cache behaviour.
+- Unnecessary client components.
+
+Use comparable Lighthouse conditions.
+
+Do not claim performance improvements caused primarily by changes in host CPU load.
+
+### 3.8 Email Infrastructure
+
+Preserve existing queued notification architecture.
+
+Prepare SES configuration and verification documentation.
+
+Test real delivery only when approved credentials, verified senders and authorised test recipients are available.
+
+Do not send emails to real prospects during development.
+
+## 4. Sprint Objectives
+
+Deliver:
+
+1. Executive administration dashboard.
+2. Unified organisation management.
+3. Contact management.
+4. Lead management.
+5. Business development pipeline.
+6. Enquiry-to-lead conversion.
+7. Procurement and CRM integration.
+8. Sales opportunity management.
+9. Activity management.
+10. Tasks and follow-ups.
+11. Communication history.
+12. Partnership management.
+13. Proposal management.
+14. Quotation management.
+15. Commercial PDF generation.
+16. Contract register.
+17. Commercial document management.
+18. Revenue forecasting.
+19. Business development reporting.
+20. Global administration search.
+21. Internal notifications.
+22. Role-based access controls.
+23. Administration UX improvements.
+24. Security, privacy and automated testing.
+
+Prioritise practical daily workflows over feature quantity.
+
+## 5. Administration Design Principles
+
+The administration panel must feel like a mature enterprise business application.
+
+It must not feel like an unmodified Filament demonstration.
+
+Use:
+
+- Consistent typography.
+- Restrained corporate colours.
+- Clear navigation hierarchy.
+- Well-organised tables.
+- Useful filters.
+- Meaningful empty states.
+- Contextual actions.
+- Related-record navigation.
+- Clear form sections.
+- Responsive layouts.
+- Accessible status indicators.
+- Consistent date and currency formatting.
+
+Preserve Whizzonby's existing design decisions.
+
+The logo remains the only violet brand element unless the owner approves otherwise.
+
+Use the established navy, teal and neutral palette.
+
+Avoid:
+
+- Excessive dashboard widgets.
+- Fake charts.
+- Decorative gradients.
+- Unnecessary animation.
+- Repetitive cards.
+- Oversized headings.
+- Demo statistics.
+- Nonfunctional actions.
+- Placeholder menu items.
+- Synthetic customer records in normal environments.
+
+Every visible administrative action must perform its advertised function.
+
+## 6. Administration Information Architecture
+
+Organise the panel into:
+
+```text
+Executive Dashboard
+
+Business Development
+├── Overview
+├── Organisations
+├── Contacts
+├── Enquiries
+├── Leads
+├── Sales Pipeline
+├── Activities
+├── Tasks & Follow-ups
+└── Communication History
+
+Commercial Management
+├── Proposals
+├── Quotations
+├── Contracts
+└── Commercial Documents
+
+Procurement
+├── Existing Sprint 4 resources
+
+Partnerships
+├── Partner Organisations
+└── Collaboration Opportunities
+
+Website Management
+├── Pages
+├── Services
+├── Industries
+├── Portfolio
+├── Case Studies
+├── Products
+└── Media
+
+Reports
+├── Pipeline Performance
+├── Lead Sources
+├── Proposal Performance
+└── Revenue Forecasts
+
+Administration
+├── Users
+├── Roles & Permissions
+├── Company Settings
+├── Notifications
+└── Audit Logs
+```
+
+Adapt this structure to the actual existing resources.
+
+Do not duplicate resources unnecessarily.
+
+Marketing, advanced analytics and newsletter automation remain Sprint 6 responsibilities.
+
+## 7. Executive Dashboard
+
+Build a useful executive dashboard based entirely on real records.
+
+Potential metrics:
+
+- New enquiries.
+- Unassigned enquiries.
+- Qualified leads.
+- Active sales opportunities.
+- Open pipeline value.
+- Weighted pipeline value.
+- Proposals awaiting review.
+- Submitted proposals.
+- Confirmed contract value.
+- Upcoming tender deadlines.
+- Overdue follow-ups.
+- Active partnerships.
+- Pending procurement document requests.
+
+Provide date filters and relevant drill-down actions.
+
+Display appropriate empty states when no data exists.
+
+Never display fabricated growth percentages or revenue figures.
+
+Distinguish clearly between:
+
+- Estimated opportunity value.
+- Quoted value.
+- Awarded contract value.
+- Contracted revenue.
+- Invoiced revenue.
+- Cash received.
+
+The last two must not be displayed as known values without an actual verified data source.
+
+## 8. Organisation Management
+
+Create a central organisation register.
+
+Organisations may include:
+
+- Prospective clients.
+- Existing clients.
+- Government departments.
+- Local authorities.
+- NGOs.
+- Development organisations.
+- Universities.
+- Technology companies.
+- Commercial partners.
+- Prime contractors.
+- Suppliers.
+- Subcontractors.
+
+Allow an organisation to have multiple relationship types.
+
+Suggested fields:
+
+- Organisation name.
+- Legal name.
+- Trading name.
+- Organisation type.
+- Website.
+- Country.
+- Region.
+- Industry.
+- Registration number, where relevant.
+- General business email.
+- Business telephone.
+- Address.
+- Relationship status.
+- Assigned staff member.
+- Lead source.
+- Tags.
+- Internal notes.
+- Created and updated timestamps.
+
+Do not require unnecessary information.
+
+Provide:
+
+- Search.
+- Filtering.
+- Sorting.
+- Duplicate detection.
+- Related contacts.
+- Related opportunities.
+- Related procurement records.
+- Related proposals.
+- Related contracts.
+- Related activities.
+
+Support organisation archiving without destroying historical records.
+
+## 9. Contact Management
+
+Contacts must belong to an organisation where appropriate.
+
+Allow independent contacts when their organisation is unknown.
+
+Suggested fields:
+
+- First name.
+- Last name.
+- Job title.
+- Department.
+- Organisation.
+- Work email.
+- Business telephone.
+- Country.
+- Preferred communication channel.
+- Relationship role.
+- Assigned staff member.
+- Source.
+- Last contacted date.
+- Next follow-up date.
+- Communication restrictions.
+- Marketing preferences.
+- Internal notes.
+
+Potential relationship roles:
+
+- Decision maker.
+- Technical evaluator.
+- Procurement officer.
+- Project sponsor.
+- Finance contact.
+- Partnership contact.
+- General contact.
+
+Do not assume a contact has purchasing authority.
+
+Do not collect sensitive personal information unnecessarily.
+
+Record the source and purpose of contact information.
+
+## 10. Duplicate Detection and Record Merging
+
+Implement duplicate detection using:
+
+- Normalised email addresses.
+- Organisation names.
+- Website domains.
+- Registration identifiers.
+- Existing related records.
+
+Do not automatically merge records based solely on similar names.
+
+Provide a controlled merge workflow.
+
+Show the records and proposed changes before confirmation.
+
+Preserve:
+
+- Enquiries.
+- Contacts.
+- Opportunities.
+- Activities.
+- Proposals.
+- Contracts.
+- Procurement relationships.
+- Communication restrictions.
+- Audit history.
+
+Conflicting marketing preferences must default to the more restrictive setting.
+
+Require appropriate permissions for merging.
+
+Use transactions and regression tests.
+
+## 11. Lead Management
+
+Create a lightweight lead management workflow.
+
+Lead sources may include:
+
+- Website enquiry.
+- Procurement enquiry.
+- Referral.
+- Existing relationship.
+- Partnership.
+- Manual prospecting.
+- Networking event.
+- Public tender opportunity.
+- Other.
+
+Suggested fields:
+
+- Lead title.
+- Organisation.
+- Primary contact.
+- Source.
+- Source reference.
+- Relevant services.
+- Description.
+- Estimated value, optional.
+- Currency.
+- Priority.
+- Assigned staff member.
+- Qualification status.
+- Next action.
+- Next follow-up date.
+- Internal notes.
+
+Lead statuses:
+
+```text
+New
+Contacted
+Qualifying
+Qualified
+Disqualified
+Converted
+Archived
+```
+
+Do not create a lead automatically for every document request or unrelated enquiry.
+
+Support human review and conversion.
+
+## 12. Enquiry Conversion
+
+Integrate the existing Enquiries module.
+
+Allow authorised staff to:
+
+1. Review an enquiry.
+2. Search for an existing organisation.
+3. Link or create an organisation.
+4. Search for an existing contact.
+5. Link or create a contact.
+6. Create a lead or opportunity.
+7. Assign a responsible staff member.
+8. Schedule a follow-up.
+
+Preserve the original enquiry and reference number.
+
+Conversion must be transactional and idempotent.
+
+Repeated conversion attempts must not create duplicate leads.
+
+Support procurement enquiries through the same workflow.
+
+Do not create a second independent enquiry database.
+
+## 13. Sales Opportunity Management
+
+Create a commercial opportunity register.
+
+Suggested fields:
+
+- Opportunity title.
+- Organisation.
+- Primary contact.
+- Originating lead.
+- Originating enquiry.
+- Related procurement opportunity.
+- Opportunity type.
+- Relevant services.
+- Description.
+- Business requirements.
+- Estimated value.
+- Currency.
+- Expected decision date.
+- Expected close date.
+- Probability, where manually assigned.
+- Pipeline stage.
+- Assigned staff member.
+- Priority.
+- Next action.
+- Loss reason.
+- Internal notes.
+
+Support opportunity types:
+
+- Direct commercial engagement.
+- Consultancy.
+- Software development.
+- Cloud infrastructure.
+- Cybersecurity.
+- Managed services.
+- Subcontracting.
+- Partnership.
+- Procurement opportunity.
+- Other.
+
+Financial values must remain optional until known.
+
+## 14. Sales Pipeline
+
+Implement the following stages:
+
+```text
+New Opportunity
+Qualification
+Discovery
+Solution Design
+Proposal Preparation
+Proposal Submitted
+Negotiation
+Closed Won
+Closed Lost
+On Hold
+Withdrawn
+```
+
+Provide:
+
+- Table view.
+- Kanban view.
+- Stage filtering.
+- Staff filtering.
+- Service filtering.
+- Organisation filtering.
+- Date filtering.
+- Value and currency filtering.
+
+Support accessible stage transitions without requiring drag and drop.
+
+Record every stage transition.
+
+Require a reason when closing an opportunity as lost or withdrawn.
+
+Require appropriate commercial evidence before marking an opportunity as won.
+
+Do not automatically mark an opportunity as won when a proposal is sent.
+
+## 15. Procurement Integration
+
+Preserve the Sprint 4 procurement register.
+
+Link procurement opportunities to:
+
+- Organisations.
+- Contacts.
+- Originating enquiries.
+- Commercial opportunities.
+- Responsible staff.
+- Proposals.
+- Activities.
+- Follow-up tasks.
+- Commercial documents.
+
+Maintain procurement-specific requirements and status history.
+
+Avoid duplicating the same opportunity across multiple financial reports.
+
+If a procurement opportunity has a linked commercial opportunity, define which record owns the financial value and forecasting fields.
+
+Document the mapping between procurement and commercial stages.
+
+A procurement go/no-go decision must remain a distinct authorised action.
+
+Do not automatically mark tenders as submitted or awarded.
+
+## 16. Opportunity Qualification
+
+Support a configurable commercial qualification checklist.
+
+Potential criteria:
+
+- Clear business requirement.
+- Technical fit.
+- Budget availability.
+- Decision-making process.
+- Expected delivery timeline.
+- Commercial viability.
+- Available engineering capacity.
+- Required certifications.
+- Procurement eligibility.
+- Security requirements.
+- Partnership requirements.
+- Legal or contractual risks.
+
+Each criterion supports:
+
+- Met.
+- Not met.
+- Unknown.
+- Not applicable.
+- Notes.
+- Supporting evidence.
+
+Do not automatically declare an opportunity qualified based on an arbitrary numerical score.
+
+Final qualification decisions require authorised staff.
+
+## 17. Activities and Interaction History
+
+Create a unified activity timeline.
+
+Support activity types:
+
+- Phone call.
+- Email.
+- Meeting.
+- Discovery session.
+- Technical consultation.
+- Procurement clarification.
+- Proposal discussion.
+- Follow-up.
+- Internal note.
+- Partnership discussion.
+- Other.
+
+Each activity should include:
+
+- Subject.
+- Activity type.
+- Date and time.
+- Responsible staff member.
+- Related organisation.
+- Related contact.
+- Related opportunity.
+- Outcome.
+- Notes.
+- Next action.
+
+Show relevant activities on organisation, contact, lead and opportunity records.
+
+Do not automatically expose confidential notes to users without appropriate permissions.
+
+## 18. Tasks and Follow-ups
+
+Create an internal task management system.
+
+Suggested fields:
+
+- Task title.
+- Description.
+- Assigned staff member.
+- Related record.
+- Due date.
+- Due timezone.
+- Priority.
+- Status.
+- Reminder configuration.
+- Completion date.
+- Completion notes.
+
+Statuses:
+
+```text
+Pending
+In Progress
+Completed
+Cancelled
+```
+
+Overdue is a calculated state.
+
+Provide:
+
+- My tasks.
+- All authorised tasks.
+- Overdue tasks.
+- Tasks due today.
+- Upcoming tasks.
+- Calendar view.
+- List view.
+
+Reuse existing deadline and reminder infrastructure where practical.
+
+Prevent duplicate notifications.
+
+Do not introduce an unrelated project management platform.
+
+## 19. Communication History
+
+Support recording business communications.
+
+Allow authorised staff to:
+
+- Record incoming emails manually.
+- Record outgoing emails manually.
+- Record phone conversations.
+- Record meeting summaries.
+- Attach approved commercial documents.
+- Link communications to contacts and opportunities.
+
+Distinguish:
+
+- Draft communication.
+- Recorded communication.
+- Queued communication.
+- Sent communication.
+- Failed delivery.
+
+Do not describe a locally logged email as delivered.
+
+Do not implement unrestricted mailbox synchronisation in this sprint.
+
+Prepare an integration boundary for future Gmail or Microsoft 365 connectivity.
+
+## 20. Email Templates
+
+Create reusable internal business development email templates.
+
+Initial draft templates:
+
+- Enquiry acknowledgement.
+- Introduction to Whizzonby.
+- Discovery meeting invitation.
+- Follow-up after discovery.
+- Proposal submission.
+- Proposal follow-up.
+- Partnership introduction.
+- Tender collaboration introduction.
+- Request for additional information.
+- Opportunity closure acknowledgement.
+
+Templates must be editable.
+
+Use approved company information.
+
+Support controlled placeholders.
+
+Escape user-provided values.
+
+Never invent client relationships, certifications or previous contracts.
+
+Require human review before external sending.
+
+Do not implement bulk cold-email campaigns during Sprint 5.
+
+## 21. Partnership Management
+
+Support strategic partner relationships through the organisation register.
+
+Potential partnership types:
+
+- Technology partner.
+- Prime contractor.
+- Subcontractor.
+- Delivery partner.
+- Referral partner.
+- Consortium participant.
+- Research partner.
+- Implementation partner.
+
+Track:
+
+- Partnership status.
+- Relationship owner.
+- Relevant services.
+- Geographic markets.
+- Potential collaboration areas.
+- Related opportunities.
+- Agreements.
+- Review dates.
+- Activities.
+- Internal notes.
+
+Statuses:
+
+```text
+Identified
+Contacted
+Under Discussion
+Due Diligence
+Agreement Pending
+Active
+Inactive
+Declined
+```
+
+An active partnership must be based on appropriate approval and evidence.
+
+Do not publish partner logos automatically.
+
+## 22. Proposal Management
+
+Create a professional proposal management module.
+
+Suggested fields:
+
+- Proposal reference.
+- Proposal title.
+- Organisation.
+- Primary contact.
+- Related opportunity.
+- Proposal type.
+- Executive summary.
+- Client requirements.
+- Proposed solution.
+- Scope of work.
+- Deliverables.
+- Delivery methodology.
+- Estimated timeline.
+- Project assumptions.
+- Client responsibilities.
+- Exclusions.
+- Commercial terms.
+- Pricing.
+- Currency.
+- Validity date.
+- Responsible staff member.
+- Approval status.
+- Submission date.
+- Version.
+
+Support proposal types:
+
+- Software development.
+- Technical consultancy.
+- Cloud and DevOps.
+- Cybersecurity.
+- AI and data.
+- Digital transformation.
+- Managed services.
+- Procurement response.
+- Partnership proposal.
+- Custom proposal.
+
+Use editable content structures rather than a single unstructured text field.
+
+## 23. Proposal Lifecycle
+
+Implement:
+
+```text
+Draft
+In Review
+Returned for Revision
+Approved
+Submitted
+Under Negotiation
+Accepted
+Rejected
+Expired
+Withdrawn
+```
+
+Requirements:
+
+- Version history.
+- Approval history.
+- Change summaries.
+- Immutable approved versions.
+- Submission evidence.
+- Acceptance evidence.
+- Withdrawal controls.
+- Audit records.
+
+A material change must create a new version and require fresh approval.
+
+Do not overwrite a submitted proposal.
+
+Do not automatically create a binding contract from proposal acceptance.
+
+## 24. Proposal Document Generator
+
+Reuse the existing secure Dompdf architecture where practical.
+
+Generate professional A4 proposal PDFs.
+
+Potential sections:
+
+1. Branded title and proposal reference.
+2. Recipient organisation.
+3. Executive summary.
+4. Understanding of requirements.
+5. Proposed technical solution.
+6. Scope of work.
+7. Deliverables.
+8. Delivery approach.
+9. Timeline and milestones.
+10. Commercial proposal.
+11. Assumptions and exclusions.
+12. Relevant approved engineering experience.
+13. Security and quality approach.
+14. Terms and validity.
+15. Next steps.
+16. Verified company contact information.
+
+Only use approved project experience and verified company information.
+
+Do not invent client requirements.
+
+Draft documents must carry a visible watermark.
+
+Prevent external release when essential company or proposal information is missing.
+
+## 25. Proposal Visual Design
+
+The generated proposal must resemble a professional technology consultancy document.
+
+Use:
+
+- Existing Whizzonby logo.
+- Navy and teal brand palette.
+- Restrained typography.
+- Clear hierarchy.
+- Readable tables.
+- Consistent headers and footers.
+- Page numbering.
+- Generous whitespace.
+- Selectable text.
+- Embedded licensed fonts.
+
+Avoid:
+
+- Generic AI-generated graphics.
+- Excessive cover pages.
+- Decorative gradients.
+- Dense tables.
+- Unnecessary blank pages.
+- Fake testimonials.
+- Unverified certifications.
+
+Improve pagination issues identified in Sprint 4 capability statements.
+
+Provide accessible HTML previews where appropriate.
+
+Do not claim PDF/UA compliance without validation.
+
+## 26. Quotation Management
+
+Create a quotation module for commercial pricing.
+
+Support:
+
+- Quotation reference.
+- Organisation.
+- Contact.
+- Related opportunity.
+- Related proposal.
+- Issue date.
+- Validity date.
+- Currency.
+- Line items.
+- Quantity.
+- Unit price.
+- Discount.
+- Applicable tax.
+- Subtotal.
+- Total.
+- Payment terms.
+- Notes.
+- Approval status.
+- Version.
+
+Support pricing models:
+
+- Fixed project price.
+- Hourly rate.
+- Daily rate.
+- Monthly retainer.
+- Milestone-based pricing.
+- Recurring service charge.
+
+Do not implement payment processing.
+
+Do not automatically assume UK VAT registration.
+
+Tax rates and applicability must be explicitly configured and approved.
+
+## 27. Financial Calculation Rules
+
+Use decimal-safe arithmetic.
+
+Never use floating-point calculations for financial totals.
+
+Define:
+
+- Currency precision.
+- Rounding rules.
+- Discount calculation.
+- Tax calculation.
+- Line-item totals.
+- Quotation totals.
+
+Validate currency consistency.
+
+Prevent negative quantities and invalid tax values unless an explicitly supported adjustment workflow exists.
+
+Test edge cases.
+
+Never aggregate GBP, USD, EUR and other currencies into one total without an approved conversion method.
+
+Display separate currency totals by default.
+
+## 28. Contract Register
+
+Create an internal contract register.
+
+This is not an electronic signature or legal contract drafting platform.
+
+Support:
+
+- Contract reference.
+- Contract title.
+- Organisation.
+- Primary contact.
+- Related opportunity.
+- Related proposal.
+- Related quotation.
+- Contract type.
+- Agreed value.
+- Currency.
+- Start date.
+- End date.
+- Renewal date.
+- Notice period.
+- Responsible staff member.
+- Contract status.
+- Signed contract document.
+- Supporting commercial documents.
+- Internal notes.
+
+Statuses:
+
+```text
+Draft
+Awaiting Signature
+Executed
+Active
+Completed
+Expired
+Terminated
+Archived
+```
+
+Recording an executed contract requires authorised confirmation and supporting evidence.
+
+Do not generate signatures or automatically sign agreements.
+
+## 29. Contract Deadlines
+
+Support reminders for:
+
+- Contract start dates.
+- Renewal dates.
+- Expiry dates.
+- Notice deadlines.
+- Commercial review dates.
+- Relevant milestone dates.
+
+Reuse the existing reminder infrastructure.
+
+Do not automatically renew, terminate or amend contracts.
+
+## 30. Commercial Document Management
+
+Reuse the existing private document architecture.
+
+Support:
+
+- Proposals.
+- Quotations.
+- Signed contracts.
+- Statements of work.
+- Non-disclosure agreements.
+- Meeting documents.
+- Commercial correspondence.
+- Partnership agreements.
+
+Apply:
+
+- Private storage.
+- File validation.
+- Quarantine.
+- Malware scanning when available.
+- Access control.
+- Version history.
+- Audit records.
+- Retention rules.
+- Controlled download.
+
+Commercial documents must never appear automatically in the public procurement library.
+
+Do not duplicate the storage and security implementation unnecessarily.
+
+## 31. Revenue Forecasting
+
+Build a lightweight opportunity forecasting system.
+
+Display:
+
+- Open opportunity value.
+- Qualified opportunity value.
+- Submitted proposal value.
+- Negotiation-stage value.
+- Weighted pipeline value.
+- Confirmed contract value.
+- Expected closing periods.
+
+Weighted pipeline value:
+
+```text
+Estimated opportunity value × assigned probability
+```
+
+Clearly label weighted values as forecasts.
+
+Probabilities are assumptions, not statistically validated predictions.
+
+Do not automatically assign misleading confidence scores.
+
+Exclude closed-lost, withdrawn and archived opportunities from open pipeline totals.
+
+Prevent double-counting linked procurement and commercial opportunities.
+
+Report each currency separately.
+
+## 32. Business Development Reporting
+
+Create practical reports for:
+
+- Lead sources.
+- Lead conversion.
+- Opportunity stage distribution.
+- Opportunity ageing.
+- Sales pipeline value.
+- Weighted pipeline value.
+- Proposal acceptance.
+- Won and lost opportunities.
+- Follow-up completion.
+- Procurement opportunities.
+- Partnership development.
+
+Define every metric.
+
+Document denominators for conversion rates.
+
+Distinguish zero from unavailable data.
+
+Allow appropriate date and staff filters.
+
+Use real records only.
+
+Support permission-controlled CSV export.
+
+Prevent spreadsheet formula injection in exported text values.
+
+## 33. Global Administration Search
+
+Improve global search across authorised records.
+
+Include:
+
+- Organisations.
+- Contacts.
+- Enquiries.
+- Leads.
+- Opportunities.
+- Procurement opportunities.
+- Proposals.
+- Quotations.
+- Contracts.
+- Tasks.
+- Published content.
+
+Respect role-based permissions and record-level access.
+
+Do not expose confidential search results, snippets or private documents to unauthorised staff.
+
+Use indexed PostgreSQL search where appropriate.
+
+Do not introduce Elasticsearch or a separate paid search service without justification.
+
+## 34. Internal Notifications
+
+Create an internal notification centre.
+
+Potential notifications:
+
+- New enquiry.
+- Lead assignment.
+- Opportunity assignment.
+- Upcoming follow-up.
+- Overdue task.
+- Proposal awaiting review.
+- Proposal approval.
+- Proposal expiry.
+- Upcoming tender deadline.
+- Contract renewal.
+- Contract expiry.
+- Document approval request.
+
+Support:
+
+- Read and unread status.
+- Related-record navigation.
+- Notification preferences.
+- Deduplication.
+- Appropriate retention.
+
+Reuse existing Laravel notification infrastructure.
+
+Do not send excessive notifications for routine changes.
+
+## 35. Roles and Permissions
+
+Extend the existing RBAC system.
+
+Potential permission groups:
+
+```text
+crm.organisations.*
+crm.contacts.*
+crm.leads.*
+crm.opportunities.*
+crm.activities.*
+crm.tasks.*
+crm.communications.*
+commercial.proposals.*
+commercial.quotations.*
+commercial.contracts.*
+commercial.documents.*
+partnerships.*
+reports.*
+```
+
+Use explicit individual permissions in the implementation.
+
+Do not grant broad wildcard access indiscriminately.
+
+Distinguish:
+
+- Viewing.
+- Creating.
+- Editing.
+- Assigning.
+- Reviewing.
+- Approving.
+- Exporting.
+- Archiving.
+- Accessing confidential documents.
+
+Ensure procurement managers receive appropriate procurement and related CRM permissions.
+
+Ensure content managers cannot access commercial financial records by default.
+
+Enforce permissions server-side.
+
+Update the access control matrix.
+
+## 36. Database Architecture
+
+Introduce maintainable relational structures.
+
+Potential tables:
+
+```text
+organisations
+organisation_relationship_types
+contacts
+leads
+lead_status_history
+commercial_opportunities
+opportunity_stage_history
+opportunity_qualification_items
+activities
+tasks
+communications
+communication_templates
+partnerships
+proposals
+proposal_versions
+proposal_approvals
+quotations
+quotation_versions
+quotation_items
+contracts
+contract_deadlines
+commercial_documents
+```
+
+These are suggestions, not mandatory table names.
+
+Reuse existing models and services where appropriate.
+
+Requirements:
+
+- Foreign keys.
+- Indexed search fields.
+- Indexed statuses.
+- Unique references.
+- Decimal financial values.
+- Explicit deletion policies.
+- Transactional conversions.
+- Immutable approved versions.
+- Historical record preservation.
+- Appropriate retention.
+- Auditability.
+
+Document the final ER diagram and cross-module relationships.
+
+Do not create speculative tables for future features.
+
+## 37. Module Boundaries
+
+Consider the following logical modules:
+
+```text
+BusinessDevelopment
+Commercial
+Partnerships
+Procurement
+Enquiries
+Identity
+Settings
+Content
+Audit
+```
+
+Keep responsibilities clear.
+
+Use explicit service interfaces or read models for cross-module operations.
+
+Avoid circular dependencies.
+
+Do not restructure the entire existing application merely to introduce the CRM.
+
+Record important architecture decisions.
+
+## 38. API Requirements
+
+The CRM is an internal administration system.
+
+Do not expose CRM records through public APIs.
+
+Use authenticated internal endpoints only where necessary.
+
+Filament resources may use existing Laravel application services directly.
+
+Preserve the existing public API boundaries.
+
+Ensure no CRM data appears in:
+
+- Public search.
+- Public navigation.
+- Public structured data.
+- Public sitemap.
+- Public page caches.
+- Open Graph metadata.
+- Public procurement responses.
+
+Update OpenAPI documentation where relevant.
+
+## 39. Privacy and Data Protection
+
+Record the source and business purpose of contact information.
+
+Support:
+
+- Communication restrictions.
+- Marketing opt-out.
+- Suppression records.
+- Data correction.
+- Appropriate access requests.
+- Retention review.
+- Erasure where applicable.
+- Legal holds.
+- Audit records.
+
+Do not assume every business contact has consented to marketing.
+
+Distinguish enquiry responses, existing business communications and direct marketing.
+
+Preserve suppression information where necessary to avoid contacting opted-out individuals again.
+
+Prepare draft retention rules for owner and legal review.
+
+Do not invent statutory retention periods.
+
+Update the draft privacy notice to reflect CRM processing.
+
+## 40. Security Requirements
+
+Preserve existing security controls.
+
+Add or verify:
+
+- CRM record authorisation.
+- Commercial document access control.
+- Financial field permissions.
+- Mass-assignment protection.
+- IDOR prevention.
+- CSRF protection.
+- XSS prevention.
+- SQL injection prevention.
+- Secure PDF generation.
+- File quarantine.
+- Malware handling.
+- CSV formula injection protection.
+- Audit logging.
+- Secure search.
+- Export permissions.
+- Data retention.
+- Session security.
+- Mandatory MFA for administration.
+
+Audit sensitive actions, including:
+
+- Lead conversion.
+- Record merging.
+- Financial value changes.
+- Opportunity closure.
+- Proposal approval.
+- Quotation approval.
+- Contract execution.
+- Document access.
+- Record exports.
+
+Do not log confidential document contents or unnecessary personal information.
+
+## 41. Administration Performance
+
+Optimise:
+
+- Dashboard queries.
+- Table pagination.
+- Relationship loading.
+- Global search.
+- Activity timelines.
+- Pipeline calculations.
+- Report aggregation.
+- PDF generation.
+
+Avoid N+1 queries.
+
+Use background jobs for expensive document generation and large authorised exports where appropriate.
+
+Create labelled development-only datasets for performance testing.
+
+Measure performance with representative data volumes.
+
+Do not insert synthetic business records into production.
+
+Document the test environment and actual results.
+
+## 42. Administration Accessibility
+
+Ensure:
+
+- Keyboard-accessible navigation.
+- Accessible forms.
+- Clear field labels.
+- Visible focus indicators.
+- Meaningful validation errors.
+- Accessible tables.
+- Responsive layouts.
+- Status indicators that do not rely solely on colour.
+- Accessible alternatives to Kanban drag and drop.
+- Appropriate dialog focus management.
+
+Continue targeting WCAG 2.2 AA.
+
+Run automated accessibility checks and manual keyboard tests.
+
+Complete screen-reader testing where available.
+
+Do not claim full conformance from automated tests alone.
+
+## 43. Automated Testing
+
+Preserve all existing tests.
+
+Add backend tests for:
+
+- Organisation creation and archiving.
+- Contact management.
+- Duplicate detection.
+- Transactional record merging.
+- Enquiry conversion.
+- Conversion idempotency.
+- Lead qualification.
+- Opportunity stage transitions.
+- Opportunity closure.
+- Procurement integration.
+- Double-counting prevention.
+- Activity management.
+- Task assignment.
+- Reminder idempotency.
+- Communication restrictions.
+- Partnership management.
+- Proposal generation.
+- Proposal versioning.
+- Proposal approvals.
+- Four-eyes approval.
+- Quotation calculations.
+- Currency precision.
+- Tax and discount calculations.
+- Contract execution controls.
+- Contract reminders.
+- Financial reporting.
+- Forecast calculations.
+- Export security.
+- Global search authorisation.
+- Document access control.
+- Data retention.
+- Audit logging.
+
+Add browser tests for:
+
+- Administration dashboard.
+- Organisation detail.
+- Contact creation.
+- Enquiry conversion.
+- Lead qualification.
+- Sales pipeline.
+- Opportunity detail.
+- Activity timeline.
+- Task management.
+- Proposal creation.
+- Proposal approval.
+- Quotation generation.
+- Contract registration.
+- Reports.
+- Role-based navigation.
+- Empty states.
+- Keyboard accessibility.
+
+Run:
+
+- Pest.
+- Larastan.
+- Pint.
+- Vitest.
+- TypeScript checks.
+- ESLint.
+- Playwright.
+- Axe.
+- Production builds.
+- Composer audit.
+- Production dependency vulnerability checks.
+- Secret scanning.
+
+Do not disable failing tests.
+
+Investigate intermittent failures.
+
+## 44. End-to-End Business Workflow
+
+Demonstrate the complete workflow using labelled development fixtures:
+
+```text
+Website enquiry
+    ↓
+Enquiry review
+    ↓
+Organisation and contact creation
+    ↓
+Lead qualification
+    ↓
+Commercial opportunity
+    ↓
+Discovery activity
+    ↓
+Follow-up task
+    ↓
+Proposal preparation
+    ↓
+Proposal approval
+    ↓
+Quotation generation
+    ↓
+Proposal submission recorded
+    ↓
+Negotiation
+    ↓
+Contract execution recorded
+    ↓
+Closed-won opportunity
+    ↓
+Updated executive dashboard
+```
+
+Also demonstrate a procurement workflow:
+
+```text
+Procurement enquiry or manually identified tender
+    ↓
+Organisation and contact association
+    ↓
+Tender qualification
+    ↓
+Go/no-go decision
+    ↓
+Linked commercial opportunity
+    ↓
+Proposal preparation
+    ↓
+Tender submission recorded
+    ↓
+Award or unsuccessful outcome recorded
+```
+
+No real proposal, tender or email may be submitted during testing without authorisation.
+
+## 45. Development Fixtures
+
+Use clearly labelled development-only records for visual and functional testing.
+
+Provide fixture scenarios for:
+
+- New website enquiry.
+- Qualified software development lead.
+- Cloud infrastructure opportunity.
+- Procurement opportunity.
+- Partnership discussion.
+- Draft proposal.
+- Approved proposal.
+- Quotation.
+- Executed contract.
+- Overdue follow-up.
+
+Do not use real organisations as fictional customers.
+
+Do not use fabricated customer records in normal application environments.
+
+Ensure fixture removal procedures are documented and tested.
+
+## 46. PDF Quality Assurance
+
+Generate sample documents for:
+
+- Software engineering proposal.
+- Cloud infrastructure proposal.
+- Consultancy proposal.
+- Procurement-related commercial proposal.
+- Fixed-price quotation.
+- Retainer quotation.
+
+Verify:
+
+- A4 dimensions.
+- Selectable text.
+- Embedded fonts.
+- Correct page numbering.
+- No clipped text.
+- No overlapping elements.
+- Correct financial calculations.
+- Appropriate draft watermarks.
+- Consistent branding.
+- Correct version information.
+- No private data leakage.
+- No unexpected blank pages.
+
+Render every sample PDF into page images for visual inspection.
+
+Do not mark document generation complete merely because a PDF file exists.
+
+## 47. Business Preparation Documents
+
+Create:
+
+```text
+docs/business/BUSINESS_DEVELOPMENT_PLAYBOOK.md
+docs/business/CRM_OPERATING_GUIDE.md
+docs/business/LEAD_QUALIFICATION_GUIDE.md
+docs/business/PROPOSAL_PREPARATION_GUIDE.md
+docs/business/COMMERCIAL_APPROVAL_MATRIX.md
+docs/business/PARTNERSHIP_DEVELOPMENT_GUIDE.md
+docs/business/CRM_OWNER_ACTIONS.md
+```
+
+The business development playbook should explain practical workflows for:
+
+- Responding to inbound enquiries.
+- Identifying prospective organisations.
+- Qualifying opportunities.
+- Scheduling discovery discussions.
+- Preparing proposals.
+- Following up.
+- Pursuing procurement opportunities.
+- Developing subcontracting relationships.
+- Recording commercial outcomes.
+
+Do not invent existing customers, commercial results or approved company policies.
+
+## 48. Sprint Boundaries
+
+Do not implement:
+
+- Full accounting software.
+- Invoicing and payment processing.
+- Payroll.
+- Employee management.
+- Full project management.
+- Customer support ticketing.
+- Customer-facing accounts.
+- Electronic signatures.
+- Automated tender submissions.
+- Automated external prospect scraping.
+- Automated cold-email campaigns.
+- AI sales agents.
+- Full mailbox synchronisation.
+- Advanced marketing automation.
+- Production deployment.
+
+Maintain the roadmap:
+
+- Sprint 6: Marketing, Insights, Analytics and SEO.
+- Sprint 7: Security, Accessibility and Quality Assurance.
+- Sprint 8: Production Deployment and Launch.
+
+Do not expand the sprint into an ERP system.
+
+## 49. Acceptance Criteria
+
+Sprint 5 is complete when:
+
+- Existing public website functionality remains operational.
+- Existing procurement functionality remains operational.
+- Executive dashboard uses real data.
+- Organisations and contacts are manageable.
+- Enquiries can be converted without duplication.
+- Leads can be qualified and converted.
+- Commercial opportunities are manageable.
+- Sales pipeline works.
+- Procurement and commercial opportunities are connected.
+- Financial reports avoid double-counting.
+- Activities and follow-ups work.
+- Partnership management works.
+- Proposals can be generated, reviewed and approved.
+- Proposal versions are immutable after approval.
+- Quotations calculate correctly.
+- Contract records support evidence-based execution status.
+- Commercial documents remain private.
+- Forecasts distinguish estimates from confirmed contracts.
+- Role-based permissions are enforced.
+- Global search respects authorisation.
+- Notifications are functional in the tested environment.
+- Generated PDFs are visually inspected.
+- Automated tests are executed.
+- Production builds succeed.
+- No fake business results are displayed.
+- No confidential data appears in public APIs.
+- The live website remains unchanged.
+
+Distinguish functional completion from production readiness.
+
+## 50. Required Documentation
+
+Create or update:
+
+```text
+README.md
+docs/architecture/DATABASE_ARCHITECTURE.md
+docs/architecture/ARCHITECTURE_DECISIONS.md
+docs/architecture/MODULE_BOUNDARIES.md
+docs/api/OPENAPI.yaml
+docs/design/DESIGN_SYSTEM.md
+docs/design/ADMIN_INFORMATION_ARCHITECTURE.md
+docs/security/SECURITY_BASELINE.md
+docs/security/THREAT_MODEL.md
+docs/security/ACCESS_CONTROL.md
+docs/business/BUSINESS_DEVELOPMENT_PLAYBOOK.md
+docs/business/CRM_OPERATING_GUIDE.md
+docs/business/LEAD_QUALIFICATION_GUIDE.md
+docs/business/PROPOSAL_PREPARATION_GUIDE.md
+docs/business/COMMERCIAL_APPROVAL_MATRIX.md
+docs/business/PARTNERSHIP_DEVELOPMENT_GUIDE.md
+docs/business/CRM_OWNER_ACTIONS.md
+docs/deployment/LOCAL_DEVELOPMENT.md
+SPRINT_5_REPORT.md
+```
+
+Document important implementation decisions using the existing ADR conventions.
+
+## 51. Required Screenshots
+
+Capture actual browser screenshots of:
+
+### Executive administration
+
+- Executive dashboard with no business records.
+- Executive dashboard with labelled development fixtures.
+- Administration navigation.
+- Global search.
+- Notification centre.
+
+### Business development
+
+- Organisation list.
+- Organisation detail.
+- Contact management.
+- Enquiry conversion.
+- Lead management.
+- Sales pipeline table.
+- Sales pipeline Kanban.
+- Opportunity detail.
+- Qualification checklist.
+- Activity timeline.
+- Task management.
+- Follow-up calendar.
+
+### Commercial management
+
+- Proposal list.
+- Proposal editor.
+- Proposal approval.
+- Proposal version history.
+- Proposal PDF preview.
+- Quotation editor.
+- Quotation preview.
+- Contract register.
+- Contract detail.
+- Commercial document management.
+
+### Procurement and partnerships
+
+- Linked procurement opportunity.
+- Procurement qualification workflow.
+- Partner organisation.
+- Partnership opportunity.
+
+### Reports
+
+- Pipeline performance.
+- Lead source report.
+- Proposal performance.
+- Revenue forecast.
+
+Capture representative mobile administration layouts.
+
+Store screenshots and development PDF samples in:
+
+`docs/screenshots/sprint-5/`
+
+Do not expose real confidential data or credentials.
+
+## 52. Sprint 5 Implementation Report
+
+Create:
+
+`SPRINT_5_REPORT.md`
+
+Include:
+
+1. Executive summary.
+2. Sprint 4 remediation.
+3. Architecture changes.
+4. Database changes.
+5. Administration UX improvements.
+6. Executive dashboard.
+7. Organisation management.
+8. Contact management.
+9. Duplicate detection.
+10. Enquiry conversion.
+11. Lead management.
+12. Opportunity management.
+13. Sales pipeline.
+14. Procurement integration.
+15. Qualification workflows.
+16. Activities.
+17. Tasks and follow-ups.
+18. Communication history.
+19. Partnership management.
+20. Proposal management.
+21. Proposal PDF generation.
+22. Quotation management.
+23. Financial calculation verification.
+24. Contract register.
+25. Commercial documents.
+26. Revenue forecasting.
+27. Business development reporting.
+28. Global search.
+29. Notifications.
+30. Roles and permissions.
+31. Security improvements.
+32. Data protection.
+33. Accessibility.
+34. Performance.
+35. Automated testing.
+36. End-to-end workflow verification.
+37. Screenshots and PDF samples.
+38. Known issues.
+39. Deferred functionality.
+40. Outstanding owner decisions.
+41. Sprint 6 readiness.
+
+Distinguish:
+
+- Implemented and verified.
+- Implemented but not fully verified.
+- Partially implemented.
+- Deferred.
+- Blocked.
+
+Report actual results.
+
+Do not conceal failures, incomplete functionality or limitations.
+
+## 53. Final Execution Instructions
+
+Begin by reviewing the existing implementation and Sprint 4 report.
+
+Prepare a concise implementation plan.
+
+Address outstanding technical issues where safely possible.
+
+Implement Sprint 5 systematically.
+
+Prioritise:
+
+- Practical business development workflows.
+- Unified organisation and contact records.
+- Procurement integration.
+- Professional proposal generation.
+- Accurate financial calculations.
+- Secure commercial document management.
+- Excellent administration UX.
+- Reliable testing.
+
+Do not introduce unnecessary features.
+
+Do not invent company information.
+
+Do not create fake customer relationships.
+
+Do not send unauthorised external communications.
+
+Do not submit tenders.
+
+Do not sign contracts.
+
+Do not provision paid resources without approval.
+
+Do not deploy to production.
+
+Do not proceed automatically to Sprint 6.
+
+Complete Sprint 5, execute the relevant tests, generate sample commercial PDFs, capture screenshots and prepare the implementation report.
+
+Wait for further instructions.
+
+**Begin Sprint 5 now.**

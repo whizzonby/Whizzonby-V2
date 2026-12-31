@@ -21,3 +21,7 @@ Schedule::command('enquiries:prune')->dailyAt('03:00')->onOneServer();
 Schedule::command('procurement:reminders')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
 Schedule::command('procurement:refresh')->dailyAt('01:15')->onOneServer();
 Schedule::command('procurement:prune')->dailyAt('03:15')->onOneServer();
+
+// Sprint 5: CRM and commercial. Overdue-task notifications are deduplicated, so frequent runs are harmless.
+Schedule::command('crm:refresh --notify-only')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
+Schedule::command('crm:refresh')->dailyAt('01:30')->onOneServer();

@@ -104,3 +104,18 @@ Visitor ↔ Next.js access page and download routes; Next.js ↔ API access endp
 
 ### Residual risks
 No automated malware scanning; bearer links; cold-start proxy bypass (no data exposed); approvals not four-eyes by default. See SECURITY_BASELINE.md.
+
+## Sprint 5 additions (CRM and commercial)
+
+| Threat | Mitigation |
+|---|---|
+| Staff without CRM roles reading prospects' personal data | Permission families `crm.*`, `commercial.*`; policies on every resource; content roles hold none; global search uses scoped queries |
+| Leakage of CRM data to the public site | No public routes (tested); the Next.js app has no CRM client code |
+| An author approving their own proposal or document | Four-eyes policies (ADR-040); self-approval recorded when off |
+| Fabricated "won" deals or contracts | Closing as won needs evidence or an executed contract; execution needs evidence and an execute permission; acceptance never creates a contract |
+| Malicious uploads (commercial documents) | PDF-only by content, structure checks, quarantine until scanned or reviewed, private storage, download as attachment |
+| Formula injection through CSV exports | Formula neutralisation; export permission; audit |
+| Unwanted emails to prospects | No automatic sending; suppression list checked; marketing needs consent; `log` mailer in development |
+| Wrong financial figures (float rounding, mixed currencies) | Decimal maths, per-line half-up rounding, per-currency totals, tests |
+| Duplicate or merged records losing data | Merge preview, references re-pointed in a transaction, merged records kept as archived pointers, restrictive marketing status wins |
+| Stale or missing public pages after publication | Immediate revalidation; outages never cached as 404 (ADR-038) |

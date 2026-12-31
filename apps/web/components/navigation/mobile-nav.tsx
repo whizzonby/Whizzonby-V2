@@ -24,14 +24,7 @@ export function MobileNav({ items, brand }: { items: NavItem[]; brand: string })
   const [open, setOpen] = React.useState(false)
   const [requested, setRequested] = React.useState(false)
   const trigger = React.useRef<HTMLButtonElement>(null)
-  const pathname = usePathname()
-  const [lastPath, setLastPath] = React.useState(pathname)
-
-  // Close the sheet when the route changes. State is adjusted during render, not in an effect.
-  if (pathname !== lastPath) {
-    setLastPath(pathname)
-    setOpen(false)
-  }
+  const close = React.useCallback(() => setOpen(false), [])
 
   if (items.length === 0) return null
 
@@ -41,6 +34,11 @@ export function MobileNav({ items, brand }: { items: NavItem[]; brand: string })
 
   return (
     <>
+      {/* Reads the URL in its own Suspense boundary, so the header never blocks prerendering of
+          dynamic routes (Sprint 5 §3.2: regenerated pages failed with a blocking-route error). */}
+      <React.Suspense fallback={null}>
+        <CloseOnRouteChange onChange={close} />
+      </React.Suspense>
       <Button
         ref={trigger}
         variant="ghost"
@@ -62,4 +60,17 @@ export function MobileNav({ items, brand }: { items: NavItem[]; brand: string })
       {requested ? <MobileNavSheet items={items} brand={brand} open={open} onOpenChange={setOpen} returnFocusTo={trigger} /> : null}
     </>
   )
+}
+
+/** Calls onChange whenever the route changes after the first render (closes the open sheet). */
+function CloseOnRouteChange({ onChange }: { onChange: () => void }) {
+  const pathname = usePathname()
+  const first = React.useRef(pathname)
+  React.useEffect(() => {
+    if (pathname !== first.current) {
+      first.current = pathname
+      onChange()
+    }
+  }, [pathname, onChange])
+  return null
 }

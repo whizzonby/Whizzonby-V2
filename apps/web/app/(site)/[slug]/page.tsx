@@ -13,6 +13,13 @@ import { getPage, getSitemapEntries } from "@/lib/site-data"
  * (about, services…) take precedence, and those slugs are reserved in the CMS. Unpublished,
  * scheduled or deleted pages return 404 because the API never returns them.
  */
+/**
+ * Lets this route block on params. Without it, after a revalidation Next.js regenerated a
+ * fallback shell with unknown params and every request to the route returned 500 (Sprint 5
+ * §3.2). Concrete paths still prerender, so redirects and 404s keep their status codes.
+ */
+export const instant = false
+
 export async function generateStaticParams() {
   const entries = await getSitemapEntries()
   const slugs = entries.map((e) => e.path.replace(/^\//, "")).filter((s) => s && !s.includes("/"))

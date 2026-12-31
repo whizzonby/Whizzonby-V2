@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Procurement\Opportunities;
 
+use App\Filament\Crm\CrmUi;
 use App\Filament\Procurement\ProcurementUi;
 use App\Http\Requests\StoreProcurementEnquiryRequest;
 use App\Modules\Identity\Permission;
@@ -94,6 +95,9 @@ class OpportunityResource extends Resource
                 Tab::make('Opportunity')->columns(2)->schema([
                     TextInput::make('title')->required()->maxLength(200)->columnSpanFull(),
                     TextInput::make('procuring_organisation')->required()->maxLength(200),
+                    CrmUi::organisationSelect()->label('CRM organisation')->helperText('Optional link to the buyer in the CRM.')
+                        ->visible(fn () => CrmUi::can(Permission::CrmOrganisationsView)),
+                    CrmUi::contactSelect()->label('CRM contact')->visible(fn () => CrmUi::can(Permission::CrmContactsView)),
                     Select::make('country')->options(config('countries'))->searchable()->native(false),
                     TextInput::make('jurisdiction')->maxLength(120),
                     TextInput::make('portal')->label('Procurement portal')->maxLength(160),

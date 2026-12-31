@@ -60,9 +60,10 @@ export async function getService(slug: string): Promise<ServiceDetail | null> {
   try {
     return await apiGet<ServiceDetail>(`/services/${encodeURIComponent(slug)}`)
   } catch (e) {
+    // Only a real 404 means "no such service"; other failures are rethrown so they are never cached as 404.
     if (e instanceof ApiError && e.status === 404) return null
     console.warn("[site-data] service unavailable:", slug, (e as Error).message)
-    return null
+    throw e
   }
 }
 
@@ -73,8 +74,9 @@ export async function getPage(slug: string): Promise<PageDetail | null> {
   try {
     return await apiGet<PageDetail>(`/pages/${encodeURIComponent(slug)}`)
   } catch (e) {
-    if (!(e instanceof ApiError && e.status === 404)) console.warn("[site-data] page unavailable:", slug, (e as Error).message)
-    return null
+    if (e instanceof ApiError && e.status === 404) return null
+    console.warn("[site-data] page unavailable:", slug, (e as Error).message)
+    throw e
   }
 }
 

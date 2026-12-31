@@ -1,0 +1,198 @@
+[
+  {
+    "file": "proposal-cloud-infrastructure.pdf",
+    "pages": 2,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 137
+      },
+      {
+        "page": 2,
+        "words": 186
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-SemiBold",
+      "SUBAAD+Manrope-ExtraLight",
+      "SUBAAE+Inter-Bold",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Cloud migration and platform hardening",
+    "problems": []
+  },
+  {
+    "file": "proposal-consultancy.pdf",
+    "pages": 2,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 139
+      },
+      {
+        "page": 2,
+        "words": 186
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-SemiBold",
+      "SUBAAD+Manrope-ExtraLight",
+      "SUBAAE+Inter-Bold",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Technology strategy and architecture review",
+    "problems": []
+  },
+  {
+    "file": "proposal-procurement-response.pdf",
+    "pages": 2,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 138
+      },
+      {
+        "page": 2,
+        "words": 186
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-SemiBold",
+      "SUBAAD+Manrope-ExtraLight",
+      "SUBAAE+Inter-Bold",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Response to the digital booking services tender",
+    "problems": []
+  },
+  {
+    "file": "proposal-software-engineering-draft.pdf",
+    "pages": 2,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 150
+      },
+      {
+        "page": 2,
+        "words": 186
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Resident services portal",
+    "problems": []
+  },
+  {
+    "file": "proposal-software-engineering.pdf",
+    "pages": 2,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 154
+      },
+      {
+        "page": 2,
+        "words": 168
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-SemiBold",
+      "SUBAAD+Manrope-ExtraLight",
+      "SUBAAE+Inter-Bold",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Resident services portal",
+    "problems": []
+  },
+  {
+    "file": "proposal-stress-long-content.pdf",
+    "pages": 3,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 265
+      },
+      {
+        "page": 2,
+        "words": 276
+      },
+      {
+        "page": 3,
+        "words": 166
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-SemiBold",
+      "SUBAAD+Manrope-ExtraLight",
+      "SUBAAE+Inter-Bold",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Deliberately Long Proposal Title to Test Wrapping Across the Cover and Running Header",
+    "problems": []
+  },
+  {
+    "file": "quotation-fixed-price-draft.pdf",
+    "pages": 1,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 219
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Fixed-price platform build",
+    "problems": []
+  },
+  {
+    "file": "quotation-fixed-price.pdf",
+    "pages": 1,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 214
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-SemiBold",
+      "SUBAAD+Manrope-ExtraLight",
+      "SUBAAE+Inter-Bold"
+    ],
+    "title": "[DEV FIXTURE] Fixed-price platform build",
+    "problems": []
+  },
+  {
+    "file": "quotation-retainer.pdf",
+    "pages": 1,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 180
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-SemiBold",
+      "SUBAAD+Manrope-ExtraLight",
+      "SUBAAE+Inter-Bold"
+    ],
+    "title": "[DEV FIXTURE] Managed service retainer",
+    "problems": []
+  }
+]

@@ -2,7 +2,7 @@
 
 Corporate website, procurement resource centre and internal business development platform for **Whizzonby**, a UK-incorporated technology consultancy.
 
-> **Status: Sprint 4 (procurement and supplier resource centre) delivered for review.** See [SPRINT_4_REPORT.md](SPRINT_4_REPORT.md). Company facts, registrations, insurance and certifications stay unpublished until the owner verifies them. The live whizzonby.com has **not** been modified.
+> **Status: Sprint 5 (administration, business development CRM and commercial management) delivered for review.** See [SPRINT_5_REPORT.md](SPRINT_5_REPORT.md). CRM and commercial records are internal only; nothing is sent, signed or submitted by the platform. Company facts, tax registration and approval thresholds await owner decisions ([CRM owner actions](docs/business/CRM_OWNER_ACTIONS.md)). The live whizzonby.com has **not** been modified.
 
 ## Repository
 
@@ -17,7 +17,7 @@ infrastructure/
 docs/         architecture · api · security · design · deployment · screenshots
 brand-assets/ Original logo files (source of truth)
 .github/      CI: backend, frontend (+ E2E/axe), security (gitleaks, audits)
-sprint1 … Sprint 4   Sprint specifications (as supplied)
+sprint1 … Sprint 5   Sprint specifications (as supplied)
 ```
 
 ## Quick start
@@ -40,6 +40,7 @@ Site: http://localhost:3000 · Admin: http://localhost:8000/admin · Mail: http:
 | Create admin | `php artisan whizzonby:create-admin` | |
 | Tests | `php artisan test` | `pnpm test` · `pnpm test:e2e` |
 | Procurement | `php artisan procurement:fixtures [--remove]` · `procurement:sample-statements` · `schedule:work` | |
+| CRM / commercial | `php artisan crm:fixtures [--remove] [--volume=N]` · `commercial:sample-pdfs` · `crm:refresh` | |
 | Quality | `vendor/bin/pint --test` · `vendor/bin/phpstan analyse` | `pnpm typecheck` · `pnpm lint` · `pnpm check:contrast` |
 
 ## Ground rules (from the specification)
@@ -58,4 +59,6 @@ Site: http://localhost:3000 · Admin: http://localhost:8000/admin · Mail: http:
 - Security: [baseline](docs/security/SECURITY_BASELINE.md) · [threat model](docs/security/THREAT_MODEL.md) · [access control](docs/security/ACCESS_CONTROL.md)
 - API: [conventions](docs/api/API_CONVENTIONS.md) · [OpenAPI](docs/api/OPENAPI.yaml)
 - Deployment: [local development](docs/deployment/LOCAL_DEVELOPMENT.md) · [production architecture](docs/deployment/PRODUCTION_ARCHITECTURE.md) · [legacy redirect map](docs/deployment/LEGACY_REDIRECT_MAP.md) · [PostgreSQL hardening](docs/deployment/POSTGRESQL_HARDENING.md)
-- Sprint reports: [Sprint 1](SPRINT_1_REPORT.md) · [Sprint 2](SPRINT_2_REPORT.md) · [Sprint 3](SPRINT_3_REPORT.md) · [Sprint 4](SPRINT_4_REPORT.md)
+- Business (Sprint 5): [business development playbook](docs/business/BUSINESS_DEVELOPMENT_PLAYBOOK.md) · [CRM operating guide](docs/business/CRM_OPERATING_GUIDE.md) · [lead qualification](docs/business/LEAD_QUALIFICATION_GUIDE.md) · [proposal preparation](docs/business/PROPOSAL_PREPARATION_GUIDE.md) · [commercial approval matrix](docs/business/COMMERCIAL_APPROVAL_MATRIX.md) · [partnership development](docs/business/PARTNERSHIP_DEVELOPMENT_GUIDE.md) · **[CRM owner actions](docs/business/CRM_OWNER_ACTIONS.md)**
+- Admin: [information architecture](docs/design/ADMIN_INFORMATION_ARCHITECTURE.md) · Deployment: [email (SES)](docs/deployment/EMAIL_DELIVERY_SES.md) · [Linux validation](docs/deployment/LINUX_VALIDATION.md)
+- Sprint reports: [Sprint 1](SPRINT_1_REPORT.md) · [Sprint 2](SPRINT_2_REPORT.md) · [Sprint 3](SPRINT_3_REPORT.md) · [Sprint 4](SPRINT_4_REPORT.md) · [Sprint 5](SPRINT_5_REPORT.md)

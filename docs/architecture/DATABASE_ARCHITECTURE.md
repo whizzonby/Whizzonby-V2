@@ -235,3 +235,54 @@ erDiagram
 **Seeding:** `ProcurementSeeder` (called by `DatabaseSeeder` and `ContentSeeder`; idempotent, safe everywhere): the seven templates, the readiness checklist (all Missing or under assessment), draft compliance statements and the Procurement navigation. No registrations, credentials, insurance, documents or opportunities. Development only: `php artisan procurement:fixtures [--remove]`, which creates `[DEV FIXTURE]` records through the real workflows.
 
 **Sprint 5 (CRM) relationships, intended:** `procurement_opportunities` and procurement enquiries will gain nullable `organisation_id` / `contact_id` FKs to the CRM's `organisations` and `contacts`; opportunities become pipeline records or link to them, `responsible_user_id` stays the assignment, status history and requirements become activities and tasks, and capability statements attach to proposals. No second lead store will be created.
+
+## Sprint 5: CRM, commercial management and governance
+
+Three migrations, each tested up → down → up on the test database:
+- `2026_12_31_000100_create_governance_and_notification_tables`: `approval_policies`, `notifications` (Laravel/Filament format plus `dedupe_key`, unique per notifiable), `notification_preferences`, and `capability_statements.submitted_by`.
+- `2026_12_31_000200_create_business_development_tables`: `organisations`, `organisation_relationships`, `contacts`, `crm_suppressions` (HMAC-hashed addresses), `leads`, `lead_service`, `lead_status_history`, `partnerships`, `partnership_service`, `commercial_opportunities`, `commercial_opportunity_service`, `commercial_opportunity_stage_history`, `commercial_qualification_items`, `activities`, `crm_tasks`, `communication_templates`, `communications`. It adds `leads.converted_opportunity_id`, and `procurement_opportunities.organisation_id` / `contact_id` (nullable, null on delete).
+- `2026_12_31_000300_create_commercial_tables`: `commercial_documents`, `commercial_document_versions`, `commercial_tax_rates`, `proposals`, `proposal_project`, `proposal_versions`, `proposal_events`, `quotations`, `quotation_items`, `quotation_versions`, `contracts`, `contract_milestones`, `contract_events`, `communication_attachments`.
+
+Conventions: references are 8-character prefixed codes (`LD-`, `CO-`, `PR-`, `QT-`, `CT-`). Money is `numeric(15,2)` with a 3-letter currency on the same row (ADR-044). Instants are `timestamptz`, plus an IANA timezone where people chose a local time (tasks). History tables are append-only. Versions are immutable and `restrict` deletion of what they point to. Every business table has `is_fixture` so development fixtures can be found and removed. `leads.enquiry_id` and `commercial_opportunities.procurement_opportunity_id` are unique, which makes conversion and tender linking idempotent at the database level.
+
+```mermaid
+erDiagram
+  organisations ||--o{ contacts : employs
+  organisations ||--o{ organisation_relationships : "types"
+  organisations ||--o{ leads : ""
+  organisations ||--o{ commercial_opportunities : ""
+  organisations ||--o{ partnerships : "restrict"
+  enquiries ||--o| leads : "converted (unique)"
+  leads ||--o{ lead_status_history : ""
+  leads ||--o| commercial_opportunities : "converted_opportunity_id"
+  procurement_opportunities ||--o| commercial_opportunities : "linked (unique)"
+  commercial_opportunities ||--o{ commercial_opportunity_stage_history : ""
+  commercial_opportunities ||--o{ commercial_qualification_items : ""
+  commercial_opportunities ||--o{ activities : ""
+  commercial_opportunities ||--o{ communications : ""
+  commercial_opportunities ||--o{ proposals : ""
+  commercial_opportunities ||--o{ quotations : ""
+  commercial_opportunities ||--o{ contracts : ""
+  proposals ||--o{ proposal_versions : "immutable (restrict)"
+  proposals ||--o{ proposal_events : "append-only"
+  proposals }o--o{ projects : "proposal_project (approved only)"
+  quotations ||--o{ quotation_items : ""
+  quotations ||--o{ quotation_versions : "immutable (restrict)"
+  quotation_items }o--o| commercial_tax_rates : "approved rates only"
+  contracts ||--o{ contract_milestones : ""
+  contracts ||--o{ contract_events : "append-only"
+  commercial_documents ||--o{ commercial_document_versions : "immutable files (restrict)"
+  proposal_versions }o--o| commercial_document_versions : "PDF"
+  quotation_versions }o--o| commercial_document_versions : "PDF"
+  communications ||--o{ communication_attachments : ""
+  communication_attachments }o--|| commercial_document_versions : "cleared only"
+  communication_templates ||--o{ communications : ""
+  crm_tasks }o--o| commercial_opportunities : "taskable (morph)"
+  procurement_deadlines }o--o| crm_tasks : "deadlineable (morph): tasks, contracts, milestones, proposals, partnerships"
+  users ||--o{ notifications : ""
+  users ||--o{ notification_preferences : ""
+```
+
+**Sensitive data:** contact names, emails and phone numbers are personal data. They are redacted in the audit log, erasable through `CrmPrivacy::erase()` (blocked under legal hold), and exportable for subject-access requests. Suppressions store only an HMAC of the address, so an opt-out survives erasure. Commercial files live on the private `commercial_documents` disk (`storage/app/commercial-documents`, git-ignored), named by UUID, with SHA-256 checksums.
+
+**Performance:** foreign keys, `stage`, `status`, `assigned_to`, `due_at` and `organisation_id` are indexed. Global search uses `ILIKE` on name, title and reference columns. Trigram (`pg_trgm`) indexes would speed this up, but creating an extension on the shared PostgreSQL server is an owner action (POSTGRESQL_HARDENING.md), so it's deferred.

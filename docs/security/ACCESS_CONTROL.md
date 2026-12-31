@@ -128,3 +128,18 @@ Enquiries contain personal data, so they are granted only to roles that handle t
 - Records with history are archived, not deleted. Unverified supplier records may be deleted by managers.
 - Restricted files are never served by a public route. Admin downloads check the permission per visibility and status; quarantined files are offered only to security reviewers.
 - The role × route matrix test (`tests/Feature/Admin/AuthorisationTest.php`) covers every procurement admin page for all seven roles.
+
+## Sprint 5 structural rules (CRM and commercial)
+
+| Role | CRM | Commercial | Partnerships | Reports | Approval policies |
+|---|---|---|---|---|---|
+| Super Administrator / Administrator | all | all, including approve, execute contracts, approve tax rates, confidential documents | manage | view, export | Super Administrator only (`approvals.policies.manage`) |
+| Business Development Manager | view, manage, assign, qualify, close, convert, send communications, manage templates, view all tasks | prepare and submit proposals and quotations, prepare contracts, view financials, confidential documents; **no** approval, contract execution, tax approval, merges or erasure | view, manage | view, export | no |
+| Procurement Manager | view and manage organisations, contacts, leads, opportunities, activities, tasks (all, via `crm.tasks.manage`) and communication records; no sending | view financials; prepare and submit proposals; view quotations and contracts; manage non-confidential documents | view | view | no |
+| Content Manager, Marketing Manager, Viewer | none | none | none | none | no |
+
+- **Approval separation:** approving proposals, quotations and tax rates, and confirming contract execution, are separate permissions from preparing them. With four-eyes on (ADR-040) the author can't approve even with the permission.
+- **Record level:** confidential activities are visible only to their author and holders of `crm.activities.confidential`. Without `crm.tasks.view_all` a user sees only tasks assigned to them, in lists, the calendar and global search. Confidential commercial documents need `commercial.documents.confidential`. Monetary values need `commercial.financials.view` everywhere (columns, dashboard, Kanban totals, forecast report).
+- **Privacy actions** (opt-out, do-not-contact, legal hold, export, erase) need `crm.contacts.privacy`. Erasure is refused while a legal hold is set.
+- **Exports** need `reports.export`, are audited with the report name and row count, and neutralise formula characters.
+- **No public endpoints** exist for CRM or commercial data (ADR-045); a test checks the public route list.

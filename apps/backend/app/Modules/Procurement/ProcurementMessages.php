@@ -125,6 +125,7 @@ class ProcurementMessages
             DeadlineKind::InsuranceRenewal => ['Upcoming insurance expiry', 'An insurance policy is due to expire'],
             DeadlineKind::RegistrationRenewal => ['Upcoming registration renewal', 'A supplier registration is due for renewal'],
             DeadlineKind::PolicyReview, DeadlineKind::DocumentExpiry => ['Upcoming policy review', 'A procurement document is due for review'],
+            default => ['Upcoming deadline', 'A deadline is approaching'],
         };
         $this->queue("reminder:{$reminderId}:user:{$recipient->id}", 'reminder_'.$d->kind->value, $recipient->email, new ProcurementMessage(
             subjectLine: "{$subject}: {$offsetLabel}",

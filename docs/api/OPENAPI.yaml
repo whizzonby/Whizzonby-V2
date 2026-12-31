@@ -1,12 +1,19 @@
 openapi: 3.1.0
 info:
   title: Whizzonby Platform API
-  version: "1.3.0-sprint4"
+  version: "1.4.0-sprint5"
   description: |
     Public endpoints consumed server-to-server by the Next.js website (read-only, plus the enquiry, procurement
     enquiry and document request submissions, and secure document access links).
     Every field is returned only after it has been verified and approved for publication.
     Unpublished fields are omitted, not returned as null.
+
+    Sprint 5 adds no public endpoints. CRM and commercial records (organisations, contacts, leads,
+    opportunities, activities, tasks, communications, partnerships, proposals, quotations, contracts,
+    commercial documents) are internal and available only in the authenticated admin panel; a test
+    enumerates the public route list to prove none of them is exposed (ADR-045). The existing
+    enquiry endpoints are unchanged: a submitted enquiry raises an internal event, never a CRM write
+    visible to the caller.
 servers:
   - url: http://localhost:8000/api/v1
     description: Local development

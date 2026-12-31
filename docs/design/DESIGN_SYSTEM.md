@@ -120,3 +120,15 @@ The display size tops out at 56 px, deliberately modest (spec: avoid oversized s
 - **`DocumentCard` refuses `visibility="internal"`**, so internal documents cannot be rendered publicly by mistake.
 - **Default shadcn styles were replaced**, not just themed. For example, the default Tabs used 60%-opacity inactive text, which failed contrast (3.97:1, caught by axe). They are now underline tabs at 6.8:1 or better.
 - **Admin (Filament)** uses explicit brand palettes (shade 600 = `#235B80` exactly), a local initials avatar (no ui-avatars.com call) and the existing logo.
+
+## Administration patterns (Sprint 5)
+
+The admin panel uses Filament 5's components with the platform's navy primary and teal accent. The logo is the only violet element. Page-level structure is in [ADMIN_INFORMATION_ARCHITECTURE.md](ADMIN_INFORMATION_ARCHITECTURE.md).
+
+- **Status badges** always carry text; colour is secondary. The status enums hold one mapping: success (won, active, approved, accepted, executed, cleared), warning (in review, quarantined, negotiation, due soon), danger (lost, overdue, rejected, terminated), info (submitted, discovery), gray (draft, archived, on hold).
+- **Money** is shown as `GBP 1,234.56` (ISO code, never a symbol alone), right-aligned, one line per currency, and only to users with financial access. Estimates and probabilities are labelled "estimate" and "assumed".
+- **Dates** use UK format (`31 Dec 2026`). Times with a timezone show its name (`09:00 (Europe/London)`). Overdue dates are red **and** labelled "Overdue".
+- **Workflow modals** ask only for what the step needs, explain consequences in one sentence ("Approval freezes this content into an immutable version"), and use red only for destructive or negative outcomes.
+- **Empty states** say what the list is for and what creates records ("Approved proposal PDFs are filed here automatically").
+- **Custom pages** (dashboard values, Kanban, calendar, reports, preferences) are plain Blade with Filament section and button components. Data tables use `<caption>`, `scope` headers and visually hidden labels for icon-only controls.
+- **Commercial PDFs** share `resources/views/pdf/partials/styles.blade.php` with the capability statements: A4, 18 mm margins, Inter and Manrope embedded, a running header (logo, reference, title truncated to 70 characters, version) and footer (legal name, website, "Commercial in confidence", "Page n of N"). Headings stay with the text that follows (`page-break-after: avoid`). Draft previews carry a diagonal "DRAFT: NOT FOR RELEASE" watermark and a banner. The contact panel is two compact lines, so it never strands on its own page.

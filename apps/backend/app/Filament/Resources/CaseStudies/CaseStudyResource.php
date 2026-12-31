@@ -35,7 +35,7 @@ class CaseStudyResource extends Resource
 {
     protected static ?string $model = CaseStudy::class;
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Portfolio';
+    protected static string|\UnitEnum|null $navigationGroup = 'Website Management';
 
     protected static ?int $navigationSort = 2;
 

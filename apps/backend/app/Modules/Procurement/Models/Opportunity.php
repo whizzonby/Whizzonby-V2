@@ -75,7 +75,9 @@ class Opportunity extends Model
     protected $fillable = ['title', 'procuring_organisation', 'country', 'jurisdiction', 'portal', 'official_url', 'tender_reference',
         'procedure_type', 'description', 'estimated_value', 'currency', 'publication_date', 'clarification_deadline',
         'submission_deadline', 'deadline_timezone', 'expected_award_date', 'responsible_user_id', 'priority',
-        'supplier_requirements', 'internal_notes', 'enquiry_id'];
+        'supplier_requirements', 'internal_notes', 'enquiry_id',
+        // Sprint 5: CRM links (ids only; the CRM module owns those records, so no relation here: ADR-042).
+        'organisation_id', 'contact_id'];
 
     /** Statuses in which nothing more happens: no reminders are sent. */
     public const CLOSED = [OpportunityStatus::Awarded, OpportunityStatus::Unsuccessful, OpportunityStatus::Withdrawn, OpportunityStatus::Archived];

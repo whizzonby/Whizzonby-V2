@@ -13,8 +13,16 @@ import { jsonLdScript, pageMetadata } from "@/lib/seo"
  * Cache Components require at least one prerendered param, so a placeholder slug is used when
  * nothing is published yet; it resolves to a 404 like any unknown slug.
  */
+/**
+ * Lets this route block on params. Without it, after a revalidation Next.js regenerated a
+ * fallback shell with unknown params and every request to the route returned 500 (Sprint 5
+ * §3.2). Concrete paths still prerender, so redirects and 404s keep their status codes.
+ */
+export const instant = false
+
 export async function generateStaticParams() {
-  const { projects } = await getProjects({}, 48)
+  // An unreachable API at build time must not fail the build; pages then render on request.
+  const { projects } = await getProjects({}, 48).catch(() => ({ projects: [] as Awaited<ReturnType<typeof getProjects>>["projects"] }))
   const own = projects.filter((p) => !p.case_study).map((p) => ({ slug: p.slug }))
   return own.length > 0 ? own : [{ slug: "none" }]
 }

@@ -19,6 +19,13 @@ import type { ServiceDetail } from "@/types/api"
 /** The seven approved services are prerendered. Fallback list used if the API is unreachable at build time. */
 const APPROVED = ["software-engineering", "mobile-app-development", "cloud-devops", "cybersecurity", "ai-data", "digital-transformation", "managed-services"]
 
+/**
+ * Lets this route block on params. Without it, after a revalidation Next.js regenerated a
+ * fallback shell with unknown params and every request to the route returned 500 (Sprint 5
+ * §3.2). Concrete paths still prerender, so redirects and 404s keep their status codes.
+ */
+export const instant = false
+
 export async function generateStaticParams() {
   const services = await getServices()
   const slugs = services.length > 0 ? services.map((s) => s.slug) : APPROVED
@@ -46,7 +53,7 @@ function photoFor(s: ServiceDetail): Photo {
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params
-  const [service, settings, work] = await Promise.all([getService(slug), getSiteSettings(), getProjects({ service: slug }, 3)])
+  const [service, settings, work] = await Promise.all([getService(slug), getSiteSettings(), getProjects({ service: slug }, 3).catch(() => ({ projects: [], pagination: { total: 0, page: 1, per_page: 3, last_page: 1 } }))]) // related work is secondary: never fail the page for it
   if (!service) notFound()
 
   const variant = servicePresentation[service.slug]?.variant ?? "split"

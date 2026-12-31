@@ -87,4 +87,15 @@ return [
             'mail_log_days' => (int) env('PROCUREMENT_MAIL_LOG_RETENTION_DAYS', 90),
         ],
     ],
+
+    /*
+    | Sprint 5: malware scanning (FileScanner). `none` keeps every upload quarantined until a
+    | manual security review is recorded; that is a production release blocker (ADR-039).
+    */
+    'files' => [
+        'scanner' => env('FILE_SCANNER', 'none'), // none | clamd | clamscan
+        'clamd_address' => env('CLAMD_ADDRESS', 'tcp://127.0.0.1:3310'),
+        'clamscan_binary' => env('CLAMSCAN_BINARY', 'clamscan'),
+        'timeout' => (int) env('FILE_SCANNER_TIMEOUT', 30),
+    ],
 ];

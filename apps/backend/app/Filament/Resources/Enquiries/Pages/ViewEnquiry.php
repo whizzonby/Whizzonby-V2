@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Enquiries\Pages;
 
+use App\Filament\Crm\EnquiryConversionAction;
 use App\Filament\Resources\Enquiries\EnquiryResource;
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Enquiries\Models\Enquiry;
@@ -19,6 +20,8 @@ class ViewEnquiry extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            EnquiryConversionAction::make(),
+            EnquiryConversionAction::viewConverted(),
             EnquiryResource::statusAction(),
             EnquiryResource::assignAction(),
             EnquiryResource::eraseAction(),

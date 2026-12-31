@@ -24,8 +24,15 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
-    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "mobile-chromium", use: { ...devices["Pixel 7"] } },
+    { name: "desktop-chromium", testIgnore: /publication-consistency/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    { name: "mobile-chromium", testIgnore: /publication-consistency/, use: { ...devices["Pixel 7"] } },
+    // Unpublishes a shared fixture, so it runs alone after the other projects (Sprint 5 §3.2).
+    {
+      name: "publication-consistency",
+      testMatch: /publication-consistency/,
+      dependencies: ["desktop-chromium", "mobile-chromium"],
+      use: { ...devices["Desktop Chrome"] },
+    },
   ],
   webServer: {
     command: process.env.CI ? `pnpm build && pnpm start --port ${PORT}` : `pnpm dev --port ${PORT}`,

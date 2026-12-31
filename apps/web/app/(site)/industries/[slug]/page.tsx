@@ -16,6 +16,13 @@ import type { IndustryDetail } from "@/types/portfolio"
 
 const APPROVED = ["government-public-sector", "international-development", "financial-services", "education", "healthcare", "retail-commerce", "transport-logistics"]
 
+/**
+ * Lets this route block on params. Without it, after a revalidation Next.js regenerated a
+ * fallback shell with unknown params and every request to the route returned 500 (Sprint 5
+ * §3.2). Concrete paths still prerender, so redirects and 404s keep their status codes.
+ */
+export const instant = false
+
 export async function generateStaticParams() {
   const industries = await getIndustries()
   return (industries.length > 0 ? industries.map((i) => i.slug) : APPROVED).map((slug) => ({ slug }))

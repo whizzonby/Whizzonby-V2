@@ -11,7 +11,8 @@ use App\Modules\Identity\Permission as P;
  * Gate::before bypass, so structural rules in policies (audit logs are immutable, you can't
  * deactivate yourself) apply to everyone.
  * Roles whose business modules don't exist yet (Marketing) get read-only access for now.
- * Procurement (Sprint 4) is never part of the read-only set: it holds confidential evidence.
+ * Procurement (Sprint 4), CRM and commercial records (Sprint 5) are never part of the read-only
+ * set: they hold confidential evidence, personal data and financial values.
  */
 enum Role: string
 {
@@ -43,6 +44,13 @@ enum Role: string
         $readOnly = [P::DashboardView, P::SettingsView, P::NavigationView, P::PagesView, P::ServicesView, P::MediaView,
             P::PortfolioView, P::IndustriesView];
         $enquiries = [P::EnquiriesView, P::EnquiriesUpdate];
+        // Day-to-day CRM work (Sprint 5). Contacts are personal data: never in $readOnly.
+        $crm = [P::CrmOrganisationsView, P::CrmOrganisationsManage, P::CrmContactsView, P::CrmContactsManage,
+            P::CrmLeadsView, P::CrmLeadsManage, P::CrmLeadsConvert, P::CrmOpportunitiesView, P::CrmOpportunitiesManage,
+            P::CrmActivitiesView, P::CrmActivitiesManage, P::CrmTasksManage, P::CrmCommunicationsView, P::CrmCommunicationsManage];
+        // Preparing (not approving) commercial records, with access to values.
+        $commercial = [P::CommercialFinancialsView, P::ProposalsView, P::ProposalsManage, P::QuotationsView, P::QuotationsManage,
+            P::ContractsView, P::ContractsManage, P::CommercialDocumentsView, P::CommercialDocumentsManage, P::CommercialDocumentsConfidential];
 
         return match ($this) {
             self::SuperAdministrator => P::cases(),
@@ -62,18 +70,30 @@ enum Role: string
                 P::PortfolioPublish, P::PortfolioArchive,
                 P::IndustriesView, P::IndustriesManage,
             ],
-            // Business Development knows which clients have agreed to disclosure, so it may read evidence.
+            // Business Development runs the CRM and prepares commercial documents. Approving
+            // proposals and quotations, confirming contract execution, approving tax rates and
+            // active partnerships, erasing personal data and merging records stay with
+            // Administrators (spec §35: approval distinct from editing).
             self::BusinessDevelopmentManager => [...$readOnly, ...$enquiries, P::PortfolioEvidence,
-                // Opportunities feed business development; documents are read-only for this role.
-                P::ProcurementView, P::OpportunitiesView, P::OpportunitiesManage, P::DocumentsView],
-            // Runs procurement day to day. Verification and approval of claims, documents and
-            // capability statements stay with Administrators (spec §35: approval distinct from editing).
+                P::ProcurementView, P::OpportunitiesView, P::OpportunitiesManage, P::DocumentsView,
+                ...$crm, P::CrmLeadsAssign, P::CrmOpportunitiesAssign, P::CrmOpportunitiesQualify, P::CrmOpportunitiesClose,
+                P::CrmCommunicationsSend, P::CrmTemplatesManage, P::CrmTasksViewAll,
+                P::PartnershipsView, P::PartnershipsManage,
+                ...$commercial, P::ProposalsSubmit,
+                P::ReportsView, P::ReportsExport],
+            // Runs procurement day to day, with the CRM records a tender needs. Verification and
+            // approval of claims, documents and capability statements stay with Administrators.
             self::ProcurementManager => [...$readOnly, ...$enquiries,
                 P::ProcurementView, P::ProcurementManage,
                 P::OpportunitiesView, P::OpportunitiesManage, P::OpportunitiesDecide,
                 P::DocumentsView, P::DocumentsManage, P::DocumentsPublish, P::DocumentsRestricted,
                 P::RequestsView, P::RequestsDecide,
                 P::CapabilitiesGenerate, P::CapabilitiesPublish,
+                ...$crm,
+                P::PartnershipsView,
+                P::CommercialFinancialsView, P::ProposalsView, P::ProposalsManage, P::ProposalsSubmit,
+                P::QuotationsView, P::ContractsView, P::CommercialDocumentsView, P::CommercialDocumentsManage,
+                P::ReportsView,
             ],
             self::MarketingManager, self::Viewer => $readOnly,
         };

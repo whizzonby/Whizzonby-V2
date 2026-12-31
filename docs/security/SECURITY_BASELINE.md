@@ -110,3 +110,17 @@ Reporting a vulnerability: `security.txt` appears automatically once **Settings 
 - **Cold-start proxy bypass.** In the standalone production build, the very first request a fresh Next.js process serves was observed to skip `proxy.ts` (an invalid token then returns the not-found page with HTTP 200; no data is exposed: the page validates again and is `noindex`, `no-store`). Every subsequent request is gated. Mitigation: a warm-up/health request on start (Sprint 8 deployment). Re-test on Next.js upgrades.
 - **Local log mailer** writes full email bodies, including access links, to `storage/logs` in development. Never use the log mailer in a shared environment.
 - **Four-eyes approval** (approver ≠ uploader) is not enforced; owner decision pending.
+
+## Controls added in Sprint 5 (CRM and commercial)
+
+- **File scanning interface (ADR-039).** `FILE_SCANNER=none|clamd|clamscan`. With `none` (the default, and the state of this environment), uploads stay quarantined until a person records a security review. That review and the PDF structure checks are **not malware scanning**. Infected files are rejected and not stored.
+  - **Production release blocker:** install ClamAV (`clamd` with up-to-date signatures via `freshclam`) on the production host or a sidecar, set `FILE_SCANNER=clamd` and `CLAMD_ADDRESS`, then verify with the EICAR test file: the upload must be rejected and the audit log must show the engine result. Re-run after every signature-update failure alert.
+- **Four-eyes approval** is configurable per domain and off by default; self-approval is recorded in the approval note, never silent (ADR-040).
+- **Commercial files** use a private disk, UUID names, SHA-256 checksums, PDF-only uploads (decided from the bytes, 20 MB limit) and permission-checked, audited downloads through `AdminCommercialFileController` (`no-store`, `nosniff`, attachment disposition).
+- **PDF generation** reuses the isolated Dompdf renderer (ADR-031). Company facts come only from verified settings; draft previews are watermarked.
+- **Emails to contacts** are never sent automatically. Sending needs `crm.communications.send` and is blocked for do-not-contact, suppressed or non-consenting recipients. Bodies are plain text. In development the `log` mailer delivers nothing.
+- **CSV exports** prefix cells starting with `=`, `+`, `-`, `@`, tab or CR with an apostrophe.
+- **Audit:** create, update, transition, approval, export, download, merge, privacy and policy changes are audited. Contact personal fields are redacted from audit diffs.
+- **Money:** decimal arithmetic only (ADR-044).
+
+Accepted risks for Sprint 5: no malware scanner (above); global search without trigram indexes (performance, not security); a first-hit soft 404 on unknown public URLs (status 200 with `noindex`, ADR-038).

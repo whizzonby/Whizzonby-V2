@@ -17,6 +17,16 @@ enum DeadlineKind: string
     case RegistrationRenewal = 'registration_renewal';
     case PolicyReview = 'policy_review';
     case DocumentExpiry = 'document_expiry';
+    // Sprint 5: the same engine reminds CRM and commercial dates (ADR-041).
+    case TaskDue = 'task_due';
+    case ContractStart = 'contract_start';
+    case ContractRenewal = 'contract_renewal';
+    case ContractExpiry = 'contract_expiry';
+    case ContractNotice = 'contract_notice';
+    case ContractReview = 'contract_review';
+    case ContractMilestone = 'contract_milestone';
+    case ProposalExpiry = 'proposal_expiry';
+    case PartnershipReview = 'partnership_review';
 
     public function label(): string
     {
@@ -31,6 +41,15 @@ enum DeadlineKind: string
             self::RegistrationRenewal => 'Registration renewal',
             self::PolicyReview => 'Policy review',
             self::DocumentExpiry => 'Document expiry',
+            self::TaskDue => 'Follow-up task',
+            self::ContractStart => 'Contract start',
+            self::ContractRenewal => 'Contract renewal',
+            self::ContractExpiry => 'Contract expiry',
+            self::ContractNotice => 'Contract notice deadline',
+            self::ContractReview => 'Commercial review',
+            self::ContractMilestone => 'Contract milestone',
+            self::ProposalExpiry => 'Proposal validity ends',
+            self::PartnershipReview => 'Partnership review',
         };
     }
 }

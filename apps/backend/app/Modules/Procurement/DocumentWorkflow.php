@@ -3,6 +3,8 @@
 namespace App\Modules\Procurement;
 
 use App\Modules\Audit\AuditLogger;
+use App\Modules\Identity\Approvals\ApprovalDomain;
+use App\Modules\Identity\Approvals\ApprovalPolicies;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Permission;
 use App\Modules\Procurement\Enums\ScanStatus;
@@ -84,6 +86,9 @@ class DocumentWorkflow
         if (trim($note) === '') {
             throw ValidationException::withMessages(['note' => 'Describe the review you carried out.']);
         }
+        // Four-eyes (Sprint 5 §3.6): the uploader may not release their own upload from quarantine.
+        $selfNote = $this->policies()->checkApproval(ApprovalDomain::ProcurementDocuments, $actor, [$version->uploaded_by], 'note');
+        $note = ApprovalPolicies::joinNotes([$note, $selfNote]) ?? $note;
         $this->run(function () use ($version, $actor, $cleared, $note) {
             $v = $this->lock($version);
             if ($v->scan_status !== ScanStatus::Quarantined) {
@@ -120,6 +125,12 @@ class DocumentWorkflow
     public function approve(DocumentVersion $version, User $actor, ?string $note = null): void
     {
         $this->authorise($actor, Permission::DocumentsApprove);
+        // Four-eyes (Sprint 5 §3.6). Steps implied by an already-checked workflow (capability
+        // statement approval) are checked by that workflow instead.
+        if (! self::$systemAuthority) {
+            $note = ApprovalPolicies::joinNotes([$note,
+                $this->policies()->checkApproval(ApprovalDomain::ProcurementDocuments, $actor, [$version->uploaded_by, $version->submitted_by])]);
+        }
         $this->transition($version, $actor, [VersionStatus::InReview], VersionStatus::Approved, 'approved', $note, function (DocumentVersion $v) use ($actor) {
             $blockers = $this->approvalBlockers($v);
             if ($blockers !== []) {
@@ -145,6 +156,9 @@ class DocumentWorkflow
     public function publish(DocumentVersion $version, User $actor, ?string $note = null): void
     {
         $this->authorise($actor, Permission::DocumentsPublish);
+        if (! self::$systemAuthority) {
+            $this->policies()->checkPublication(ApprovalDomain::ProcurementDocuments, $actor, $version->approved_by);
+        }
         $this->transition($version, $actor, [VersionStatus::Approved], VersionStatus::Published, 'published', $note, function (DocumentVersion $v) use ($actor) {
             if (! $v->document->isAvailable()) {
                 throw ValidationException::withMessages(['document' => 'The document is withdrawn or archived. Reinstate it first.']);
@@ -288,6 +302,11 @@ class DocumentWorkflow
     private function lock(DocumentVersion $version): DocumentVersion
     {
         return DocumentVersion::query()->with('document')->lockForUpdate()->findOrFail($version->id);
+    }
+
+    private function policies(): ApprovalPolicies
+    {
+        return app(ApprovalPolicies::class);
     }
 
     private function history(DocumentVersion $v, string $action, ?VersionStatus $from, VersionStatus $to, ?User $actor, ?string $note): void

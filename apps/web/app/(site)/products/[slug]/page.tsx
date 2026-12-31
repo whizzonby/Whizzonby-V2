@@ -6,6 +6,13 @@ import { env } from "@/lib/env"
 import { getProduct, getProducts } from "@/lib/portfolio-data"
 import { jsonLdScript, pageMetadata } from "@/lib/seo"
 
+/**
+ * Lets this route block on params. Without it, after a revalidation Next.js regenerated a
+ * fallback shell with unknown params and every request to the route returned 500 (Sprint 5
+ * §3.2). Concrete paths still prerender, so redirects and 404s keep their status codes.
+ */
+export const instant = false
+
 export async function generateStaticParams() {
   const products = await getProducts()
   return products.length > 0 ? products.map((p) => ({ slug: p.slug })) : [{ slug: "none" }]

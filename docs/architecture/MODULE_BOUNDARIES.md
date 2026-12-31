@@ -55,3 +55,21 @@ Cross-module reads in Sprint 3: Enquiries reads `PublicPortfolio::exists()` to v
 - **Identity:** a separate permission family, `procurement.*`. Confidential evidence and restricted files need `procurement.documents.restricted` or `procurement.manage`, which content roles never hold.
 
 **Sprint 5 (CRM) boundary:** the CRM module will own `organisations`, `contacts`, activities and tasks. Procurement keeps opportunities, requirements and documents, and gains nullable references to CRM organisations and contacts. Procurement never writes CRM tables, and the CRM reads opportunities through a Procurement read model.
+
+## Implemented in Sprint 5
+
+| Module | Contents | Admin screens | Public API |
+|---|---|---|---|
+| **BusinessDevelopment** | Models: `Organisation`, `Contact`, `Suppression`, `Lead`, `LeadStatusChange`, `CommercialOpportunity`, `OpportunityStageChange`, `QualificationItem`, `Partnership`, `Activity`, `CrmTask`, `CommunicationTemplate`, `Communication`. Services: `LeadWorkflow`, `PipelineWorkflow`, `EnquiryConversion`, `DuplicateDetector`, `RecordMerger`, `RecordReferences`, `CrmPrivacy`, `TaskService`, `CrmNotifications`, `PartnershipWorkflow`, `TemplateRenderer`, `CommunicationService`, `ProcurementLink`, `Reporting\{Forecasts,Reports,CsvExport}`. Commands: `crm:refresh`, `crm:fixtures` | Business Development (Overview, Enquiries, Organisations, Contacts, Leads, Sales Pipeline, Pipeline board, Activities, Tasks & Follow-ups, Follow-up calendar, Communication History, Email Templates), Partnerships (Partner Organisations, Collaboration Opportunities), Reports | **None** (ADR-045) |
+| **Commercial** | Models: `CommercialDocument`, `CommercialDocumentVersion`, `TaxRate`, `Proposal`, `ProposalVersion`, `ProposalEvent`, `Quotation`, `QuotationItem`, `QuotationVersion`, `Contract`, `ContractMilestone`, `ContractEvent`. Services: `Money`, `QuotationCalculator`, `CommercialDocuments`, `CommercialPdf`, `ProposalWorkflow`, `QuotationWorkflow`, `ContractWorkflow`. Command: `commercial:sample-pdfs` | Commercial Management (Proposals, Quotations, Contracts, Commercial Documents, Tax Rates) | **None** |
+| **Notifications** | `NotificationType`, `NotificationPreference`, `NotificationCentre`, `Remindable`, `InternalNotificationMail` | Admin bell; Administration → My notifications | None |
+| **Files** | `PdfInspector`, `Scanning\{FileScanner, ScanResult, UnavailableScanner, ClamdScanner, ClamscanScanner}` | (used by Procurement and Commercial uploads) | None |
+| **Identity (additions)** | `Approvals\{ApprovalDomain, ApprovalPolicy, ApprovalPolicies}` | Administration → Approval Policies | None |
+
+**Cross-module rules in Sprint 5**
+- **Enquiries → BusinessDevelopment:** by event only. `EnquiryService::submit()` dispatches `EnquiryReceived`; the CRM listens (new-enquiry notification). Enquiries never imports CRM classes. Conversion (`EnquiryConversion`) reads the enquiry and leaves it unchanged apart from New → Under review.
+- **Procurement ↔ BusinessDevelopment:** Procurement stores `organisation_id` and `contact_id` as plain ids, with no relations (ADR-042). `ProcurementLink` creates the linked commercial opportunity once a tender has a go decision. Procurement never writes CRM tables.
+- **BusinessDevelopment ↔ Commercial:** Commercial records point to opportunities and organisations. The CRM reads commercial records only through `RecordReferences` or read-only queries (for example "won" requires an executed contract or evidence), so there is no cycle.
+- **Commercial → Settings / Portfolio:** company facts only from verified settings, and proposals may reference only approved, published projects.
+- **Shared deadline engine:** CRM tasks, contracts, milestones, proposals and partnerships register deadlines through `Procurement\DeadlineSync::sync()` and receive reminders through `NotificationCentre` (ADR-041).
+- **Filament layer** (`app/Filament/Crm`) is the only place that combines modules in one screen (conversion action, tender link action, dashboards).

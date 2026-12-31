@@ -88,6 +88,16 @@ return [
             'throw' => true,
             'report' => false,
         ],
+        // Sprint 5: commercial documents (proposals, quotations, contracts, NDAs, correspondence).
+        // Private; served only by AdminCommercialFileController after a permission check.
+        // Never used by any public route. Production: a private S3 prefix with public access blocked.
+        'commercial_documents' => [
+            'driver' => 'local',
+            'root' => storage_path('app/commercial-documents'),
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
 
         's3' => [
             'driver' => 's3',

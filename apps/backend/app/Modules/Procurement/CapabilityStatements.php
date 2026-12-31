@@ -5,6 +5,8 @@ namespace App\Modules\Procurement;
 use App\Modules\Audit\AuditLogger;
 use App\Modules\Content\Models\Service;
 use App\Modules\Content\PublicContent;
+use App\Modules\Identity\Approvals\ApprovalDomain;
+use App\Modules\Identity\Approvals\ApprovalPolicies;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Permission;
 use App\Modules\Portfolio\Models\Industry;
@@ -236,7 +238,8 @@ class CapabilityStatements
     public function submit(CapabilityStatement $s, User $actor): void
     {
         $this->authorise($actor, Permission::CapabilitiesGenerate);
-        $this->transition($s, [StatementStatus::Draft, StatementStatus::NeedsReview, StatementStatus::Withdrawn], StatementStatus::InReview, 'submitted');
+        $this->transition($s, [StatementStatus::Draft, StatementStatus::NeedsReview, StatementStatus::Withdrawn], StatementStatus::InReview, 'submitted',
+            extra: ['submitted_by' => $actor->id]);
     }
 
     /**
@@ -268,6 +271,8 @@ class CapabilityStatements
         if ($s->status !== StatementStatus::InReview) {
             throw ValidationException::withMessages(['status' => 'Only statements in review can be approved.']);
         }
+        // Four-eyes (Sprint 5 §3.6): the last content editor and the submitter are the authors.
+        $selfNote = app(ApprovalPolicies::class)->checkApproval(ApprovalDomain::CapabilityStatements, $actor, [$s->updated_by, $s->submitted_by]);
         $number = (int) $s->versions()->max('version_number') + 1;
         $label = $number.'.0';
         $gathered = $this->gather($s, $label);
@@ -282,7 +287,7 @@ class CapabilityStatements
         $version = null;
         self::$depth++;
         try {
-            DB::transaction(function () use ($s, $actor, $number, $label, $snapshot, $pdf, &$version) {
+            DB::transaction(function () use ($s, $actor, $number, $label, $snapshot, $pdf, $selfNote, &$version) {
                 $document = $this->libraryDocument($s) ?? $this->createLibraryDocument($s);
                 $docVersion = $this->storage->storeGenerated($document, $pdf, [
                     'version_label' => $label,
@@ -290,9 +295,9 @@ class CapabilityStatements
                     'review_date' => today()->addMonths(6),
                     'change_summary' => "Generated from approved data for capability statement \"{$s->title}\" (template: {$s->template->name}).",
                 ], $actor);
-                DocumentWorkflow::withSystemAuthority(function () use ($docVersion, $actor) {
+                DocumentWorkflow::withSystemAuthority(function () use ($docVersion, $actor, $selfNote) {
                     $this->documents->submit($docVersion, $actor, 'Generated capability statement');
-                    $this->documents->approve($docVersion, $actor, 'Approved with the capability statement');
+                    $this->documents->approve($docVersion, $actor, ApprovalPolicies::joinNotes(['Approved with the capability statement.', $selfNote]));
                 });
 
                 $json = json_encode($snapshot, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '{}';
@@ -312,7 +317,7 @@ class CapabilityStatements
         } finally {
             self::$depth--;
         }
-        app(AuditLogger::class)->record('capability_statement.approved', $s, "Version {$label} generated and approved");
+        app(AuditLogger::class)->record('capability_statement.approved', $s, ApprovalPolicies::joinNotes(["Version {$label} generated and approved.", $selfNote]));
 
         return $version;
     }
@@ -332,6 +337,7 @@ class CapabilityStatements
         if ($blockers !== []) {
             throw ValidationException::withMessages(['publication' => ['Source data changed since approval:', ...$blockers]]);
         }
+        app(ApprovalPolicies::class)->checkPublication(ApprovalDomain::CapabilityStatements, $actor, $latest->generated_by);
         self::$depth++;
         try {
             DB::transaction(function () use ($s, $actor, $docVersion) {
@@ -490,14 +496,15 @@ class CapabilityStatements
     }
 
     /** @param list<StatementStatus> $from */
-    private function transition(CapabilityStatement $s, array $from, StatementStatus $to, string $action, ?string $note = null): void
+    /** @param array<string,mixed> $extra */
+    private function transition(CapabilityStatement $s, array $from, StatementStatus $to, string $action, ?string $note = null, array $extra = []): void
     {
         if (! in_array($s->status, $from, true)) {
             throw ValidationException::withMessages(['status' => "This action isn't available while the statement is ".$s->status->label().'.']);
         }
         self::$depth++;
         try {
-            $s->forceFill(['status' => $to, 'review_reason' => $note ?? $s->review_reason])->save();
+            $s->forceFill(['status' => $to, 'review_reason' => $note ?? $s->review_reason, ...$extra])->save();
         } finally {
             self::$depth--;
         }

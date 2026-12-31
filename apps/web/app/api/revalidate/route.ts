@@ -28,7 +28,9 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({ error: "no valid tags" }, { status: 422 })
   }
 
-  for (const tag of tags) revalidateTag(tag, "max")
+  // `expire: 0`, not "max": with "max" the next visitor is served the stale page while it
+  // regenerates, so withdrawn content would still be shown once (Sprint 5 §3.2, ADR-038).
+  for (const tag of tags) revalidateTag(tag, { expire: 0 })
 
   return Response.json({ revalidated: tags })
 }

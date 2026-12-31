@@ -4,6 +4,10 @@ namespace App\Modules\Procurement;
 
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Permission;
+use App\Modules\Notifications\NotificationCentre;
+use App\Modules\Notifications\NotificationType;
+use App\Modules\Notifications\Remindable;
+use App\Modules\Procurement\Enums\DeadlineKind;
 use App\Modules\Procurement\Models\Deadline;
 use App\Modules\Procurement\Models\Opportunity;
 use App\Modules\Procurement\Models\OpportunityRequirement;
@@ -56,9 +60,7 @@ class ReminderEngine
                     $reminderId = (int) DB::table('procurement_reminders')->where([
                         'procurement_deadline_id' => $d->id, 'offset_key' => $latest, 'deadline_due_at' => $d->due_at,
                     ])->value('id');
-                    foreach ($this->recipients($d) as $user) {
-                        $this->messages->reminder($d, $this->describe($d, $now), $user, $reminderId);
-                    }
+                    $this->deliver($d, $this->describe($d, $now), $reminderId);
                     $sent++;
                 }
             });
@@ -112,12 +114,39 @@ class ReminderEngine
         ]);
     }
 
+    /**
+     * Sprint 4 sources keep their emails and also appear in the notification centre; Sprint 5
+     * sources (Remindable) are delivered through the notification centre only (ADR-041).
+     */
+    private function deliver(Deadline $d, string $offsetLabel, int $reminderId): void
+    {
+        $source = $d->deadlineable;
+        $centre = app(NotificationCentre::class);
+        $body = "{$d->kind->label()}, due {$offsetLabel}: {$d->localDueAt()}";
+        if ($source instanceof Remindable) {
+            $centre->send($source->reminderRecipients(), $source->reminderType(), $d->title, $body, $source->reminderUrl(), "reminder:{$reminderId}");
+
+            return;
+        }
+        $recipients = $this->recipients($d);
+        foreach ($recipients as $user) {
+            $this->messages->reminder($d, $offsetLabel, $user, $reminderId);
+        }
+        $type = match ($d->kind) {
+            DeadlineKind::CredentialRenewal, DeadlineKind::InsuranceRenewal, DeadlineKind::RegistrationRenewal => NotificationType::ProcurementRenewal,
+            DeadlineKind::PolicyReview, DeadlineKind::DocumentExpiry => NotificationType::DocumentApproval,
+            default => NotificationType::TenderDeadline,
+        };
+        $centre->send($recipients, $type, $d->title, $body, NotificationCentre::adminUrl('procurement/deadlines'), "reminder:{$reminderId}");
+    }
+
     private function sourceIsActive(Deadline $d): bool
     {
         $source = $d->deadlineable;
 
         return match (true) {
             $source === null => false,
+            $source instanceof Remindable => $source->reminderIsActive(),
             $source instanceof Opportunity => ! $source->isClosed(),
             $source instanceof OpportunityRequirement => ! $source->opportunity->isClosed(),
             default => true,

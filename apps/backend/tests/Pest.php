@@ -1,5 +1,9 @@
 <?php
 
+use App\Modules\BusinessDevelopment\Models\CommercialOpportunity;
+use App\Modules\BusinessDevelopment\Models\Contact;
+use App\Modules\BusinessDevelopment\Models\Organisation;
+use App\Modules\BusinessDevelopment\PipelineWorkflow;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Role;
 use App\Modules\Portfolio\Models\PortfolioRecord;
@@ -10,6 +14,7 @@ use App\Modules\Portfolio\TechnologyCategory;
 use App\Modules\Procurement\DocumentStorage;
 use App\Modules\Procurement\DocumentWorkflow;
 use App\Modules\Procurement\Models\ProcurementDocument;
+use App\Modules\Settings\Models\SiteSetting;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -146,4 +151,49 @@ function procurementDocument(array $attributes = [], string $state = 'published'
     }
 
     return $doc->refresh();
+}
+
+/*
+| Sprint 5: CRM and commercial helpers.
+*/
+
+/** Marks the company facts that commercial documents need as verified (test values only). */
+function verifiedCompanyFacts(): void
+{
+    foreach ([['legal', 'legal_name', '[TEST] Example Ltd'], ['legal', 'company_number', '00000000'], ['company', 'website', 'https://example.test'],
+        ['contact', 'general_email', 'hello@example.test'], ['branding', 'brand_name', 'Whizzonby']] as [$g, $k, $v]) {
+        $s = SiteSetting::query()->where(['group' => $g, 'key' => $k])->first() ?? new SiteSetting(['group' => $g, 'key' => $k]);
+        $s->value = $v;
+        $s->save();
+        $s->forceFill(['is_verified' => true, 'is_public' => true])->save();
+    }
+}
+
+/** @param array<string,mixed> $attributes */
+function crmOrganisation(array $attributes = []): Organisation
+{
+    $o = new Organisation;
+    $o->fill($attributes + ['name' => '[TEST] Org '.Str::random(5), 'organisation_type' => 'local_authority', 'relationship_status' => 'prospect']);
+    $o->save();
+
+    return $o;
+}
+
+/** @param array<string,mixed> $attributes */
+function crmContact(array $attributes = []): Contact
+{
+    $c = new Contact;
+    $c->fill($attributes + ['first_name' => 'Test', 'last_name' => 'Person', 'email' => 'person-'.Str::lower(Str::random(6)).'@example.test',
+        'source' => 'direct_introduction', 'purpose' => 'Discussing a potential engagement']);
+    $c->save();
+
+    return $c;
+}
+
+/** @param array<string,mixed> $attributes */
+function crmOpportunity(array $attributes = [], ?User $actor = null): CommercialOpportunity
+{
+    return app(PipelineWorkflow::class)->create($actor ?? admin(), $attributes + [
+        'title' => '[TEST] Opportunity', 'opportunity_type' => 'software_development',
+    ]);
 }

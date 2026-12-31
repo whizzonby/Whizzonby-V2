@@ -5,7 +5,7 @@ namespace App\Modules\Identity;
 /**
  * The permissions that exist in the platform.
  *
- * Only implemented features have permissions. Later modules (CRM and so on) add their own
+ * Only implemented features have permissions. Later modules (marketing and so on) add their own
  * permissions when they are built.
  * See docs/security/ACCESS_CONTROL.md.
  */
@@ -96,6 +96,75 @@ enum Permission: string
     case CapabilitiesApprove = 'procurement.capabilities.approve';
     case CapabilitiesPublish = 'procurement.capabilities.publish';
 
+    // Sprint 5: Business Development (CRM). Explicit permissions per action (spec §35); none
+    // are granted to Content Managers, and approval, assignment, export and confidential access
+    // are separate from editing.
+    case CrmOrganisationsView = 'crm.organisations.view';
+    case CrmOrganisationsManage = 'crm.organisations.manage';
+    case CrmOrganisationsArchive = 'crm.organisations.archive';
+    /** Merge duplicate organisations or contacts. */
+    case CrmRecordsMerge = 'crm.records.merge';
+    case CrmContactsView = 'crm.contacts.view';
+    case CrmContactsManage = 'crm.contacts.manage';
+    /** Erase a contact's personal data, record suppressions and legal holds. */
+    case CrmContactsPrivacy = 'crm.contacts.privacy';
+    case CrmLeadsView = 'crm.leads.view';
+    case CrmLeadsManage = 'crm.leads.manage';
+    case CrmLeadsAssign = 'crm.leads.assign';
+    /** Convert enquiries and leads into CRM records. */
+    case CrmLeadsConvert = 'crm.leads.convert';
+    case CrmOpportunitiesView = 'crm.opportunities.view';
+    case CrmOpportunitiesManage = 'crm.opportunities.manage';
+    case CrmOpportunitiesAssign = 'crm.opportunities.assign';
+    /** Record the final qualification decision. */
+    case CrmOpportunitiesQualify = 'crm.opportunities.qualify';
+    /** Close opportunities as won, lost or withdrawn. */
+    case CrmOpportunitiesClose = 'crm.opportunities.close';
+    case CrmActivitiesView = 'crm.activities.view';
+    case CrmActivitiesManage = 'crm.activities.manage';
+    case CrmActivitiesConfidential = 'crm.activities.confidential';
+    /** See everyone's tasks (everyone always sees their own). */
+    case CrmTasksViewAll = 'crm.tasks.view_all';
+    case CrmTasksManage = 'crm.tasks.manage';
+    case CrmCommunicationsView = 'crm.communications.view';
+    case CrmCommunicationsManage = 'crm.communications.manage';
+    /** Review and queue an outgoing email for delivery. */
+    case CrmCommunicationsSend = 'crm.communications.send';
+    case CrmTemplatesManage = 'crm.templates.manage';
+    case PartnershipsView = 'partnerships.view';
+    case PartnershipsManage = 'partnerships.manage';
+    /** Record the approval and evidence that makes a partnership active. */
+    case PartnershipsApprove = 'partnerships.approve';
+
+    // Sprint 5: Commercial management.
+    /** See monetary values (estimates, quotes, contract values, forecasts). */
+    case CommercialFinancialsView = 'commercial.financials.view';
+    case ProposalsView = 'commercial.proposals.view';
+    case ProposalsManage = 'commercial.proposals.manage';
+    case ProposalsApprove = 'commercial.proposals.approve';
+    /** Record submission, negotiation, acceptance, rejection and withdrawal. */
+    case ProposalsSubmit = 'commercial.proposals.submit';
+    case QuotationsView = 'commercial.quotations.view';
+    case QuotationsManage = 'commercial.quotations.manage';
+    case QuotationsApprove = 'commercial.quotations.approve';
+    /** Configure and approve tax rates (no tax is assumed). */
+    case TaxRatesApprove = 'commercial.tax_rates.approve';
+    case ContractsView = 'commercial.contracts.view';
+    case ContractsManage = 'commercial.contracts.manage';
+    /** Confirm execution (with evidence), termination and completion. */
+    case ContractsExecute = 'commercial.contracts.execute';
+    case CommercialDocumentsView = 'commercial.documents.view';
+    case CommercialDocumentsManage = 'commercial.documents.manage';
+    /** Download confidential commercial documents. */
+    case CommercialDocumentsConfidential = 'commercial.documents.confidential';
+    case CommercialDocumentsSecurityReview = 'commercial.documents.security_review';
+
+    // Sprint 5: Reports and governance.
+    case ReportsView = 'reports.view';
+    case ReportsExport = 'reports.export';
+    /** Change approval separation (four-eyes) policies. */
+    case ApprovalPoliciesManage = 'approvals.policies.manage';
+
     public function label(): string
     {
         return match ($this) {
@@ -151,6 +220,53 @@ enum Permission: string
             self::CapabilitiesGenerate => 'Prepare and generate capability statements',
             self::CapabilitiesApprove => 'Approve capability statements',
             self::CapabilitiesPublish => 'Publish and withdraw capability statements',
+            self::CrmOrganisationsView => 'View organisations',
+            self::CrmOrganisationsManage => 'Create and edit organisations',
+            self::CrmOrganisationsArchive => 'Archive and restore organisations',
+            self::CrmRecordsMerge => 'Merge duplicate organisations and contacts',
+            self::CrmContactsView => 'View contacts (personal data)',
+            self::CrmContactsManage => 'Create and edit contacts',
+            self::CrmContactsPrivacy => 'Erase contacts, manage suppressions and legal holds',
+            self::CrmLeadsView => 'View leads',
+            self::CrmLeadsManage => 'Create and update leads',
+            self::CrmLeadsAssign => 'Assign leads',
+            self::CrmLeadsConvert => 'Convert enquiries and leads',
+            self::CrmOpportunitiesView => 'View sales opportunities',
+            self::CrmOpportunitiesManage => 'Create and update sales opportunities',
+            self::CrmOpportunitiesAssign => 'Assign sales opportunities',
+            self::CrmOpportunitiesQualify => 'Record qualification decisions',
+            self::CrmOpportunitiesClose => 'Close opportunities as won, lost or withdrawn',
+            self::CrmActivitiesView => 'View activities',
+            self::CrmActivitiesManage => 'Record activities',
+            self::CrmActivitiesConfidential => 'View confidential activities',
+            self::CrmTasksViewAll => 'View all tasks',
+            self::CrmTasksManage => 'Create and assign tasks',
+            self::CrmCommunicationsView => 'View communication history',
+            self::CrmCommunicationsManage => 'Record and draft communications',
+            self::CrmCommunicationsSend => 'Review and queue outgoing emails',
+            self::CrmTemplatesManage => 'Edit email templates',
+            self::PartnershipsView => 'View partnerships',
+            self::PartnershipsManage => 'Manage partnerships',
+            self::PartnershipsApprove => 'Approve active partnerships',
+            self::CommercialFinancialsView => 'View commercial values and forecasts',
+            self::ProposalsView => 'View proposals',
+            self::ProposalsManage => 'Prepare proposals',
+            self::ProposalsApprove => 'Approve proposals',
+            self::ProposalsSubmit => 'Record proposal submissions and outcomes',
+            self::QuotationsView => 'View quotations',
+            self::QuotationsManage => 'Prepare quotations',
+            self::QuotationsApprove => 'Approve quotations',
+            self::TaxRatesApprove => 'Configure and approve tax rates',
+            self::ContractsView => 'View contracts',
+            self::ContractsManage => 'Register and edit contracts',
+            self::ContractsExecute => 'Confirm contract execution and closure',
+            self::CommercialDocumentsView => 'View commercial documents',
+            self::CommercialDocumentsManage => 'Upload commercial documents',
+            self::CommercialDocumentsConfidential => 'Download confidential commercial documents',
+            self::CommercialDocumentsSecurityReview => 'Record security reviews of commercial uploads',
+            self::ReportsView => 'View business development reports',
+            self::ReportsExport => 'Export reports to CSV',
+            self::ApprovalPoliciesManage => 'Change approval separation policies',
         };
     }
 

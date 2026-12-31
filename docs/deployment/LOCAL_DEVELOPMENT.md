@@ -131,3 +131,20 @@ The test suite refuses to run against any database other than `whizzonby_test`.
 - **Windows only:** Filament builds its font stylesheet URL with `DIRECTORY_SEPARATOR`, giving a broken `/fonts/filament/filament/interindex.css`. `App\Filament\Support\PortableFont` rewrites it on Windows; Linux servers are unaffected.
 - **Docker** is still unavailable on this machine (the WSL engine doesn't start), so the Compose environment (Redis, MinIO, Mailpit, workers) has not been tested in Sprint 4.
 
+
+## Sprint 5 additions
+
+- **Migrations and seed:** `php artisan migrate`, then `php artisan db:seed --class=CrmSeeder` (10 email templates, four approval policies, all off) and re-run `RolesAndPermissionsSeeder` for the new permissions.
+- **CRM fixtures:** `php artisan crm:fixtures` creates ten labelled scenarios (`[DEV FIXTURE]`, `example.test`) through the real workflows: new enquiry, qualified lead, cloud opportunity with discovery and follow-up, linked tender, partnership discussion, draft and in-review proposals, an approved and accepted proposal with an issued quotation and an executed contract (closed won), and an overdue follow-up. Add `--volume=500` for performance testing. Remove everything with `php artisan crm:fixtures --remove` (also deletes generated PDFs, deadlines and notifications, and restores company settings it touched; audit entries are kept). Never available in production.
+- **Sample PDFs:** `php artisan commercial:sample-pdfs --out=../../docs/screenshots/sprint-5/pdfs` (four proposals, fixed-price and retainer quotations, drafts and a long-content stress case; nothing is stored), then `python apps/web/scripts/pdf-qa.py docs/screenshots/sprint-5/pdfs --images`.
+- **Scheduler:** `crm:refresh --notify-only` every 15 minutes (overdue-task notifications) and `crm:refresh` daily at 01:30 (expiry of proposals, quotations and contracts, deadline sync, notification pruning), alongside the Sprint 4 commands.
+- **Notifications:** the admin bell polls every 60 s. Email copies need a queue worker and are off by default per user.
+- **File scanning:** `FILE_SCANNER=none` locally (no ClamAV), so uploads stay quarantined until reviewed. See docs/security/SECURITY_BASELINE.md.
+- **Testing publication caching properly:** `next dev` doesn't cache, so publication tests pass trivially there. To test caching, build and start production with a revalidation secret and point the API at it for that run:
+  ```bash
+  cd apps/web && pnpm build && REVALIDATE_SECRET=<s> pnpm start --port 3200
+  E2E_PORT=3200 FRONTEND_INTERNAL_URL=http://localhost:3200 FRONTEND_REVALIDATE_SECRET=<s> pnpm exec playwright test --workers=2
+  ```
+  Use two workers locally: `php artisan serve` handles one request at a time, and more parallel workers cause API timeouts. The `publication-consistency` project runs after the others.
+- **Screenshots:** `DEV_ADMIN_PASSWORD=… node apps/web/scripts/capture-sprint5.mjs` (requires no CRM records; it creates the fixtures itself after the empty-dashboard shot).
+- **Docker / Linux:** still unavailable here. See docs/deployment/LINUX_VALIDATION.md. Email: docs/deployment/EMAIL_DELIVERY_SES.md.

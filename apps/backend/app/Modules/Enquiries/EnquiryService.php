@@ -3,6 +3,7 @@
 namespace App\Modules\Enquiries;
 
 use App\Modules\Content\Models\Service;
+use App\Modules\Enquiries\Events\EnquiryReceived;
 use App\Modules\Enquiries\Jobs\SendEnquiryAcknowledgement;
 use App\Modules\Enquiries\Jobs\SendEnquiryNotification;
 use App\Modules\Enquiries\Models\Enquiry;
@@ -111,6 +112,7 @@ class EnquiryService
             if (config('whizzonby.enquiries.send_acknowledgement')) {
                 SendEnquiryAcknowledgement::dispatch($enquiry->id)->afterCommit();
             }
+            EnquiryReceived::dispatch($enquiry);
         } else {
             Log::info('Enquiry classified as spam', ['reference' => $enquiry->reference, 'reason' => $spamReason]);
         }
