@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\ContentController;
 use App\Http\Controllers\Api\V1\EnquiryController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\PortfolioController;
+use App\Http\Controllers\Api\V1\ProcurementController;
 use App\Http\Controllers\Api\V1\SiteController;
 use App\Http\Middleware\ResolveClientIp;
 use App\Http\Responses\ApiResponse;
@@ -39,10 +40,37 @@ Route::prefix('v1')->middleware(ResolveClientIp::class)->group(function () {
         Route::get('industries', [PortfolioController::class, 'industries'])->name('api.v1.industries.index');
         Route::get('industries/{slug}', [PortfolioController::class, 'industry'])->name('api.v1.industries.show');
 
+        // Sprint 4: procurement centre (approved, allowlisted data only).
+        Route::prefix('procurement')->group(function () {
+            Route::get('overview', [ProcurementController::class, 'overview'])->name('api.v1.procurement.overview');
+            Route::get('profile', [ProcurementController::class, 'profile'])->name('api.v1.procurement.profile');
+            Route::get('capabilities', [ProcurementController::class, 'capabilities'])->name('api.v1.procurement.capabilities');
+            Route::get('documents', [ProcurementController::class, 'documents'])->name('api.v1.procurement.documents');
+            Route::get('documents/{slug}', [ProcurementController::class, 'document'])->name('api.v1.procurement.documents.show');
+            Route::get('documents/{slug}/file', [ProcurementController::class, 'file'])->name('api.v1.procurement.documents.file');
+            Route::get('compliance', [ProcurementController::class, 'compliance'])->name('api.v1.procurement.compliance');
+        });
+
         // Draft previews: internal token + expiring preview token (Next.js server only).
         Route::get('preview/{token}', [PortfolioController::class, 'preview'])
             ->where('token', '[A-Za-z0-9]{64}')->name('api.v1.preview');
     });
+
+    Route::post('procurement/enquiries', [ProcurementController::class, 'storeEnquiry'])
+        ->middleware('throttle:enquiries')
+        ->name('api.v1.procurement.enquiries.store');
+    Route::post('procurement/document-requests', [ProcurementController::class, 'storeDocumentRequest'])
+        ->middleware('throttle:document-requests')
+        ->name('api.v1.procurement.document-requests.store');
+
+    // Restricted document access links: internal token required (Next.js server only), 404 otherwise.
+    Route::prefix('procurement/access/{token}')->where(['token' => '[A-Za-z0-9]{64}'])
+        ->middleware('throttle:procurement-access')->group(function () {
+            Route::get('/', [ProcurementController::class, 'access'])->name('api.v1.procurement.access');
+            Route::post('code', [ProcurementController::class, 'accessCode'])->name('api.v1.procurement.access.code');
+            Route::post('verify', [ProcurementController::class, 'accessVerify'])->name('api.v1.procurement.access.verify');
+            Route::get('file', [ProcurementController::class, 'accessFile'])->name('api.v1.procurement.access.file');
+        });
 
     Route::post('enquiries', [EnquiryController::class, 'store'])
         ->middleware('throttle:enquiries')

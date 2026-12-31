@@ -185,9 +185,13 @@ export default async function HomePage() {
               We welcome conversations about public-sector technology projects, international development programmes and collaboration with other
               technology providers, whether we lead the work or contribute specialist engineering to a wider team.
             </p>
+            <p className="type-body text-muted-foreground">
+              Procurement teams can find our capabilities, supplier information and approved documents in one place, and contact us about a specific
+              requirement.
+            </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button asChild variant="secondary"><Link href="/partnerships">Partnership opportunities</Link></Button>
-              <Button asChild variant="outline"><Link href="/contact?category=procurement">Procurement enquiries</Link></Button>
+              <Button asChild variant="secondary"><Link href="/procurement">Procurement resource centre</Link></Button>
+              <Button asChild variant="outline"><Link href="/procurement/tender-collaboration">Tender collaboration</Link></Button>
             </div>
           </div>
           <ul className="flex flex-col lg:col-span-6">

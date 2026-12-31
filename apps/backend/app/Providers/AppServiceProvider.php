@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Filament\Support\PortableFont;
 use App\Http\Middleware\ResolveClientIp;
 use App\Modules\Audit\Listeners\RecordSecurityEvents;
 use App\Modules\Audit\Models\AuditLog;
@@ -35,10 +36,14 @@ use App\Modules\Portfolio\Policies\IndustryPolicy;
 use App\Modules\Portfolio\Policies\PortfolioRecordPolicy;
 use App\Modules\Portfolio\Policies\ProjectEvidencePolicy;
 use App\Modules\Portfolio\Policies\TechnologyPolicy;
+use App\Modules\Procurement\Models as Proc;
+use App\Modules\Procurement\Policies as ProcPolicy;
+use App\Modules\Procurement\ProcurementEvents;
 use App\Modules\Settings\Models\SiteSetting;
 use App\Modules\Settings\Models\SocialLink;
 use App\Modules\Settings\Policies\SettingsPolicy;
 use App\Modules\Settings\PublicSettings;
+use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -83,6 +88,12 @@ class AppServiceProvider extends ServiceProvider
         $this->registerCacheInvalidation();
 
         Event::subscribe(RecordSecurityEvents::class);
+        ProcurementEvents::register();
+
+        // Windows-only Filament font URL bug (Sprint 4 §3.5): see PortableFont.
+        if (DIRECTORY_SEPARATOR === '\\') {
+            $this->app->booted(fn () => PortableFont::install(FilamentAsset::getFacadeRoot()));
+        }
     }
 
     private function registerPolicies(): void
@@ -103,6 +114,21 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(ProjectEvidence::class, ProjectEvidencePolicy::class);
         Gate::policy(Technology::class, TechnologyPolicy::class);
         Gate::policy(Industry::class, IndustryPolicy::class);
+
+        // Sprint 4: procurement.
+        Gate::policy(Proc\ProcurementDocument::class, ProcPolicy\DocumentPolicy::class);
+        Gate::policy(Proc\DocumentVersion::class, ProcPolicy\DocumentPolicy::class);
+        Gate::policy(Proc\DocumentRequest::class, ProcPolicy\DocumentRequestPolicy::class);
+        Gate::policy(Proc\AccessGrant::class, ProcPolicy\DocumentRequestPolicy::class);
+        foreach ([Proc\SupplierRegistration::class, Proc\SupplierCredential::class, Proc\InsurancePolicy::class,
+            Proc\ReadinessRequirement::class, Proc\ComplianceTopic::class] as $model) {
+            Gate::policy($model, ProcPolicy\SupplierRecordPolicy::class);
+        }
+        foreach ([Proc\Opportunity::class, Proc\QualificationCheck::class, Proc\OpportunityRequirement::class, Proc\Deadline::class] as $model) {
+            Gate::policy($model, ProcPolicy\OpportunityPolicy::class);
+        }
+        Gate::policy(Proc\CapabilityStatement::class, ProcPolicy\CapabilityStatementPolicy::class);
+        Gate::policy(Proc\CapabilityStatementTemplate::class, ProcPolicy\CapabilityStatementPolicy::class);
     }
 
     private function registerRateLimiters(): void
@@ -117,6 +143,15 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(config('whizzonby.enquiries.per_ip_per_hour'))->by('enq-h|'.$clientKey($request)),
             Limit::perDay(config('whizzonby.enquiries.per_ip_per_day'))->by('enq-d|'.$clientKey($request)),
         ]);
+
+        // Sprint 4: restricted document requests, and redemption of access links (code guessing is
+        // also limited per grant by AccessService).
+        RateLimiter::for('document-requests', fn (Request $request) => [
+            Limit::perHour(config('whizzonby.procurement.requests.per_ip_per_hour'))->by('docreq-h|'.$clientKey($request)),
+            Limit::perDay(config('whizzonby.procurement.requests.per_ip_per_day'))->by('docreq-d|'.$clientKey($request)),
+        ]);
+        RateLimiter::for('procurement-access', fn (Request $request) => Limit::perMinute(config('whizzonby.procurement.access.per_ip_per_minute'))
+            ->by('access|'.$clientKey($request)));
     }
 
     /**

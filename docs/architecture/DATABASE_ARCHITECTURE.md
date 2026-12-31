@@ -114,7 +114,7 @@ Version-controlled in `apps/backend/database/migrations`. Verified on PostgreSQL
 
 ## Future tables (not created, documented only)
 
-Created by the sprint that needs them, never speculatively: `organisations`, `contacts`, `opportunities`, `follow_ups`, `proposals` (Business Development); `procurement_documents`, `document_requests`, `capability_statements` (Procurement); `articles`, `newsletter_subscribers` (Marketing); `redirects` (SEO). See [MODULE_BOUNDARIES.md](MODULE_BOUNDARIES.md).
+Created by the sprint that needs them, never speculatively: `organisations`, `contacts`, `follow_ups`, `proposals` (Business Development, Sprint 5); `articles`, `newsletter_subscribers` (Marketing); `redirects` (SEO). See [MODULE_BOUNDARIES.md](MODULE_BOUNDARIES.md).
 
 ## Sprint 3: portfolio, products, industries
 
@@ -164,3 +164,74 @@ erDiagram
 **Publication safeguards in the data layer:** workflow columns are not mass assignable and can only change inside `PublicationWorkflow` (transactions with row locks). Public reads require `publication_status = published`, approval columns present **and** the stored fingerprint matching the current claims, so even a direct SQL edit of a claim hides the record.
 
 **Seeding:** `PortfolioSeeder` (called by `ContentSeeder`; safe everywhere): 27 technologies, 7 published industries, 7 **draft** project candidates (no permissions, unverified evidence), and navigation. Development only: `php artisan portfolio:fixtures --images|--publish|--remove`.
+
+## Sprint 4: procurement centre
+
+Migration `2026_12_17_000100_create_procurement_tables` creates 28 tables and adds no columns to earlier tables. Rollback was tested: migrate, rollback, migrate.
+
+```mermaid
+erDiagram
+  procurement_documents ||--o{ procurement_document_versions : "versions (restrict)"
+  procurement_document_versions ||--o{ procurement_document_approvals : "history (restrict)"
+  procurement_documents ||--o{ procurement_document_requests : "requested (restrict)"
+  procurement_document_requests ||--o{ procurement_access_grants : "grants (cascade)"
+  procurement_document_versions ||--o{ procurement_access_grants : "bound to (restrict)"
+  procurement_document_versions ||--o{ procurement_document_downloads : "audited (restrict)"
+  procurement_access_grants |o--o{ procurement_document_downloads : ""
+  capability_statement_templates ||--o{ capability_statements : ""
+  capability_statements ||--o{ capability_statement_versions : "snapshots (restrict)"
+  capability_statement_versions |o--o| procurement_document_versions : "generated PDF"
+  capability_statements |o--o| procurement_documents : "library entry"
+  capability_statements ||--o{ capability_statement_service : ""
+  capability_statements ||--o{ capability_statement_industry : ""
+  capability_statements ||--o{ capability_statement_project : ""
+  capability_statements ||--o{ capability_statement_supplier_credential : ""
+  supplier_credentials ||--o{ capability_statement_supplier_credential : ""
+  procurement_documents |o--o{ procurement_readiness_requirements : "evidence"
+  procurement_documents |o--o{ compliance_topics : "related policy"
+  procurement_opportunities ||--o{ procurement_opportunity_status_history : "cascade"
+  procurement_opportunities ||--o{ procurement_qualification_checks : "cascade"
+  procurement_opportunities ||--o{ procurement_opportunity_requirements : "cascade"
+  procurement_opportunities ||--o{ procurement_opportunity_service : ""
+  procurement_opportunities ||--o{ procurement_opportunity_industry : ""
+  enquiries |o--o{ procurement_opportunities : "origin (nullOnDelete)"
+  enquiries ||--o| enquiry_procurement_details : "cascade"
+  procurement_deadlines ||--o{ procurement_reminders : "sent once per offset"
+  procurement_opportunities ||--o{ procurement_deadlines : "morph"
+  supplier_registrations ||--o{ procurement_deadlines : "morph"
+  supplier_credentials ||--o{ procurement_deadlines : "morph"
+  insurance_policies ||--o{ procurement_deadlines : "morph"
+```
+
+| Table | Purpose | Constraints and deletion | Notes |
+|---|---|---|---|
+| `procurement_documents` | Library entry: title, category, **visibility** (public / on_request / internal) | `slug` unique; `category`, `visibility` indexed; user FKs **nullOnDelete** | withdrawal and archive timestamps; `requires_email_verification`; `is_fixture` |
+| `procurement_document_versions` | One immutable file per version, with its own lifecycle | document **restrictOnDelete**; `uuid` unique (storage name); unique (document, `version_number`); `status`, `scan_status`, `review_date`, `expiry_date` indexed | SHA-256 `checksum`, size, page count, original filename (metadata only); uploaded/submitted/approved/published by; security review record |
+| `procurement_document_approvals` | Approval history | version **restrictOnDelete** | append-only: action, from/to status, note, user |
+| `procurement_document_requests` | Restricted-document requests (personal data) | `reference` unique; document **restrictOnDelete**; `status`, `created_at`, `fingerprint` indexed | assignment, internal notes, decision; HMAC `ip_hash`; fingerprint deduplicates repeats |
+| `procurement_access_grants` | Secure delivery | request **cascade**; version **restrictOnDelete**; `token_hash` unique (SHA-256 only); `expires_at` indexed | download limit and count; hashed verification code and session; revocation |
+| `procurement_document_downloads` | Download audit | version **restrictOnDelete**; grant/user **nullOnDelete**; `downloaded_at` indexed | channel (public / grant / admin); never stores tokens |
+| `supplier_registrations` | Procurement portals and supplier registers | `status`, `renewal_date`, `expiry_date`, `verification_status` indexed | **no password column**; public display needs `verified` + `is_public`; evidence on the private `procurement_evidence` disk |
+| `supplier_credentials` | Company certifications and individual qualifications | `credential_type`, `status`, `verification_status`, `expiry_date` indexed | `holder_type` separates company from individual; expired, revoked or withdrawn credentials are excluded from public claims |
+| `insurance_policies` | Insurance records | `insurance_type`, `expiry_date`, `verification_status` indexed | policy reference and amount private unless `disclosure_approved` (and `disclose_amount`) |
+| `procurement_readiness_requirements` | Internal readiness checklist | `category`, `applicability`, `status`, `expiry_date` indexed; evidence document **nullOnDelete** | seeded **Missing**; official source URL |
+| `compliance_topics` | Approved compliance statements for `/procurement/compliance` | `key` unique; `status` indexed | `basis` (implemented control / internal commitment / approved policy / independent credential); approved by fingerprint |
+| `capability_statement_templates` | Seven variants | `key` unique | default audience, focus, service and industry selections |
+| `capability_statements` | Configured statement | `slug` unique; template **restrictOnDelete**; `status` indexed | pivots `capability_statement_service`, `_industry`, `_project`, `_supplier_credential` (**cascade**, composite PK) |
+| `capability_statement_versions` | Generated versions | statement **restrictOnDelete**; unique (statement, `version_number`); document version **restrictOnDelete** | jsonb **snapshot** of the exact approved data used |
+| `procurement_opportunities` | Internal tender register | `reference` unique; `status`, `submission_deadline` indexed; enquiry **nullOnDelete** | deadlines `timestamptz` + `deadline_timezone`; values only when published by the buyer; decision by/at |
+| `procurement_opportunity_status_history` | Lifecycle history | opportunity **cascade** | from, to, user, comment |
+| `procurement_qualification_checks` | Bid qualification checklist | opportunity **cascade** | area, mandatory, outcome (met / not met / unknown / n/a), evidence, assessor |
+| `procurement_opportunity_requirements` | Individual tender requirements | opportunity **cascade**; procurement document **nullOnDelete** | mandatory/desirable, category, source document and reference, status, due date |
+| `procurement_deadlines` | All tracked dates | polymorphic; unique (type, id, `kind`); `due_at` (`timestamptz`) indexed | original IANA timezone; managed rows synchronised from their source |
+| `procurement_reminders` | Reminder ledger | deadline **cascade**; unique (deadline, `offset_key`, `deadline_due_at`) | makes reminders idempotent; a moved deadline re-arms |
+| `procurement_mail_log` | Email idempotency | `idempotency_key` unique | pruned after 90 days (proposed) |
+| `enquiry_procurement_details` | Procurement fields for an enquiry | `enquiry_id` unique, **cascade** | erased with the enquiry |
+
+**Data layer safeguards:** workflow, verification and disclosure columns are not mass assignable and change only inside `DocumentWorkflow`, `DocumentRequestService`, `CapabilityStatements` and `OpportunityWorkflow` (transactions with row locks). A version's file can never change; once submitted, its metadata is frozen; status changes only through the workflow; only unsubmitted drafts can be deleted (model guards throw otherwise). Files live on two private disks (`procurement_documents`, `procurement_evidence`) that no web route maps.
+
+**Retention (proposed defaults, owner and legal review pending; `procurement:prune`, daily):** decided requests and their grants are erased 730 days after the decision, declined requests after 180 days, spam after 30 days; IP hashes are nulled after 30 days; download logs are kept for 730 days; the mail log for 90 days. Corporate records (documents, versions, registrations, credentials, insurance, opportunities) are not deleted automatically. Personal data in procurement enquiries follows the existing enquiry retention. None of these periods is a statutory requirement.
+
+**Seeding:** `ProcurementSeeder` (called by `DatabaseSeeder` and `ContentSeeder`; idempotent, safe everywhere): the seven templates, the readiness checklist (all Missing or under assessment), draft compliance statements and the Procurement navigation. No registrations, credentials, insurance, documents or opportunities. Development only: `php artisan procurement:fixtures [--remove]`, which creates `[DEV FIXTURE]` records through the real workflows.
+
+**Sprint 5 (CRM) relationships, intended:** `procurement_opportunities` and procurement enquiries will gain nullable `organisation_id` / `contact_id` FKs to the CRM's `organisations` and `contacts`; opportunities become pipeline records or link to them, `responsible_user_id` stays the assignment, status history and requirements become activities and tasks, and capability statements attach to proposals. No second lead store will be created.

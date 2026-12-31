@@ -10,21 +10,27 @@ describe("information architecture", () => {
     for (const p of ["/", "/about", "/services/cloud-devops", "/industries/transport-logistics", "/procurement", "/accessibility"]) {
       expect(paths).toContain(p)
     }
-    expect(paths).toHaveLength(30)
+    // Sprint 4 added the procurement centre: /procurement plus six content pages and the document-request utility route.
+    expect(paths).toHaveLength(37)
   })
 
   it("publishes completed routes; content routes depend on published content; future sections stay planned", () => {
+    const all = flattenRoutes()
     const live = liveRoutes().map((r) => r.path)
     expect(live).toContain("/")
     expect(live).toContain("/our-approach")
-    // Sprint 3: these exist only while the API has published content behind them.
-    for (const content of ["/industries", "/our-work", "/case-studies", "/products"]) {
-      expect(SITE_ROUTES.find((r) => r.path === content)?.status).toBe("content")
+    // Sprint 3 and 4: these exist only while the API has published content behind them.
+    for (const content of [
+      "/industries", "/our-work", "/case-studies", "/products",
+      "/procurement", "/procurement/supplier-profile", "/procurement/documents", "/procurement/compliance",
+    ]) {
+      expect(all.find((r) => r.path === content)?.status).toBe("content")
       expect(live).not.toContain(content)
     }
-    for (const future of ["/procurement", "/insights"]) {
-      expect(SITE_ROUTES.find((r) => r.path === future)?.status).toBe("planned")
-    }
+    // Utility routes (form confirmations, secure access) never reach navigation or the sitemap.
+    expect(all.find((r) => r.path === "/procurement/document-request")?.status).toBe("preview")
+    expect(all.some((r) => r.path.startsWith("/procurement/access"))).toBe(false)
+    expect(SITE_ROUTES.find((r) => r.path === "/insights")?.status).toBe("planned")
   })
 })
 

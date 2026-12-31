@@ -7,7 +7,7 @@
  *   - "preview": it renders, but is incomplete. Never linked from public navigation, never in the sitemap.
  *   - "live": complete and reviewed. Can appear in navigation (via the CMS) and the sitemap.
  *   - "cms": rendered from a CMS page. Public, and in the sitemap, only while that page is published.
- *   - "content": rendered from published API content (Sprint 3 portfolio and industries). The route
+ *   - "content": rendered from published API content (Sprint 3 portfolio and industries, Sprint 4 procurement). The route
  *     404s, is dropped from navigation and is left out of the sitemap while it has no published
  *     content; the API sitemap lists it once it does.
  *
@@ -53,7 +53,19 @@ export const SITE_ROUTES: RouteDef[] = [
   { path: "/our-work", title: "Our Work", status: "content", sprint: 3 },
   { path: "/case-studies", title: "Case Studies", status: "content", sprint: 3 },
   { path: "/products", title: "Products", status: "content", sprint: 3 },
-  { path: "/procurement", title: "Procurement", status: "planned", sprint: 4 },
+  {
+    path: "/procurement", title: "Procurement", status: "content", sprint: 4,
+    children: [
+      { path: "/procurement/supplier-profile", title: "Supplier Profile", status: "content", sprint: 4 },
+      { path: "/procurement/capabilities", title: "Corporate Capabilities", status: "content", sprint: 4 },
+      { path: "/procurement/documents", title: "Document Library", status: "content", sprint: 4 },
+      { path: "/procurement/compliance", title: "Compliance & Assurance", status: "content", sprint: 4 },
+      { path: "/procurement/tender-collaboration", title: "Tender Collaboration", status: "content", sprint: 4 },
+      { path: "/procurement/enquiry", title: "Procurement Enquiry", status: "content", sprint: 4 },
+      // Utility routes: never in the sitemap (form confirmation states, secure access links).
+      { path: "/procurement/document-request", title: "Request a Document", status: "preview", sprint: 4 },
+    ],
+  },
   { path: "/our-approach", title: "Our Approach", status: "live", sprint: 2 },
   { path: "/partnerships", title: "Partnerships", status: "live", sprint: 2 },
   { path: "/insights", title: "Insights", status: "planned", sprint: 5 },

@@ -1,9 +1,10 @@
 openapi: 3.1.0
 info:
   title: Whizzonby Platform API
-  version: "1.2.0-sprint3"
+  version: "1.3.0-sprint4"
   description: |
-    Public endpoints consumed server-to-server by the Next.js website (read-only, plus the enquiry submission).
+    Public endpoints consumed server-to-server by the Next.js website (read-only, plus the enquiry, procurement
+    enquiry and document request submissions, and secure document access links).
     Every field is returned only after it has been verified and approved for publication.
     Unpublished fields are omitted, not returned as null.
 servers:
@@ -15,6 +16,8 @@ tags:
   - name: Content
   - name: Enquiries
   - name: Portfolio
+  - name: Procurement
+    description: Sprint 4 procurement centre. Explicit field allowlists; internal records never appear.
 
 paths:
   /health:
@@ -300,6 +303,224 @@ paths:
       responses:
         "200": { description: "{type: project|case_study|product|portfolio, data}; image URLs use /media/preview/{token}/…" }
         "404": { $ref: "#/components/responses/NotFound" }
+  /procurement/overview:
+    get:
+      tags: [Procurement]
+      summary: Procurement centre overview
+      description: |
+        Which procurement sections have approved content (`sections.supplier_profile`, `documents`, `compliance`,
+        `document_request`), published services and industries, up to three approved featured projects, the
+        published capability statement (if any) and the verified procurement contact. Sections without approved
+        content are `false`, so the website omits them rather than showing empty pages.
+      responses:
+        "200": { description: "Envelope with `data`: ProcurementOverview" }
+  /procurement/profile:
+    get:
+      tags: [Procurement]
+      summary: Public supplier profile
+      description: |
+        Company facts come only from verified, published settings (no separate copy). Registrations, company
+        credentials and insurance appear only when verified, current and approved for public display. Supplier
+        identifiers, policy references and coverage amounts are included only with explicit disclosure
+        approval. Individual qualifications are never presented as company accreditation. Returns 404 until
+        the legal name is verified and published.
+      responses:
+        "200": { description: "Envelope with `data`: {available, company, contact, capabilities[], engagement_models[], registrations[], credentials[], insurance[], projects[]}" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /procurement/capabilities:
+    get:
+      tags: [Procurement]
+      summary: Corporate capabilities (the seven published services, procurement view)
+      responses:
+        "200": { description: "Envelope with `data`: {capabilities: [{title, slug, href, summary, capabilities[], deliverables[], technologies[], engagement_models[], industries[], projects[]}], engagement_models[]}" }
+  /procurement/documents:
+    get:
+      tags: [Procurement]
+      summary: Approved, published library documents
+      description: |
+        Lists Public and Available-on-Request documents whose current version is published, cleared, unexpired
+        and not withdrawn. Internal-only documents are never listed. No storage path, checksum, owner or approver
+        is returned.
+      responses:
+        "200":
+          description: Envelope with `data`
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Envelope"
+                  - properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/ProcurementDocumentSummary" } }
+  /procurement/documents/{slug}:
+    get:
+      tags: [Procurement]
+      summary: One listed document
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: "Envelope with `data`: ProcurementDocumentSummary" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /procurement/documents/{slug}/file:
+    get:
+      tags: [Procurement]
+      summary: Download a Public document
+      description: |
+        Streams the current published version of a **Public** document as `application/pdf` (`attachment`,
+        `nosniff`, a sandboxing CSP, `noindex`) and records the download. Available-on-Request and Internal
+        documents, unknown slugs and unavailable versions all return 404.
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: PDF file, content: { application/pdf: {} } }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /procurement/compliance:
+    get:
+      tags: [Procurement]
+      summary: Approved compliance statements
+      description: |
+        Published statements only, each with its `basis` (implemented control, internal commitment, approved
+        policy, independent credential), so policies and commitments are never presented as independent
+        certification. Verified credentials and insurance are included under the same rules as the profile.
+      responses:
+        "200": { description: "Envelope with `data`: {available, topics[], credentials[], insurance[], registrations[], policies[]}" }
+        "404": { description: "Nothing approved to show yet" }
+  /procurement/enquiries:
+    post:
+      tags: [Procurement]
+      summary: Submit a procurement enquiry (Next.js server action only)
+      description: |
+        Stored as an ordinary enquiry (category `procurement`) with procurement details (ADR-030). It shares
+        the enquiry rate limits, anti-spam rules, duplicate handling and response shapes of `POST /enquiries`.
+        No attachments are accepted.
+      parameters:
+        - { name: X-Internal-Token, in: header, required: false, schema: { type: string } }
+        - { name: X-Client-IP, in: header, required: false, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [full_name, email, organisation, organisation_type, country, requirement_type, description, privacy_acknowledged]
+              properties:
+                full_name: { type: string, minLength: 2, maxLength: 120 }
+                email: { type: string, format: email, maxLength: 254 }
+                organisation: { type: string, minLength: 2, maxLength: 160 }
+                organisation_type: { type: string, enum: [government_department, local_authority, ngo, international_development, education, healthcare, private_sector, technology_contractor, other] }
+                job_title: { type: [string, "null"], maxLength: 120 }
+                country: { type: string, description: "ISO 3166-1 alpha-2", minLength: 2, maxLength: 2 }
+                requirement_type: { type: string, enum: [tender_opportunity, pre_market_engagement, direct_requirement, subcontracting, supplier_information, other] }
+                services: { type: [array, "null"], maxItems: 7, items: { type: string, description: "Published service slug" } }
+                opportunity_title: { type: [string, "null"], maxLength: 200 }
+                tender_reference: { type: [string, "null"], maxLength: 120 }
+                estimated_value: { type: [number, "null"], minimum: 0, description: "As published by the buyer" }
+                currency: { type: [string, "null"], enum: [GBP, EUR, USD, GHS, NGN, KES, ZAR, XOF, XAF, CAD, AUD, CHF, null], description: "Required with estimated_value" }
+                submission_deadline: { type: [string, "null"], format: date, description: "Today or later, within 3 years" }
+                procurement_stage: { type: [string, "null"], enum: [planning, market_engagement, tender_open, evaluation, awarded, not_sure, null] }
+                engagement_model: { type: [string, "null"], enum: [fixed_scope, discovery, dedicated_capacity, implementation, subcontracting, systems_integration, modernisation, support, not_sure, null] }
+                description: { type: string, minLength: 20, maxLength: 5000 }
+                privacy_acknowledged: { type: boolean, const: true }
+                website: { type: [string, "null"], description: "Honeypot. Must be empty." }
+                form_elapsed_ms: { type: [integer, "null"] }
+      responses:
+        "201": { description: "Accepted; `data.reference`" }
+        "200": { description: "Duplicate of a recent submission; original reference" }
+        "422": { description: "Validation failed; `error.details` maps field names to messages" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /procurement/document-requests:
+    post:
+      tags: [Procurement]
+      summary: Request a restricted document (Next.js server action only)
+      description: |
+        Only Available-on-Request documents can be requested; any other slug fails validation without revealing
+        whether it exists. Requests are never approved automatically: staff review each one. Rate limited per IP
+        (5 per hour, 20 per day by default). Duplicates (same email, document and purpose) return the original
+        reference. Silently discarded spam returns the same shape.
+      parameters:
+        - { name: X-Internal-Token, in: header, required: false, schema: { type: string } }
+        - { name: X-Client-IP, in: header, required: false, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [document, full_name, email, organisation, purpose, privacy_acknowledged]
+              properties:
+                document: { type: string, maxLength: 100, pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+                full_name: { type: string, minLength: 2, maxLength: 120 }
+                email: { type: string, format: email, maxLength: 254 }
+                organisation: { type: string, minLength: 2, maxLength: 160 }
+                job_title: { type: [string, "null"], maxLength: 120 }
+                country: { type: [string, "null"], minLength: 2, maxLength: 2 }
+                procurement_reference: { type: [string, "null"], maxLength: 120 }
+                purpose: { type: string, minLength: 20, maxLength: 2000 }
+                privacy_acknowledged: { type: boolean, const: true }
+                website: { type: [string, "null"], description: "Honeypot. Must be empty." }
+                form_elapsed_ms: { type: [integer, "null"] }
+      responses:
+        "201": { description: "Accepted; `data.reference` (DR- followed by 8 characters)" }
+        "200": { description: "Duplicate; original reference" }
+        "422": { description: "Validation failed" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /procurement/access/{token}:
+    get:
+      tags: [Procurement]
+      summary: Describe a secure access link (Next.js server only)
+      description: |
+        Requires `X-Internal-Token`. Returns what the access page may show: document title, version, issue date,
+        file type and size, request reference, expiry, remaining downloads, whether email verification is
+        required, and a masked recipient address. Guessed, malformed, expired, revoked and exhausted tokens, and
+        links to withdrawn, superseded, expired or internal-only documents all return the same 404. Rate limited
+        per IP. Responses are `private, no-store`, `noindex`, `Referrer-Policy: no-referrer`. `HEAD` is used by
+        `proxy.ts` to validate a link before rendering.
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string, pattern: "^[A-Za-z0-9]{64}$" } }
+        - { name: X-Internal-Token, in: header, required: true, schema: { type: string } }
+        - { name: X-Access-Session, in: header, required: false, schema: { type: string }, description: "Verified download session, for documents that need email verification" }
+      responses:
+        "200": { description: "Envelope with `data`: AccessDescription" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /procurement/access/{token}/code:
+    post:
+      tags: [Procurement]
+      summary: Send a one-time code to the approved address
+      description: Sends a 6-digit code valid for 10 minutes, at most 5 codes per grant. The response doesn't reveal the address.
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string } }
+        - { name: X-Internal-Token, in: header, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "`data.sent: true`" }
+        "429": { description: "No more codes for this link (`limit_reached`)" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /procurement/access/{token}/verify:
+    post:
+      tags: [Procurement]
+      summary: Verify the one-time code
+      description: At most 5 attempts per code. A correct code returns a session secret, which the website stores in an HttpOnly cookie for a 30-minute download session.
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string } }
+        - { name: X-Internal-Token, in: header, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [code], properties: { code: { type: string, pattern: "^[0-9]{6}$" } } }
+      responses:
+        "200": { description: "`data.session` (shown once) and `data.expires_in` (seconds)" }
+        "422": { description: "Incorrect or expired code (`invalid_code`)" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /procurement/access/{token}/file:
+    get:
+      tags: [Procurement]
+      summary: Download the granted document version
+      description: Re-checks the grant, download limit and (where required) the verified session, counts and audits the download, and streams the PDF. Anything else returns 404.
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string } }
+        - { name: X-Internal-Token, in: header, required: true, schema: { type: string } }
+        - { name: X-Access-Session, in: header, required: false, schema: { type: string } }
+      responses:
+        "200": { description: PDF file, content: { application/pdf: {} } }
+        "404": { $ref: "#/components/responses/NotFound" }
 components:
   headers:
     RequestId:
@@ -321,6 +542,25 @@ components:
           schema: { $ref: "#/components/schemas/Error" }
 
   schemas:
+    ProcurementDocumentSummary:
+      type: object
+      description: The only document fields ever exposed publicly.
+      required: [title, slug, category, access, version, file_type, size_bytes]
+      properties:
+        title: { type: string }
+        slug: { type: string }
+        description: { type: [string, "null"] }
+        category: { type: object, properties: { value: { type: string, enum: [corporate, technical, policy, assurance] }, label: { type: string } } }
+        access: { type: string, enum: [download, request], description: "download = Public; request = Available on Request" }
+        version: { type: string }
+        issue_date: { type: [string, "null"], format: date }
+        review_date: { type: [string, "null"], format: date }
+        expiry_date: { type: [string, "null"], format: date }
+        file_type: { type: string, example: PDF }
+        size_bytes: { type: integer }
+        page_count: { type: [integer, "null"] }
+        download_path: { type: [string, "null"], description: "Website path, Public documents only" }
+        is_capability_statement: { type: boolean }
     Meta:
       type: object
       required: [request_id]

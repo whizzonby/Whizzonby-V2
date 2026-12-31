@@ -33,6 +33,23 @@ dataset('protected admin routes', [
     'technologies' => ['/admin/technologies', Permission::PortfolioView],
     'industries' => ['/admin/industries', Permission::IndustriesView],
     'create industry' => ['/admin/industries/create', Permission::IndustriesManage],
+    // Sprint 4: procurement
+    'procurement overview' => ['/admin/procurement', Permission::ProcurementView],
+    'opportunities' => ['/admin/procurement/opportunities', Permission::OpportunitiesView],
+    'create opportunity' => ['/admin/procurement/opportunities/create', Permission::OpportunitiesManage],
+    'procurement enquiries' => ['/admin/procurement/enquiries', Permission::EnquiriesView],
+    'document requests' => ['/admin/procurement/document-requests', Permission::RequestsView],
+    'document library' => ['/admin/procurement/documents', Permission::DocumentsView],
+    'create document' => ['/admin/procurement/documents/create', Permission::DocumentsManage],
+    'capability statements' => ['/admin/procurement/capability-statements', Permission::ProcurementView],
+    'create capability statement' => ['/admin/procurement/capability-statements/create', Permission::CapabilitiesGenerate],
+    'supplier registrations' => ['/admin/procurement/supplier-registrations', Permission::ProcurementView],
+    'credentials' => ['/admin/procurement/credentials', Permission::ProcurementView],
+    'insurance' => ['/admin/procurement/insurance', Permission::ProcurementView],
+    'create insurance' => ['/admin/procurement/insurance/create', Permission::ProcurementManage],
+    'readiness checklist' => ['/admin/procurement/readiness', Permission::ProcurementView],
+    'compliance statements' => ['/admin/procurement/compliance', Permission::ProcurementView],
+    'deadlines' => ['/admin/procurement/deadlines', Permission::ProcurementView],
 ]);
 
 it('enforces permissions on every protected admin route', function (string $url, Permission $permission) {

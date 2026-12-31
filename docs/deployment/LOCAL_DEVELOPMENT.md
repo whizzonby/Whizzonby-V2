@@ -116,3 +116,18 @@ The test suite refuses to run against any database other than `whizzonby_test`.
 - Backend tests never call the frontend (`phpunit.xml` blanks `FRONTEND_INTERNAL_URL`).
 - PostgreSQL hardening: [POSTGRESQL_HARDENING.md](POSTGRESQL_HARDENING.md).
 - Low memory: running `artisan serve`, `pnpm dev`, a queue worker and Playwright together needs several GB free. Stop the production-build server when not testing it.
+
+## Sprint 4 additions
+
+- **Seeding:** `ProcurementSeeder` runs from `DatabaseSeeder` and again from `ContentSeeder`, so the procurement navigation is created whichever runs first. It is idempotent: templates, a readiness checklist with every item Missing, draft compliance statements. No company records.
+- **Fixtures:** `php artisan procurement:fixtures` creates `[DEV FIXTURE]` company facts (only where no real published fact exists), four documents (public, on request, on request with email verification, internal only), a published capability statement, supplier records, opportunities and requests, all through the real workflows. `--remove` restores the previous state. The procurement Playwright spec needs them. Never available in production.
+- **Sample PDFs:** `php artisan procurement:sample-statements --out=../../docs/screenshots/sprint-4/pdfs` renders all seven variants plus two stress cases (long content, missing optional fields) with a development watermark. Check them with `python apps/web/scripts/pdf-qa.py docs/screenshots/sprint-4/pdfs --images` (needs `pip install pymupdf`): A4 size, embedded fonts, page numbers, clipping, overlaps, watermark, selectable text, and a PNG per page.
+- **Scheduler:** `php artisan schedule:work` runs `procurement:reminders` (every 15 minutes, idempotent), `procurement:refresh` (daily: expiry statuses, statement integrity) and `procurement:prune` (daily retention). Reminder emails need the queue worker.
+- **Private storage:** documents in `apps/backend/storage/app/procurement-documents`, supplier evidence in `storage/app/procurement-evidence` (both git-ignored). Dompdf font cache in `storage/framework/cache/dompdf`.
+- **Settings (`.env`, optional):** `PROCUREMENT_REMINDER_OFFSETS` (default `30d,14d,7d,3d,24h`), `PROCUREMENT_ACCESS_TTL_DAYS` (14), `PROCUREMENT_ACCESS_MAX_DOWNLOADS` (10), `RATE_LIMIT_DOCUMENT_REQUESTS_PER_HOUR` / `_PER_DAY` (5 / 20), `RATE_LIMIT_PROCUREMENT_ACCESS` (20 per minute), and `PROCUREMENT_*_RETENTION_DAYS` (proposed defaults pending owner review).
+- **Secure access links** need the same `INTERNAL_API_TOKEN` in both apps: `proxy.ts` validates each token against the API before rendering.
+- **Lighthouse:** `CHROME_PATH=… node apps/web/scripts/lighthouse-run.mjs <outDir> mobile 3 "" procurement …` against a production build (`pnpm build && pnpm start --port 3100`). Stop the server afterwards to free memory.
+- **Screenshots:** `DEV_ADMIN_PASSWORD=… node apps/web/scripts/capture-sprint4.mjs` writes to `docs/screenshots/sprint-4/` (fixtures required; reset the dev Super Administrator's MFA first).
+- **Windows only:** Filament builds its font stylesheet URL with `DIRECTORY_SEPARATOR`, giving a broken `/fonts/filament/filament/interindex.css`. `App\Filament\Support\PortableFont` rewrites it on Windows; Linux servers are unaffected.
+- **Docker** is still unavailable on this machine (the WSL engine doesn't start), so the Compose environment (Redis, MinIO, Mailpit, workers) has not been tested in Sprint 4.
+

@@ -9,7 +9,7 @@ Telephone: {!! $e->phone ?? 'Not provided' !!}
 Country: {!! config('countries.'.$e->country, $e->country) !!}
 Budget: {!! $e->budget?->label() ?? 'Not provided' !!}
 Expected start: {!! $e->expected_start?->format('j F Y') ?? 'Not provided' !!}
-@foreach ($e->contextLines() as $label => $value)
+@foreach ($e->contextLines() + ($e->procurementDetail?->lines() ?? []) as $label => $value)
 {!! $label !!}: {!! $value !!}
 @endforeach
 

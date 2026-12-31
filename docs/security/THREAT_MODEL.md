@@ -75,3 +75,32 @@ New assets: **portfolio claims** (credibility), **private evidence** (may includ
 | **S**poofing / **R**epudiation | Approver denies approving a claim | Reviewer, date and fingerprint recorded in append-only history plus audit | Low |
 | **E**levation of privilege | Content Manager approves their own claims | `portfolio.approve` not granted; enforced server-side | Low |
 | **I**nformation disclosure | Open redirect or `javascript:` link via product URLs | https-only validation, store host pinning, verified flag | Low |
+
+## Sprint 4 additions (procurement)
+
+### New assets
+Restricted and internal procurement documents; supplier evidence (registration confirmations, certificates, insurance schedules); insurance policy numbers and supplier identifiers; internal tender opportunities, decisions and notes; document requesters' personal data; access tokens and verification codes.
+
+### New trust boundaries
+Visitor ↔ Next.js access page and download routes; Next.js ↔ API access endpoints (internal token); administrator uploads ↔ private storage; generated PDFs ↔ Dompdf.
+
+### STRIDE
+
+| Threat | Example | Mitigation |
+|---|---|---|
+| Spoofing | Someone forwards or guesses an access link | ~381-bit tokens; hashed at rest; expiry, limits, revocation; optional email code; uniform 404; rate limiting. Bearer limitation documented. |
+| Spoofing | Requester gives someone else's email | Link goes only to the given address; approval is a human decision; neutral emails reveal nothing about the document |
+| Tampering | Replacing an approved file | Versions immutable; SHA-256 recorded at every step; new file = new version = fresh approval |
+| Tampering | Changing a capability statement's claims after approval | Frozen snapshot + checksum; integrity check withdraws the PDF when a source claim is no longer approved |
+| Tampering | Malicious PDF upload (scripts, launch actions) | Byte-level type check, active-content rejection, quarantine, manual security review before approval |
+| Repudiation | "I didn't approve that" | Append-only approval and status histories with user and time; audit log |
+| Information disclosure | Internal document or opportunity exposed through the API | Allowlisted read model; internal visibility never listed; no public opportunity route; tests assert absence |
+| Information disclosure | IDOR on downloads (guessing slugs or UUIDs) | Public route serves only public, published, unexpired, cleared versions; restricted files only via grants bound to a version; admin route permission-checked |
+| Information disclosure | A document reclassified as Internal Only is still reachable through links issued earlier | Grants re-check the document's visibility on every use; Internal Only blocks all grant access (regression test added in Sprint 4 review) |
+| Information disclosure | Token leakage via referrer, cache or logs | `no-referrer`, `no-store`, `noindex`; tokens never logged; access pages have no third-party resources |
+| Information disclosure | SSRF or local file read through the PDF renderer | Remote disabled; chroot to `resources/pdf`; no user HTML, URLs or paths reach the renderer |
+| Denial of service | Request or code-guessing floods | Per-visitor rate limits; per-code attempt limits; per-link code budget |
+| Elevation of privilege | A preparer approving their own document | Separate permissions; workflow services enforce them; model hooks block direct status writes |
+
+### Residual risks
+No automated malware scanning; bearer links; cold-start proxy bypass (no data exposed); approvals not four-eyes by default. See SECURITY_BASELINE.md.

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Enquiries\Mail;
 
+use App\Modules\Enquiries\EnquiryCategory;
 use App\Modules\Enquiries\Models\Enquiry;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -21,7 +22,9 @@ class EnquiryAcknowledgement extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: "We've received your enquiry ({$this->enquiry->reference})");
+        $kind = $this->enquiry->category === EnquiryCategory::Procurement ? 'procurement enquiry' : 'enquiry';
+
+        return new Envelope(subject: "We've received your {$kind} ({$this->enquiry->reference})");
     }
 
     public function content(): Content

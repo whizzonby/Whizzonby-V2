@@ -82,3 +82,31 @@ Reporting a vulnerability: `security.txt` appears automatically once **Settings 
 | Rich text | Overviews, challenges, solutions, industry text sanitised on save (allowlist) | `HtmlSanitizer` | `PortfolioAdminTest` |
 | Enquiry context | Slugs only; unpublished or unknown references dropped server-side | `StoreEnquiryRequest`, `EnquiryService` | `PublicPortfolioApiTest` |
 | Robustness | Frontend revalidation failure never blocks an admin save | `RevalidateFrontend` | `PortfolioAdminTest` |
+
+## Controls added in Sprint 4 (procurement)
+
+| Area | Control | Evidence |
+|---|---|---|
+| Document storage | Private disks (`procurement_documents`, `procurement_evidence`) with no web route; UUID file names; original names kept as labels only | `config/filesystems.php`, `DocumentStorage` |
+| Upload validation | PDF only, decided from the bytes (finfo, `%PDF-` header, `%%EOF`); 20 MB limit; encrypted PDFs refused; active content (JavaScript, Launch, EmbeddedFile, RichMedia, XFA, including hex-escaped names) refused; auto-run actions flagged | `DocumentStorage::inspect`, DocumentLibraryTest |
+| Malware handling | **No scanner available: this is not malware scanning.** Every upload is quarantined until a person with `procurement.documents.security_review` records a review; approval is impossible before that | `DocumentWorkflow::approvalBlockers` |
+| Immutability | Version files, checksums and identity can never change; details freeze at submission; approvals append-only with the SHA-256 | `DocumentVersion` hooks, tests |
+| Restricted delivery | 64-character random tokens (~381 bits), SHA-256 hashed at rest, bound to one request and one version; expiry; download limit (row-locked counter); revocation on request revocation, withdrawal, expiry, archive or supersession; uniform 404 for any failure | `AccessGrant`, `AccessService`, DocumentRequestTest |
+| Bearer limitation | Links are bearer credentials. Optional one-time email code (HMAC-hashed, 10 min, 5 attempts, 5 codes per link) opens a 30-minute session held in an HttpOnly, SameSite=Strict cookie scoped to the link's path | `AccessService`, `actions.ts` |
+| Token confidentiality | Tokens are redeemable only server-to-server (internal token); never logged or audited (grant IDs are); `Referrer-Policy: no-referrer`, `no-store`, `noindex, noarchive` on access pages, downloads and API responses; robots Disallow | `proxy.ts`, `next.config.ts`, `ProcurementController` |
+| Real status codes | Invalid preview and access tokens are rejected in `proxy.ts` before rendering starts, so the response is a real 404 (Sprint 3 known issue resolved) | E2E and HEAD tests |
+| PDF generation isolation | Dompdf with remote resources, JavaScript and PHP disabled; local file access chrooted to `resources/pdf` (approved fonts and logo); input is a data snapshot rendered by an escaping Blade template, never user HTML, URLs or paths | `PdfRenderer` |
+| Public API | Explicit field allowlists in `PublicProcurement`; no opportunities, private identifiers, policy numbers, evidence, admin identities, storage paths, tokens or unapproved documents | SupplierProfileTest, DocumentLibraryTest |
+| Header hardening | `SecurityHeaders` no longer weakens a stricter `Referrer-Policy`, CSP or `X-Robots-Tag` set by a controller (bug found by tests in Sprint 4) | `SecurityHeaders` |
+| Rate limiting | Document requests (5/hour, 20/day per visitor hash); access-link redemption (20/min); procurement enquiries share the enquiry limits | `AppServiceProvider` |
+| Queued email | Idempotent (ledger keyed per message), encrypted job payloads (`ShouldBeEncrypted`), access emails re-check the grant before sending; documents never attached | `SendProcurementEmail` |
+| Timezones | Deadline instants stored in UTC (database session pinned to UTC; models convert before saving) | `StoresInstantsInAppTimezone`, OpportunityTest |
+| Fixtures | `procurement:fixtures` refuses to run in production; fixture records are flagged and excluded from production public queries | `ProcurementFixtures` |
+
+### Accepted risks and follow-ups (Sprint 4)
+
+- **No malware scanner.** Mitigated by quarantine plus manual review; recommend ClamAV (or a managed scanner) in production (Sprint 7/8).
+- **Bearer links.** Documented; email verification available per document. Not proof of identity.
+- **Cold-start proxy bypass.** In the standalone production build, the very first request a fresh Next.js process serves was observed to skip `proxy.ts` (an invalid token then returns the not-found page with HTTP 200; no data is exposed: the page validates again and is `noindex`, `no-store`). Every subsequent request is gated. Mitigation: a warm-up/health request on start (Sprint 8 deployment). Re-test on Next.js upgrades.
+- **Local log mailer** writes full email bodies, including access links, to `storage/logs` in development. Never use the log mailer in a shared environment.
+- **Four-eyes approval** (approver ≠ uploader) is not enforced; owner decision pending.

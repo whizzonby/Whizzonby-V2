@@ -27,10 +27,6 @@ use Illuminate\Support\Facades\Log;
 class EnquiryService
 {
     /**
-     * @param  array<string,mixed>  $data  validated input from StoreEnquiryRequest
-     * @return array{reference: string, duplicate: bool, enquiry: Enquiry}
-     */
-    /**
      * Links the enquiry to the published page it came from (Sprint 3 §37). Each reference is
      * re-checked against published content; anything unpublished, archived or unknown is
      * dropped silently, so a stale link never blocks an enquiry and a draft is never referenced.
@@ -60,7 +56,12 @@ class EnquiryService
         }
     }
 
-    public function submit(array $data, string $clientIpHash, ?string $spamReason = null): array
+    /**
+     * @param  array<string,mixed>  $data  validated input
+     * @param  (callable(Enquiry): void)|null  $extend  stores module-specific details (e.g. procurement) in the same transaction
+     * @return array{reference: string, duplicate: bool, enquiry: Enquiry}
+     */
+    public function submit(array $data, string $clientIpHash, ?string $spamReason = null, ?callable $extend = null): array
     {
         $fingerprint = hash('sha256', mb_strtolower(trim((string) $data['email'])).'|'.$data['category'].'|'.preg_replace('/\s+/', ' ', mb_strtolower(trim((string) $data['description']))));
 
@@ -74,7 +75,7 @@ class EnquiryService
 
         $spamReason ??= $this->contentSpamReason((string) $data['description']);
 
-        $enquiry = DB::transaction(function () use ($data, $clientIpHash, $fingerprint, $spamReason) {
+        $enquiry = DB::transaction(function () use ($data, $clientIpHash, $fingerprint, $spamReason, $extend) {
             $category = EnquiryCategory::from($data['category']);
 
             $e = new Enquiry;
@@ -97,6 +98,9 @@ class EnquiryService
             $e->ip_hash = $clientIpHash;
             $e->fingerprint = $fingerprint;
             $e->save();
+            if ($extend !== null) {
+                $extend($e);
+            }
 
             return $e;
         });

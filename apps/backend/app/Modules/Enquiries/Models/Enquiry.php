@@ -12,12 +12,14 @@ use App\Modules\Portfolio\Models\CaseStudy;
 use App\Modules\Portfolio\Models\Industry;
 use App\Modules\Portfolio\Models\Product;
 use App\Modules\Portfolio\Models\Project;
+use App\Modules\Procurement\Models\EnquiryProcurementDetail;
 use Database\Factories\EnquiryFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /**
@@ -53,6 +55,7 @@ use Illuminate\Support\Carbon;
  * @property ?int $case_study_id
  * @property ?int $industry_id
  * @property Carbon $created_at
+ * @property-read ?EnquiryProcurementDetail $procurementDetail
  */
 class Enquiry extends Model
 {
@@ -140,6 +143,12 @@ class Enquiry extends Model
             'Related product' => $this->product?->name,
             'Related industry' => $this->industry?->title,
         ]);
+    }
+
+    /** Procurement-specific fields (Sprint 4), present only for procurement enquiries. @return HasOne<EnquiryProcurementDetail, $this> */
+    public function procurementDetail(): HasOne
+    {
+        return $this->hasOne(EnquiryProcurementDetail::class);
     }
 
     /** @return HasMany<EnquiryNote, $this> */

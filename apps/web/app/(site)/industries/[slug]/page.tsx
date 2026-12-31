@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { AccentRule, ConversionBand, DirectoryList, Eyebrow, PageHero, Prose, RuleList } from "@/components/editorial"
@@ -35,6 +36,9 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
 }
 
 /** Industry template (spec §18): capability-oriented, never claims of past sector work. */
+/** Sectors that typically buy through formal procurement (Sprint 4 §39). */
+const PROCUREMENT_SECTORS = new Set(["government-public-sector", "international-development", "education", "healthcare", "financial-services"])
+
 export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
   const { slug } = await params
   const industry = await getIndustry(slug)
@@ -156,6 +160,22 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           <Container className="grid gap-12 lg:grid-cols-12">
             <div className="flex flex-col gap-4 lg:col-span-4"><Eyebrow>Questions</Eyebrow><h2 id="faq-title" className="type-h3">Frequently asked questions</h2></div>
             <div className="lg:col-span-8"><FaqList items={industry.faqs} structuredData /></div>
+          </Container>
+        </Section>
+      ) : null}
+
+      {/* Sprint 4: procurement centre links for sectors that usually buy through formal procurement. */}
+      {PROCUREMENT_SECTORS.has(industry.slug) ? (
+        <Section spacing="compact" aria-labelledby="industry-procurement-title">
+          <Container className="grid gap-6 border-t-2 border-navy pt-8 lg:grid-cols-12 lg:items-center">
+            <div className="flex flex-col gap-2 lg:col-span-8">
+              <h2 id="industry-procurement-title" className="type-h4">Buying through a procurement process?</h2>
+              <p className="type-body text-muted-foreground">Our procurement centre brings together our capabilities, supplier information and documents for evaluation teams.</p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+              <Link href="/procurement" className="inline-flex min-h-11 items-center border border-navy px-5 type-button text-navy hover:bg-navy hover:text-white">Procurement centre</Link>
+              <Link href="/procurement/enquiry" className="inline-flex min-h-11 items-center type-button text-blue underline underline-offset-4">Procurement enquiry</Link>
+            </div>
           </Container>
         </Section>
       ) : null}

@@ -2,7 +2,7 @@
 
 Source of truth: `App\Modules\Identity\Permission` (permissions) and `App\Modules\Identity\Role` (built-in roles and their default permissions). Synced to the database by `RolesAndPermissionsSeeder` (safe to re-run).
 
-## Permissions that exist (Sprints 1–3)
+## Permissions that exist (Sprints 1–4)
 
 Only permissions for implemented features are defined.
 
@@ -29,6 +29,21 @@ Only permissions for implemented features are defined.
 | `portfolio.archive` | Archive and restore; delete drafts (Sprint 3) |
 | `portfolio.evidence` | View and manage **private evidence** (Sprint 3) |
 | `industries.view` / `industries.manage` | Industry pages (Sprint 3) |
+| `procurement.view` | Procurement overview, supplier records, readiness, capability statements (Sprint 4) |
+| `procurement.manage` | Edit registrations, credentials, insurance, readiness, compliance statements (Sprint 4) |
+| `procurement.verify` | **Verify supplier records, approve their public display, approve compliance statements** (Sprint 4) |
+| `procurement.opportunities.view` / `.manage` | Internal tender opportunity register, checklists, requirements, milestones (Sprint 4) |
+| `procurement.opportunities.decide` | **Record go/no-go decisions, submissions and outcomes** (Sprint 4) |
+| `procurement.documents.view` / `.manage` | Document library; create documents and upload versions; submit (Sprint 4) |
+| `procurement.documents.security_review` | **Release uploads from quarantine** (record the manual security review) (Sprint 4) |
+| `procurement.documents.approve` | **Approve document versions** (Sprint 4) |
+| `procurement.documents.publish` | Publish, withdraw, archive versions; change document visibility (Sprint 4) |
+| `procurement.documents.restricted` | Download on-request, internal and unpublished files in the admin (Sprint 4) |
+| `procurement.requests.view` | Read document requests, **including personal data** (Sprint 4) |
+| `procurement.requests.decide` | Approve, decline and revoke document access (Sprint 4) |
+| `procurement.capabilities.generate` | Prepare capability statements, preview, submit, start revisions (Sprint 4) |
+| `procurement.capabilities.approve` | **Approve statements (generates the frozen PDF)** (Sprint 4) |
+| `procurement.capabilities.publish` | Publish and withdraw statements in the library (Sprint 4) |
 
 ## Role matrix
 
@@ -62,6 +77,17 @@ Only permissions for implemented features are defined.
 | portfolio.evidence | ✔ | ✔ | | ✔ | | | |
 | industries.view | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | industries.manage | ✔ | ✔ | ✔ | | | | |
+| procurement.view | ✔ | ✔ | | ✔ | ✔ | | |
+| procurement.manage | ✔ | ✔ | | | ✔ | | |
+| procurement.verify | ✔ | ✔ | | | | | |
+| procurement.opportunities.view/manage | ✔ | ✔ | | ✔ | ✔ | | |
+| procurement.opportunities.decide | ✔ | ✔ | | | ✔ | | |
+| procurement.documents.view | ✔ | ✔ | | ✔ | ✔ | | |
+| procurement.documents.manage/publish/restricted | ✔ | ✔ | | | ✔ | | |
+| procurement.documents.security_review/approve | ✔ | ✔ | | | | | |
+| procurement.requests.view/decide | ✔ | ✔ | | | ✔ | | |
+| procurement.capabilities.generate/publish | ✔ | ✔ | | | ✔ | | |
+| procurement.capabilities.approve | ✔ | ✔ | | | | | |
 
 Enquiries contain personal data, so they are granted only to roles that handle them (Business Development and Procurement Managers); Content and Marketing Managers and Viewers can't see them. Marketing Managers remain read-only until their module exists. `RolesAndPermissionsSeeder` grants newly introduced permissions to existing built-in roles without removing customisations. Each future module adds its permissions and grants them in `Role::defaultPermissions()`.
 
@@ -90,3 +116,15 @@ Enquiries contain personal data, so they are granted only to roles that handle t
 - Archived records are read-only until restored; published records can't be deleted (unpublish or archive first).
 - Evidence is invisible (tab hidden, policy denied) to roles without `portfolio.evidence`.
 - Preview links are issued only to signed-in users with `portfolio.view` and stop working when the issuer is deactivated.
+
+## Sprint 4 structural rules (procurement)
+
+- **Content Managers, Marketing Managers and Viewers have no procurement access** by default: procurement holds confidential evidence, insurance details and buyer personal data.
+- **Approval is separate from preparation.** Procurement Managers prepare, submit and publish, but approving document versions, approving capability statements, verifying supplier records and releasing uploads from quarantine stay with Administrators.
+- Document status, opportunity status and decisions, and capability statement status change only through their workflow services (`DocumentWorkflow`, `OpportunityWorkflow`, `CapabilityStatements`). Model hooks refuse any other change, even for a Super Administrator.
+- Verification and public display of supplier records require `procurement.verify`, enforced in the model as well as the form. Changing a material field drops verification in the same save.
+- Changing a document's visibility requires `procurement.documents.publish` (enforced in the model).
+- Approval history, opportunity status history and generated capability statement versions are append-only.
+- Records with history are archived, not deleted. Unverified supplier records may be deleted by managers.
+- Restricted files are never served by a public route. Admin downloads check the permission per visibility and status; quarantined files are offered only to security reviewers.
+- The role × route matrix test (`tests/Feature/Admin/AuthorisationTest.php`) covers every procurement admin page for all seven roles.

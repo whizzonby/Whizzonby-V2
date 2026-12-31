@@ -5,8 +5,8 @@ namespace App\Modules\Identity;
 /**
  * The permissions that exist in the platform.
  *
- * Only implemented features have permissions. Later modules (CRM, procurement and so on)
- * add their own permissions when they are built.
+ * Only implemented features have permissions. Later modules (CRM and so on) add their own
+ * permissions when they are built.
  * See docs/security/ACCESS_CONTROL.md.
  */
 enum Permission: string
@@ -67,6 +67,35 @@ enum Permission: string
     case IndustriesView = 'industries.view';
     case IndustriesManage = 'industries.manage';
 
+    // Sprint 4: Procurement. Approval, verification and publication are separate from editing
+    // (spec §35), and none of these is granted to Content Managers.
+    case ProcurementView = 'procurement.view';
+    /** Registrations, credentials, insurance, readiness and compliance topics (editing). */
+    case ProcurementManage = 'procurement.manage';
+    /** Verify registrations, credentials and insurance; approve public disclosure and compliance topics. */
+    case ProcurementVerify = 'procurement.verify';
+    case OpportunitiesView = 'procurement.opportunities.view';
+    case OpportunitiesManage = 'procurement.opportunities.manage';
+    /** Record go/no-go decisions, submissions and awards. */
+    case OpportunitiesDecide = 'procurement.opportunities.decide';
+    case DocumentsView = 'procurement.documents.view';
+    /** Create documents, upload versions, submit them for approval. */
+    case DocumentsManage = 'procurement.documents.manage';
+    /** Record the security review that releases an upload from quarantine. */
+    case DocumentsSecurityReview = 'procurement.documents.security_review';
+    case DocumentsApprove = 'procurement.documents.approve';
+    /** Publish, withdraw and archive approved versions. */
+    case DocumentsPublish = 'procurement.documents.publish';
+    /** Download restricted and internal files in the admin panel. */
+    case DocumentsRestricted = 'procurement.documents.restricted';
+    /** Document requests contain personal data. */
+    case RequestsView = 'procurement.requests.view';
+    /** Approve, decline and revoke document access. */
+    case RequestsDecide = 'procurement.requests.decide';
+    case CapabilitiesGenerate = 'procurement.capabilities.generate';
+    case CapabilitiesApprove = 'procurement.capabilities.approve';
+    case CapabilitiesPublish = 'procurement.capabilities.publish';
+
     public function label(): string
     {
         return match ($this) {
@@ -105,6 +134,23 @@ enum Permission: string
             self::PortfolioEvidence => 'View and manage private project evidence',
             self::IndustriesView => 'View industry pages',
             self::IndustriesManage => 'Create, edit and publish industry pages',
+            self::ProcurementView => 'View the procurement centre',
+            self::ProcurementManage => 'Manage registrations, credentials, insurance, readiness and compliance topics',
+            self::ProcurementVerify => 'Verify supplier records and approve their public disclosure',
+            self::OpportunitiesView => 'View tender opportunities',
+            self::OpportunitiesManage => 'Create and update tender opportunities',
+            self::OpportunitiesDecide => 'Record go/no-go decisions, submissions and awards',
+            self::DocumentsView => 'View the procurement document library',
+            self::DocumentsManage => 'Create procurement documents and upload versions',
+            self::DocumentsSecurityReview => 'Record security reviews of uploaded documents',
+            self::DocumentsApprove => 'Approve procurement document versions',
+            self::DocumentsPublish => 'Publish, withdraw and archive procurement documents',
+            self::DocumentsRestricted => 'Download restricted and internal procurement files',
+            self::RequestsView => 'View document requests (personal data)',
+            self::RequestsDecide => 'Approve, decline and revoke document access',
+            self::CapabilitiesGenerate => 'Prepare and generate capability statements',
+            self::CapabilitiesApprove => 'Approve capability statements',
+            self::CapabilitiesPublish => 'Publish and withdraw capability statements',
         };
     }
 

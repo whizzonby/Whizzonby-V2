@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RolesAndPermissionsSeeder::class,
             NavigationMenusSeeder::class,
+            // Sprint 4: templates, the readiness checklist (all Missing) and draft compliance statements.
+            ProcurementSeeder::class,
         ]);
     }
 }

@@ -8,7 +8,7 @@ import { env } from "@/lib/env"
  * edits appear without waiting for the cache lifetime to expire. Requires the shared secret.
  * Only known tags are accepted.
  */
-const ALLOWED_TAGS = new Set(["site-settings", "site-navigation", "site-content"])
+const ALLOWED_TAGS = new Set(["site-settings", "site-navigation", "site-content", "procurement"])
 
 function secretMatches(given: string | null): boolean {
   if (!env.revalidateSecret || !given) return false

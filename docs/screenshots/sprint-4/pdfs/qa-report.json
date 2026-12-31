@@ -1,0 +1,249 @@
+[
+  {
+    "file": "capability-statement-cloud-devops.pdf",
+    "pages": 3,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 132
+      },
+      {
+        "page": 2,
+        "words": 222
+      },
+      {
+        "page": 3,
+        "words": 83
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Cloud and DevOps Capability Statement",
+    "problems": []
+  },
+  {
+    "file": "capability-statement-corporate.pdf",
+    "pages": 4,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 199
+      },
+      {
+        "page": 2,
+        "words": 231
+      },
+      {
+        "page": 3,
+        "words": 155
+      },
+      {
+        "page": 4,
+        "words": 40
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Corporate Capability Statement",
+    "problems": []
+  },
+  {
+    "file": "capability-statement-cybersecurity.pdf",
+    "pages": 3,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 130
+      },
+      {
+        "page": 2,
+        "words": 227
+      },
+      {
+        "page": 3,
+        "words": 83
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Cybersecurity Capability Statement",
+    "problems": []
+  },
+  {
+    "file": "capability-statement-international-development.pdf",
+    "pages": 3,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 132
+      },
+      {
+        "page": 2,
+        "words": 226
+      },
+      {
+        "page": 3,
+        "words": 151
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] International Development Capability Statement",
+    "problems": []
+  },
+  {
+    "file": "capability-statement-public-sector.pdf",
+    "pages": 4,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 131
+      },
+      {
+        "page": 2,
+        "words": 222
+      },
+      {
+        "page": 3,
+        "words": 155
+      },
+      {
+        "page": 4,
+        "words": 40
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Public Sector Capability Statement",
+    "problems": []
+  },
+  {
+    "file": "capability-statement-software-engineering.pdf",
+    "pages": 3,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 134
+      },
+      {
+        "page": 2,
+        "words": 213
+      },
+      {
+        "page": 3,
+        "words": 151
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Software Engineering Capability Statement",
+    "problems": []
+  },
+  {
+    "file": "capability-statement-stress-long-content.pdf",
+    "pages": 4,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 214
+      },
+      {
+        "page": 2,
+        "words": 369
+      },
+      {
+        "page": 3,
+        "words": 306
+      },
+      {
+        "page": 4,
+        "words": 151
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Capability Statement with Deliberately Long Titles and Descriptions to Test Wrapping",
+    "problems": []
+  },
+  {
+    "file": "capability-statement-stress-missing-optional.pdf",
+    "pages": 1,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 155
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Corporate Capability Statement",
+    "problems": []
+  },
+  {
+    "file": "capability-statement-technology-partnership.pdf",
+    "pages": 3,
+    "page_words": [
+      {
+        "page": 1,
+        "words": 196
+      },
+      {
+        "page": 2,
+        "words": 231
+      },
+      {
+        "page": 3,
+        "words": 144
+      }
+    ],
+    "fonts": [
+      "SUBAAB+Inter-Regular",
+      "SUBAAC+Inter-Bold",
+      "SUBAAD+Inter-SemiBold",
+      "SUBAAE+Manrope-ExtraLight",
+      "SUBAAF+Manrope-ExtraLight"
+    ],
+    "title": "[DEV FIXTURE] Technology Partnership Profile",
+    "problems": []
+  }
+]

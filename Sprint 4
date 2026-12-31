@@ -1,0 +1,2240 @@
+# WHIZZONBY — SPRINT 4 DEVELOPMENT SPECIFICATION
+
+## Procurement, Supplier Resource Centre and Tender Collaboration
+
+**Project:** Whizzonby Corporate Website & Procurement Platform
+
+**Domain:** https://whizzonby.com
+
+**Previous sprint:** Sprint 3 — Engineering Portfolio, Products and Industry Solutions
+
+**Current sprint:** Sprint 4
+
+**Development approach:** Incremental development using the existing architecture.
+
+---
+
+## 1. Your Role
+
+Act as a multidisciplinary senior technology delivery team consisting of:
+
+- Principal Software Architect.
+- Senior Full-Stack Engineer.
+- Senior Corporate UI/UX Designer.
+- UK Public Procurement Technology Specialist.
+- International Development Procurement Specialist.
+- B2B Business Development Strategist.
+- Supplier Qualification Specialist.
+- Technical Documentation Specialist.
+- Application Security Engineer.
+- Data Protection Engineer.
+- Accessibility Engineer.
+- Quality Assurance Engineer.
+
+Your responsibility is to develop a professional procurement and supplier resource centre for Whizzonby.
+
+The platform must help procurement officers, institutional buyers, potential clients and strategic partners understand the company's capabilities, obtain approved documentation and initiate relevant commercial discussions.
+
+The platform must also provide internal administrative tools for maintaining supplier information, managing documents, recording procurement opportunities and preparing capability statements.
+
+Do not build a generic marketing page disguised as a procurement platform.
+
+## 2. Review Existing Implementation
+
+Before development, review:
+
+- Original master specification.
+- SPRINT_1_REPORT.md.
+- SPRINT_2_REPORT.md.
+- SPRINT_3_REPORT.md.
+- PORTFOLIO_APPROVAL_REGISTER.md.
+- Existing source code.
+- Existing architecture decisions.
+- Database architecture.
+- Content management system.
+- Portfolio approval workflow.
+- Evidence management.
+- Media management.
+- Enquiry management.
+- Security baseline.
+- Threat model.
+- Access control matrix.
+- Existing tests.
+- Existing design system.
+
+Preserve the established architecture:
+
+- Next.js 16.
+- TypeScript.
+- Tailwind CSS.
+- Customised shadcn/ui and Radix UI.
+- Laravel 13.
+- Filament 5 for internal administration only.
+- PostgreSQL.
+- Existing Redis integration architecture.
+- Modular monolith.
+- Versioned REST API.
+- Private storage.
+- Existing publication and verification controls.
+
+Confirm actual installed dependency versions before implementation.
+
+Do not reinitialise the project.
+
+Do not introduce microservices or Kubernetes.
+
+Do not replace working components without a documented reason.
+
+## 3. Sprint 3 Remediation
+
+### 3.1 Version Control
+
+Review all uncommitted Sprint 3 changes.
+
+Run secret scanning.
+
+Review generated files, fixtures and screenshots.
+
+Ensure confidential information and credentials are excluded.
+
+Prepare a clean Sprint 3 baseline commit.
+
+Request approval before committing if approval has not already been provided.
+
+Do not push to an external repository without authorisation.
+
+### 3.2 PostgreSQL Security
+
+Review:
+
+`docs/deployment/POSTGRESQL_HARDENING.md`
+
+The PostgreSQL instance is shared with unrelated applications.
+
+Do not perform machine-wide authentication changes without explicit authorisation.
+
+Ensure the proposed remediation includes:
+
+- Configuration backups.
+- Database and role inventory.
+- Credential migration plan.
+- SCRAM-SHA-256 authentication.
+- Restricted listening interfaces.
+- Application connection verification.
+- Rollback procedures.
+
+Continue development safely if owner action remains outstanding.
+
+Do not treat local trust authentication as an acceptable production configuration.
+
+### 3.3 Docker and Redis
+
+If Windows virtualisation has been repaired, validate the complete Compose environment.
+
+Verify PostgreSQL, Redis, Mailpit, MinIO, scheduler, queue workers and application connectivity.
+
+Otherwise, continue native development and document the limitation.
+
+Do not claim container infrastructure has been tested when it has not.
+
+### 3.4 Invalid Preview HTTP Status
+
+Resolve the reported issue where invalid preview tokens display a 404 page with HTTP 200.
+
+Perform token validation before the response begins streaming.
+
+Ensure invalid, expired, revoked and unauthorised preview requests return an appropriate non-success status.
+
+Preserve:
+
+- No-store.
+- Noindex.
+- Noarchive.
+- Private content protection.
+- Token expiry.
+- Issuer deactivation checks.
+
+Add regression tests against the actual HTTP response status.
+
+### 3.5 Filament Font Error
+
+Investigate:
+
+`/fonts/filament/filament/interindex.css`
+
+Resolve the reported 404 without modifying vendor source files unnecessarily.
+
+Verify the administration login page and authenticated admin pages.
+
+### 3.6 Mobile Performance
+
+Continue investigating main-thread JavaScript overhead.
+
+Evaluate:
+
+- Desktop navigation hydration on mobile.
+- Unnecessary client components.
+- Radix dependencies.
+- JavaScript bundle composition.
+- Route-level code splitting.
+- Font loading.
+- Server response time.
+- Render-blocking resources.
+
+Measure before and after changes.
+
+Preserve accessibility and design quality.
+
+Do not manipulate Lighthouse settings merely to achieve a passing score.
+
+### 3.7 Portfolio Publication
+
+All seven project candidates remain private until approved.
+
+Do not publish any project without the required verification.
+
+Procurement functionality must remain usable even when no projects are publicly approved.
+
+## 4. Sprint Objectives
+
+Deliver:
+
+1. Procurement resource centre.
+2. Public supplier profile.
+3. Corporate capability presentation.
+4. Procurement document library.
+5. Compliance and assurance information centre.
+6. Supplier registration management.
+7. Insurance and credential management.
+8. Procurement readiness dashboard.
+9. Capability statement PDF generation.
+10. Restricted document request workflow.
+11. Secure document delivery.
+12. Tender collaboration page.
+13. Procurement-specific enquiry workflow.
+14. Internal tender opportunity register.
+15. Tender deadline and reminder management.
+16. Procurement administration.
+17. Integration with existing services and approved portfolio content.
+18. Security, accessibility, SEO and automated testing.
+
+Do not implement the full business development CRM during this sprint.
+
+## 5. Mandatory Credibility and Compliance Rules
+
+Never invent:
+
+- Government contracts.
+- Supplier registrations.
+- Procurement framework membership.
+- Certifications.
+- Insurance coverage.
+- Accreditation.
+- Financial information.
+- Annual turnover.
+- Employee counts.
+- Government security clearance.
+- Client references.
+- Partnerships.
+- Procurement awards.
+- Tender success rates.
+- Regulatory approvals.
+- Social value achievements.
+- Environmental impact statistics.
+
+Do not claim that Whizzonby is approved by any government, procurement authority, United Nations agency or institutional buyer unless verified.
+
+Do not use government, UN, NHS or accreditation logos without appropriate permission.
+
+Do not imply that possessing a company registration automatically qualifies the company for public procurement.
+
+Do not claim that a policy document establishes certification or legal compliance.
+
+Distinguish:
+
+- Verified corporate facts.
+- Approved company policies.
+- Independently issued credentials.
+- Supplier registrations.
+- Internal commitments.
+- Proposed policies.
+- Outstanding requirements.
+
+Where evidence is unavailable, omit the public claim and show the outstanding requirement internally.
+
+## 6. Procurement Research
+
+Before writing public procurement content, review current official information from relevant sources.
+
+Potential sources include:
+
+- GOV.UK procurement guidance.
+- Find a Tender.
+- Contracts Finder, where applicable.
+- Crown Commercial Service.
+- Companies House.
+- Information Commissioner's Office.
+- United Nations Global Marketplace.
+- World Bank procurement resources.
+- African Development Bank procurement resources.
+- EU Tenders Electronic Daily.
+- Relevant international development procurement portals.
+
+Verify current portal availability, names, terminology and applicability.
+
+Do not assume every portal or procurement regime applies to Whizzonby.
+
+For UK public procurement, review the current Procurement Act 2023 arrangements and central digital platform requirements, including relevant jurisdictional differences.
+
+Use official sources for factual procurement guidance.
+
+Record source URLs, access dates and findings in:
+
+`docs/business/PROCUREMENT_RESEARCH.md`
+
+Do not scrape restricted procurement platforms or bypass access controls.
+
+Do not implement automated tender scraping in this sprint.
+
+## 7. Public Information Architecture
+
+Implement:
+
+```text
+/procurement
+/procurement/supplier-profile
+/procurement/capabilities
+/procurement/documents
+/procurement/compliance
+/procurement/tender-collaboration
+/procurement/enquiry
+/procurement/document-request
+```
+
+Support additional secure delivery routes where required.
+
+Document the final route structure.
+
+Public pages must not expose private supplier information or restricted documents.
+
+Do not publish empty sections merely to complete the navigation.
+
+## 8. Procurement Landing Page
+
+Route:
+
+`/procurement`
+
+Suggested headline:
+
+**A technology partner for complex procurement requirements.**
+
+Supporting copy:
+
+Explore Whizzonby's engineering capabilities, supplier information and procurement resources. We welcome opportunities to support public-sector organisations, institutions, development programmes and commercial partners.
+
+### Required sections
+
+1. Editorial hero.
+2. Procurement introduction.
+3. Core engineering capabilities.
+4. Supplier information.
+5. Target sectors.
+6. Approved engineering experience, when available.
+7. Capability statement resources.
+8. Compliance and assurance information.
+9. Tender collaboration.
+10. Procurement enquiry CTA.
+
+Primary CTA:
+
+**Discuss a Procurement Requirement**
+
+Secondary CTA:
+
+**Explore Our Capabilities**
+
+Display a capability statement download CTA only when an approved document is available.
+
+Use restrained corporate styling.
+
+Do not use decorative government logos or photographs implying existing government relationships.
+
+## 9. Supplier Profile
+
+Route:
+
+`/procurement/supplier-profile`
+
+Create a structured public supplier profile.
+
+Potential fields:
+
+- Registered legal name.
+- Trading name.
+- Company registration number.
+- Country of incorporation.
+- Registered office.
+- Corporate website.
+- General contact email.
+- Procurement contact email.
+- Telephone number.
+- Company type.
+- VAT registration, where appropriate.
+- ICO registration, where applicable.
+- Verified supplier identifiers.
+- Core service capabilities.
+- Intended geographic markets.
+- Engagement models.
+- Verified certifications.
+- Approved engineering experience.
+
+Reuse the existing company settings and verification architecture.
+
+Do not create conflicting copies of company information.
+
+Each field must support appropriate verification and visibility controls.
+
+Sensitive fields must remain private.
+
+Do not expose:
+
+- Director identification documents.
+- Shareholder information unnecessarily.
+- Personal residential addresses.
+- Bank account information.
+- Tax credentials.
+- Private insurance documents.
+- Internal supplier account credentials.
+
+Provide official verification links where appropriate and verified.
+
+Do not publish unverified fields as placeholders.
+
+## 10. Corporate Capabilities Page
+
+Route:
+
+`/procurement/capabilities`
+
+Present the seven existing service categories using approved content.
+
+For each capability, include:
+
+- Overview.
+- Relevant technical services.
+- Potential deliverables.
+- Engagement models.
+- Relevant technologies.
+- Related industry solutions.
+- Approved engineering experience.
+- Link to detailed service information.
+
+Support procurement-oriented capability descriptions without duplicating entire service pages.
+
+Potential engagement models:
+
+- Fixed-scope projects.
+- Discovery and technical consultancy.
+- Dedicated engineering capacity.
+- Technology implementation.
+- Subcontracting.
+- Systems integration.
+- Application modernisation.
+- Ongoing technical support.
+
+These are potential engagement models, not existing contractual commitments.
+
+Do not promise staffing levels, response times or delivery capacity that have not been approved.
+
+## 11. Procurement Document Library
+
+Route:
+
+`/procurement/documents`
+
+Build a professional document directory.
+
+Potential categories:
+
+### Corporate
+
+- Corporate capability statement.
+- Company profile.
+- Certificate of incorporation.
+- Corporate information summary.
+
+### Technical
+
+- Software engineering capability statement.
+- Cloud and DevOps capability statement.
+- Cybersecurity capability statement.
+- Approved technical case studies.
+
+### Policies
+
+- Information security policy.
+- Data protection policy.
+- Quality assurance policy.
+- Business continuity policy.
+- Environmental policy.
+- Social value policy.
+- Accessibility policy.
+- Anti-bribery and corruption policy.
+- Modern slavery policy or statement, where appropriate.
+- Health and safety policy.
+
+### Assurance
+
+- Insurance documentation.
+- Certifications.
+- Supplier registrations.
+- Other verified credentials.
+
+Do not seed fictional completed documents.
+
+Missing documents may appear in the internal readiness dashboard but not as publicly available downloads.
+
+Public document listings should include:
+
+- Document title.
+- Description.
+- Category.
+- Version.
+- Issue date.
+- Review date, where appropriate.
+- File type.
+- File size.
+- Download or request action.
+
+Only display approved documents.
+
+## 12. Document Visibility Model
+
+Support:
+
+```text
+Public
+Available on Request
+Internal Only
+```
+
+These visibility levels are independent of publication status.
+
+### Public
+
+Approved documents available for direct public download.
+
+### Available on Request
+
+Approved document metadata may be publicly listed, but the underlying file is private.
+
+A visitor must submit a document request.
+
+Authorised staff must review the request before access is granted.
+
+### Internal Only
+
+Documents are never exposed through public listings, APIs, search engines or download endpoints.
+
+Enforce visibility server-side.
+
+Do not rely on hidden buttons or unpredictable filenames.
+
+## 13. Document Lifecycle
+
+Implement:
+
+```text
+Draft → In Review → Approved → Published
+```
+
+Support:
+
+- Returned for revision.
+- Superseded.
+- Archived.
+- Withdrawn.
+- Expired.
+
+Where appropriate, preserve approved immutable document versions.
+
+New versions must not silently overwrite previously approved files.
+
+A material document change must require fresh approval.
+
+Record:
+
+- Document owner.
+- Uploaded by.
+- Reviewed by.
+- Approved by.
+- Published by.
+- Version.
+- File checksum.
+- Issue date.
+- Review date.
+- Expiry date.
+- Visibility.
+- Approval history.
+- Change summary.
+
+Reuse the Sprint 3 workflow pattern where appropriate.
+
+Do not over-generalise the existing workflow if a separate document-specific implementation is clearer.
+
+## 14. Secure Document Storage
+
+Store procurement documents on private storage by default.
+
+Requirements:
+
+- UUID-based storage identifiers.
+- File type validation.
+- Content-based MIME detection.
+- File size limits.
+- SHA-256 checksum.
+- Safe filenames.
+- Authorisation checks.
+- No executable uploads.
+- Protection against path traversal.
+- Protection against malicious file content.
+- Controlled download responses.
+- No public bucket permissions for restricted files.
+
+Evaluate malware scanning appropriate to the environment.
+
+Where a scanner is unavailable, quarantine untrusted uploads and prevent approval until an authorised security review is recorded.
+
+Do not describe MIME validation as malware scanning.
+
+Prefer PDF for public procurement documents.
+
+Reject unsupported or potentially executable formats.
+
+## 15. Restricted Document Request Workflow
+
+Route:
+
+`/procurement/document-request`
+
+Allow visitors to request access to approved restricted documents.
+
+Collect only necessary information:
+
+- Full name.
+- Work email.
+- Organisation.
+- Job title, optional.
+- Country, optional.
+- Requested document.
+- Procurement reference, optional.
+- Purpose of request.
+- Relevant privacy acknowledgement.
+
+Reuse existing anti-spam and validation controls.
+
+Workflow:
+
+```text
+Request Submitted
+    ↓
+Pending Review
+    ↓
+Approved or Declined
+    ↓
+Secure Access Granted
+    ↓
+Downloaded, Expired or Revoked
+```
+
+Requirements:
+
+- Unique request reference.
+- Administrative review.
+- Internal notes.
+- Assignment.
+- Audit history.
+- Requester acknowledgement.
+- Approved recipient email.
+- Access expiry.
+- Revocation.
+- Appropriate retention and erasure.
+
+Do not automatically approve every request.
+
+Do not automatically send confidential documents as email attachments.
+
+## 16. Secure Document Delivery
+
+For approved restricted document requests, provide controlled document access.
+
+Support:
+
+- Cryptographically secure access tokens.
+- Hashed token storage.
+- Configurable expiry.
+- Document-version binding.
+- Request binding.
+- Revocation.
+- Optional email verification for sensitive documents.
+- Download audit events.
+- Rate limiting.
+- No indexing.
+- No public caching.
+
+Explain the security model.
+
+A bearer download link is transferable unless additional identity verification is enforced.
+
+Do not describe ordinary signed links as proof of recipient identity.
+
+Ensure access can be revoked when:
+
+- A document is withdrawn.
+- The approved request is revoked.
+- A credential expires.
+- An administrator removes access.
+- The relevant document version becomes unsafe.
+
+Do not expose tokens through analytics, audit logs or referrer headers.
+
+Use appropriate Referrer-Policy and cache-control headers.
+
+Test expired, guessed, revoked and cross-document tokens.
+
+## 17. Compliance and Assurance Centre
+
+Route:
+
+`/procurement/compliance`
+
+Present approved information about:
+
+- Information security approach.
+- Data protection.
+- Engineering quality.
+- Accessibility.
+- Business continuity.
+- Responsible business practices.
+- Environmental commitments.
+- Social value.
+- Verified insurance.
+- Verified certifications.
+- Verified supplier registrations.
+
+Distinguish actual policies and commitments from independently assessed compliance.
+
+Do not claim:
+
+- ISO 27001 certification.
+- ISO 9001 certification.
+- Cyber Essentials certification.
+- Cyber Essentials Plus certification.
+- SOC 2 attestation.
+- PCI DSS compliance.
+- GDPR certification.
+- Government security clearance.
+
+Unless appropriate evidence has been reviewed and approved.
+
+Do not publish a wall of missing certifications.
+
+Public content should focus on actual approved information.
+
+Outstanding requirements belong in the internal dashboard.
+
+## 18. Supplier Registration Management
+
+Add:
+
+**Procurement → Supplier Registrations**
+
+Support records for relevant procurement platforms and supplier registers.
+
+Potential platforms to evaluate:
+
+- UK central digital platform.
+- Find a Tender.
+- Relevant UK supplier portals.
+- United Nations Global Marketplace.
+- World Bank supplier systems, where applicable.
+- African Development Bank procurement systems, where applicable.
+- Relevant EU procurement systems.
+- Other institutional procurement portals.
+
+Do not assume registration on any platform has been completed.
+
+Fields:
+
+- Platform name.
+- Official website.
+- Jurisdiction.
+- Registration type.
+- Supplier identifier.
+- Registration status.
+- Registration date.
+- Renewal date.
+- Expiry date.
+- Responsible staff member.
+- Verification evidence.
+- Internal notes.
+- Public visibility.
+- Verification status.
+
+Support statuses:
+
+- Not Started.
+- In Preparation.
+- Submitted.
+- Under Review.
+- Registered.
+- Expired.
+- Rejected.
+- Not Applicable.
+
+Do not store supplier portal passwords.
+
+Do not automate external account creation.
+
+## 19. Certification and Credential Management
+
+Add:
+
+**Procurement → Certifications & Credentials**
+
+Support:
+
+- Credential name.
+- Issuing organisation.
+- Credential type.
+- Scope.
+- Reference number.
+- Issue date.
+- Expiry date.
+- Verification URL.
+- Supporting document.
+- Responsible staff member.
+- Verification status.
+- Public visibility.
+- Renewal reminders.
+
+A certification must be verified before public display.
+
+An expired, revoked or withdrawn credential must be excluded from current public claims.
+
+Distinguish company certifications from individual professional qualifications.
+
+Do not present employee qualifications as corporate accreditation.
+
+## 20. Insurance Management
+
+Add:
+
+**Procurement → Insurance**
+
+Support:
+
+- Insurance type.
+- Provider.
+- Policy reference.
+- Coverage amount.
+- Currency.
+- Relevant territorial scope.
+- Start date.
+- Expiry date.
+- Supporting documents.
+- Verification status.
+- Responsible staff member.
+- Renewal reminders.
+- Public disclosure approval.
+
+Potential insurance types:
+
+- Professional indemnity.
+- Public liability.
+- Employers' liability, where applicable.
+- Cyber insurance.
+- Other business insurance.
+
+Do not assume every insurance type is mandatory.
+
+Keep policy numbers and detailed insurance files private unless disclosure is specifically approved.
+
+Do not invent coverage amounts.
+
+## 21. Procurement Readiness Dashboard
+
+Create an internal dashboard showing procurement preparation status.
+
+Potential requirement categories:
+
+- Corporate information.
+- Supplier registrations.
+- Insurance.
+- Certifications.
+- Information security.
+- Data protection.
+- Business continuity.
+- Engineering quality.
+- Accessibility.
+- Social value.
+- Environmental commitments.
+- Financial documentation.
+- Verified case studies.
+- Capability statements.
+- Procurement contacts.
+
+Each requirement should support:
+
+- Requirement title.
+- Description.
+- Category.
+- Applicability.
+- Status.
+- Responsible staff member.
+- Supporting evidence.
+- Review date.
+- Expiry date.
+- Internal notes.
+- Relevant procurement context.
+
+Statuses:
+
+- Missing.
+- In Preparation.
+- Awaiting Review.
+- Verified.
+- Expiring Soon.
+- Expired.
+- Not Applicable.
+
+If a completion percentage is displayed, calculate it only against explicitly applicable internal requirements.
+
+Clearly label it as internal preparation progress.
+
+Do not represent it as a legal compliance score or universal tender eligibility score.
+
+## 22. Capability Statement Generator
+
+Build a professional server-side PDF generation system.
+
+Use the existing backend architecture.
+
+Evaluate a maintained PDF renderer appropriate for Laravel.
+
+Prefer a simple renderer such as Dompdf if it meets typography, layout and accessibility requirements.
+
+Use a controlled Chromium-based renderer only if justified.
+
+Document the decision.
+
+Do not introduce an external paid PDF generation service without approval.
+
+### Required document variants
+
+1. Corporate Capability Statement.
+2. Public Sector Capability Statement.
+3. International Development Capability Statement.
+4. Software Engineering Capability Statement.
+5. Cloud and DevOps Capability Statement.
+6. Cybersecurity Capability Statement.
+7. Technology Partnership Profile.
+
+Support additional configurable templates later.
+
+### Document sections
+
+- Whizzonby logo.
+- Document title.
+- Company overview.
+- Core capabilities.
+- Relevant service descriptions.
+- Relevant target industries.
+- Delivery methodology.
+- Approved engineering experience.
+- Relevant technologies.
+- Security and quality approach.
+- Verified certifications, if available.
+- Verified corporate information.
+- Procurement contact.
+- Website.
+- Issue date.
+- Document version.
+- Page numbers.
+
+### Document rules
+
+Use approved information only.
+
+Omit unavailable optional information.
+
+Prevent public release when essential corporate facts or required contact details are missing.
+
+Do not generate fictional project summaries.
+
+Do not include private evidence.
+
+Do not include unverified insurance or certifications.
+
+Allow administrative draft previews with a visible draft watermark.
+
+## 23. Capability Statement Visual Design
+
+The PDF must look like a professional technology consultancy document.
+
+Use:
+
+- Existing Whizzonby logo.
+- Existing navy corporate palette.
+- Restrained violet accents.
+- White or warm-white backgrounds.
+- Strong typography.
+- Clear section hierarchy.
+- Generous whitespace.
+- Appropriate tables.
+- Approved project imagery.
+- Consistent headers and footers.
+- A4 page size.
+
+Target a concise two-to-four-page corporate capability statement, depending on approved content.
+
+Avoid:
+
+- Excessive cover pages.
+- Large decorative backgrounds.
+- Gradients.
+- Generic AI-generated illustrations.
+- Fake statistics.
+- Dense unreadable tables.
+- Unnecessary certification icons.
+- Blank pages.
+- Broken image layouts.
+
+Embed appropriate licensed fonts.
+
+Ensure text is selectable and searchable.
+
+Assess PDF accessibility and document any limitations.
+
+Do not claim PDF/UA compliance unless properly validated.
+
+## 24. Capability Statement Administration
+
+Add:
+
+**Procurement → Capability Statements**
+
+Support:
+
+- Template selection.
+- Document title.
+- Intended audience.
+- Service selection.
+- Industry selection.
+- Approved project selection.
+- Approved credential selection.
+- Approved corporate information.
+- Contact selection.
+- Draft generation.
+- Preview.
+- Review.
+- Approval.
+- Publication.
+- Version history.
+- Regeneration.
+- Withdrawal.
+
+Generated approved PDFs must be immutable versioned files.
+
+Store a snapshot of the approved source data used to generate each document.
+
+If a source claim is withdrawn or a credential expires, flag affected documents for review and prevent further distribution where appropriate.
+
+Do not silently regenerate published documents with unapproved data.
+
+Integrate published capability statements with the procurement document library.
+
+## 25. Tender Collaboration Page
+
+Route:
+
+`/procurement/tender-collaboration`
+
+Suggested headline:
+
+**Engineering partnerships for complex technology opportunities.**
+
+Explain potential collaboration models:
+
+- Technology subcontracting.
+- Joint tender preparation.
+- Consortium participation.
+- Specialist software engineering.
+- Cloud infrastructure delivery.
+- Cybersecurity engineering.
+- Mobile application development.
+- Systems integration.
+- Technical discovery.
+- Ongoing application support.
+
+Explain how potential partners can initiate discussions.
+
+Suggested CTA:
+
+**Discuss a Tender Collaboration**
+
+Do not imply that Whizzonby already participates in any consortium or government framework.
+
+Do not claim existing partnerships without evidence.
+
+## 26. Procurement Enquiry Workflow
+
+Route:
+
+`/procurement/enquiry`
+
+Create a procurement-specific enquiry experience.
+
+Potential fields:
+
+- Full name.
+- Work email.
+- Organisation.
+- Organisation type.
+- Job title.
+- Country.
+- Procurement requirement type.
+- Relevant services.
+- Opportunity title.
+- Tender reference.
+- Estimated project value, optional.
+- Currency, if value is provided.
+- Submission deadline, optional.
+- Procurement stage.
+- Description.
+- Preferred engagement model.
+- Relevant privacy acknowledgement.
+
+Potential organisation types:
+
+- Government department.
+- Local authority.
+- NGO.
+- International development organisation.
+- Educational institution.
+- Healthcare organisation.
+- Private-sector organisation.
+- Technology contractor.
+- Other.
+
+Do not require information that is unnecessary for an initial enquiry.
+
+Reuse the existing Enquiries module where practical.
+
+Avoid creating a disconnected lead database.
+
+## 27. Procurement Attachments
+
+Where procurement enquiries support attachments, implement strict security controls.
+
+Allow only explicitly supported document formats.
+
+Apply:
+
+- Size limits.
+- MIME validation.
+- Quarantine.
+- Malware scanning or documented manual security review.
+- Private storage.
+- Authorised administrative access.
+- Retention controls.
+- Safe download handling.
+
+Do not automatically open, execute or parse uploaded documents.
+
+Do not forward attachments automatically through email.
+
+If safe attachment handling cannot be completed, omit the attachment field and provide a controlled follow-up process.
+
+## 28. Internal Tender Opportunity Register
+
+Add:
+
+**Procurement → Opportunities**
+
+Create an internal register for manually identified procurement opportunities.
+
+Fields:
+
+- Opportunity title.
+- Procuring organisation.
+- Country.
+- Jurisdiction.
+- Procurement portal.
+- Official opportunity URL.
+- Tender reference.
+- Procurement procedure or type.
+- Relevant service categories.
+- Relevant industries.
+- Description.
+- Estimated contract value.
+- Currency.
+- Publication date.
+- Clarification deadline.
+- Submission deadline.
+- Deadline timezone.
+- Expected award date.
+- Responsible staff member.
+- Priority.
+- Opportunity status.
+- Internal notes.
+- Supporting documents.
+- Relevant supplier requirements.
+
+Store values only when available.
+
+Do not invent estimated contract values.
+
+Do not infer eligibility from the existence of an opportunity.
+
+This module is internal only.
+
+Do not publish tender opportunities on the public website.
+
+## 29. Opportunity Lifecycle
+
+Support:
+
+```text
+Identified
+Under Review
+Qualification
+Go / No-Go Decision
+Preparing Response
+Submitted
+Clarification
+Awarded
+Unsuccessful
+Withdrawn
+Archived
+```
+
+Record:
+
+- Status history.
+- Decision maker.
+- Decision date.
+- Internal comments.
+- Supporting evidence.
+
+Require explicit authorisation before recording a submission or award.
+
+Do not automatically mark an opportunity as submitted or awarded.
+
+The platform must not submit external tenders during this sprint.
+
+## 30. Bid Qualification Checklist
+
+Each opportunity should support a configurable qualification checklist.
+
+Potential evaluation areas:
+
+- Company eligibility.
+- Relevant technical capabilities.
+- Mandatory certifications.
+- Insurance requirements.
+- Geographic requirements.
+- Financial standing.
+- Relevant engineering experience.
+- Required personnel.
+- Delivery capacity.
+- Submission deadline.
+- Contract terms.
+- Commercial feasibility.
+- Partnership requirements.
+- Security requirements.
+- Data protection requirements.
+
+Support:
+
+- Met.
+- Not Met.
+- Unknown.
+- Not Applicable.
+
+Allow supporting evidence and notes.
+
+Do not automatically declare an opportunity eligible because a numerical threshold is reached.
+
+Mandatory unmet requirements must remain visible.
+
+Final go/no-go decisions require an authorised human reviewer.
+
+## 31. Tender Requirements Management
+
+Allow staff to record individual opportunity requirements.
+
+Fields:
+
+- Requirement title.
+- Description.
+- Mandatory or desirable.
+- Requirement category.
+- Source document.
+- Source reference or page.
+- Responsible staff member.
+- Current status.
+- Supporting evidence.
+- Relevant procurement document.
+- Due date.
+- Internal notes.
+
+Potential requirement categories:
+
+- Corporate.
+- Financial.
+- Technical.
+- Legal.
+- Security.
+- Insurance.
+- Experience.
+- Personnel.
+- Commercial.
+- Submission.
+
+Do not automatically generate declarations that a requirement has been satisfied.
+
+## 32. Tender Deadline Management
+
+Implement deadline tracking.
+
+Support:
+
+- Clarification deadlines.
+- Submission deadlines.
+- Internal review deadlines.
+- Document preparation deadlines.
+- Partner response deadlines.
+- Credential renewal dates.
+- Insurance renewal dates.
+- Policy review dates.
+
+Store timestamps consistently.
+
+Preserve the original tender timezone.
+
+Display the applicable timezone clearly.
+
+Support configurable reminders, such as:
+
+- 30 days before.
+- 14 days before.
+- 7 days before.
+- 3 days before.
+- 24 hours before.
+
+Avoid duplicate notifications.
+
+Do not send notifications for archived or cancelled opportunities.
+
+Use existing queue and scheduler infrastructure.
+
+Test scheduling and reminder idempotency.
+
+## 33. Procurement Administration Structure
+
+Create the following Filament navigation group:
+
+```text
+Procurement
+├── Overview
+├── Opportunities
+├── Procurement Enquiries
+├── Document Requests
+├── Document Library
+├── Capability Statements
+├── Supplier Registrations
+├── Certifications & Credentials
+├── Insurance
+├── Readiness Checklist
+└── Deadlines & Reminders
+```
+
+Reuse existing resources where appropriate.
+
+Procurement enquiries may be implemented as a filtered view of the existing enquiry resource.
+
+Avoid unnecessary duplicate administration screens.
+
+## 34. Procurement Dashboard
+
+Create a useful internal dashboard.
+
+Potential widgets:
+
+- Active procurement opportunities.
+- Opportunities awaiting qualification.
+- Opportunities in response preparation.
+- Upcoming submission deadlines.
+- Pending document requests.
+- Documents awaiting approval.
+- Expiring credentials.
+- Expiring insurance policies.
+- Outstanding procurement requirements.
+- Available capability statements.
+- Recent procurement enquiries.
+
+Use real database values.
+
+Provide meaningful empty states.
+
+Do not seed fake procurement opportunities in normal application environments.
+
+Use clearly labelled test fixtures only.
+
+## 35. Roles and Permissions
+
+Extend the existing role-based access control system.
+
+Potential permissions:
+
+```text
+procurement.view
+procurement.manage
+procurement.opportunities.view
+procurement.opportunities.create
+procurement.opportunities.update
+procurement.opportunities.decide
+procurement.documents.view
+procurement.documents.create
+procurement.documents.review
+procurement.documents.approve
+procurement.documents.publish
+procurement.documents.withdraw
+procurement.documents.restricted
+procurement.requests.review
+procurement.requests.approve
+procurement.requests.revoke
+procurement.credentials.manage
+procurement.credentials.verify
+procurement.insurance.manage
+procurement.readiness.manage
+procurement.capabilities.generate
+procurement.capabilities.approve
+procurement.capabilities.publish
+```
+
+Adapt permission naming to existing conventions.
+
+Avoid unnecessary permission duplication.
+
+Ensure:
+
+- Content managers cannot access confidential procurement evidence by default.
+- Procurement managers receive appropriate operational permissions.
+- Approval permissions are distinct from editing permissions.
+- Public visitors cannot access internal records.
+- Sensitive actions are audited.
+
+Enforce policies server-side.
+
+Update the access control matrix.
+
+## 36. Database Architecture
+
+Introduce maintainable relational structures.
+
+Potential tables:
+
+```text
+procurement_documents
+procurement_document_versions
+procurement_document_approvals
+procurement_document_requests
+procurement_document_access_grants
+procurement_document_downloads
+supplier_registrations
+supplier_credentials
+insurance_policies
+procurement_readiness_requirements
+capability_statement_templates
+capability_statements
+capability_statement_versions
+procurement_opportunities
+procurement_opportunity_requirements
+procurement_opportunity_status_history
+procurement_deadlines
+procurement_reminders
+```
+
+These are suggested structures, not mandatory table names.
+
+Reuse existing models where appropriate.
+
+Requirements:
+
+- Foreign keys.
+- Explicit deletion policies.
+- Indexed statuses.
+- Indexed expiry dates.
+- Unique references.
+- Transactional approvals.
+- Immutable approved document versions.
+- Private evidence storage.
+- Appropriate audit records.
+- Data retention support.
+
+Avoid excessive JSON storage for data requiring relational queries.
+
+Document the final schema and ER diagram.
+
+## 37. API Requirements
+
+Extend the existing versioned API.
+
+Potential public endpoints:
+
+```text
+GET /api/v1/procurement/profile
+GET /api/v1/procurement/capabilities
+GET /api/v1/procurement/documents
+GET /api/v1/procurement/documents/{slug}
+GET /api/v1/procurement/compliance
+POST /api/v1/procurement/enquiries
+POST /api/v1/procurement/document-requests
+```
+
+Implement secure download endpoints separately where appropriate.
+
+Public responses must use explicit field allowlists.
+
+Never expose:
+
+- Internal tender opportunities.
+- Private supplier identifiers.
+- Insurance policy numbers.
+- Confidential files.
+- Internal approval notes.
+- Private evidence.
+- Administrative identities.
+- Storage paths.
+- Access tokens.
+- Unapproved documents.
+
+Apply rate limiting, validation and appropriate cache controls.
+
+Update the OpenAPI specification.
+
+## 38. Email Notifications
+
+Extend the existing notification architecture.
+
+Implement templates for:
+
+- Procurement enquiry acknowledgement.
+- Internal procurement enquiry notification.
+- Document request acknowledgement.
+- Internal document request notification.
+- Approved document access.
+- Document request decline.
+- Upcoming tender deadline.
+- Upcoming credential expiry.
+- Upcoming insurance expiry.
+- Upcoming policy review.
+- Document approval request.
+
+Use professional plain-text and HTML versions.
+
+Escape user-provided content.
+
+Do not include sensitive information unnecessarily.
+
+Use verified recipient settings.
+
+Preserve idempotent queued delivery.
+
+Use the local log mailer or approved development mail environment.
+
+Do not send real emails to external recipients without authorisation.
+
+Do not claim SES delivery has been verified unless actually tested.
+
+## 39. Homepage and Navigation Integration
+
+Add a prominent Procurement navigation item.
+
+Potential submenu:
+
+- Procurement Overview.
+- Supplier Profile.
+- Corporate Capabilities.
+- Document Library.
+- Compliance & Assurance.
+- Tender Collaboration.
+- Procurement Enquiry.
+
+Only display meaningful published routes.
+
+Update the homepage procurement section.
+
+Add links from relevant industry pages:
+
+- Government and Public Sector.
+- International Development.
+- Education.
+- Healthcare.
+- Financial Services.
+
+Update the footer.
+
+Ensure no broken links or misleading download buttons.
+
+## 40. Visual Design Requirements
+
+Preserve the existing Whizzonby identity.
+
+The procurement centre must feel:
+
+- Institutional.
+- Professional.
+- Trustworthy.
+- Organised.
+- Accessible.
+- Technically credible.
+
+Use:
+
+- Editorial layouts.
+- Clear document directories.
+- Restrained typography.
+- Structured information tables.
+- Accessible filtering.
+- Clear document metadata.
+- Professional PDF previews.
+- Real licensed photography where appropriate.
+- Consistent spacing.
+
+Avoid:
+
+- Excessive card grids.
+- Decorative gradients.
+- Glassmorphism.
+- Artificial trust counters.
+- Fake client logos.
+- Generic AI-generated graphics.
+- Excessive badges.
+- Overly complex dashboards.
+
+Do not present stock photographs as actual Whizzonby offices, employees or clients.
+
+## 41. SEO Requirements
+
+Implement:
+
+- Unique page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Breadcrumbs.
+- Open Graph metadata.
+- Appropriate structured data.
+- Sitemap integration.
+- Internal linking.
+
+Exclude from indexing:
+
+- Private document downloads.
+- Restricted access URLs.
+- Document request confirmations.
+- Draft previews.
+- Internal procurement records.
+- Administrative routes.
+
+Do not expose confidential document metadata in social previews.
+
+Do not use structured data to imply verified certifications or procurement endorsements.
+
+## 42. Security Requirements
+
+Preserve all existing security controls.
+
+Add or verify:
+
+- Procurement resource authorisation.
+- Document-level access control.
+- Secure download grants.
+- Token hashing.
+- Token expiry.
+- Revocation.
+- File quarantine.
+- Upload validation.
+- Malware handling.
+- PDF generation isolation.
+- SSRF protection.
+- Protection against malicious HTML.
+- Protection against path traversal.
+- Audit logging.
+- Data minimisation.
+- Cache invalidation.
+- Confidential evidence protection.
+- Rate limiting.
+- CSRF protection.
+- Insecure direct object reference prevention.
+
+For PDF rendering, prevent uncontrolled network requests and local file access.
+
+Use approved local assets.
+
+Do not allow arbitrary user-provided HTML, URLs or filesystem paths to enter the renderer.
+
+Document the procurement-specific threat model.
+
+## 43. Data Protection and Retention
+
+Extend the existing data retention architecture.
+
+Define retention behaviour for:
+
+- Procurement enquiries.
+- Document requests.
+- Download events.
+- Access grants.
+- Opportunity records.
+- Uploaded attachments.
+- Audit records.
+- Expired credentials.
+- Archived documents.
+
+Distinguish personal information from corporate records.
+
+Ensure erasure procedures respect legitimate retention obligations and documented legal holds.
+
+Do not automatically delete records that must be retained for an approved legal or contractual purpose.
+
+Do not invent statutory retention periods.
+
+Mark proposed retention schedules for owner and legal review.
+
+Update draft privacy notices to reflect actual new processing.
+
+Do not publish legal notices without required review.
+
+## 44. Accessibility Requirements
+
+Continue targeting WCAG 2.2 AA.
+
+Test:
+
+- Procurement navigation.
+- Document directories.
+- Filters.
+- Download links.
+- Document request forms.
+- Procurement enquiry forms.
+- Validation messages.
+- Keyboard navigation.
+- Focus management.
+- Colour contrast.
+- Responsive layouts.
+- Status indicators.
+- PDF document readability.
+
+Document accessibility limitations.
+
+Manual screen-reader testing remains outstanding unless actually performed.
+
+Do not claim full accessibility conformance based solely on automated tools.
+
+## 45. Performance Requirements
+
+Measure representative pages:
+
+- Homepage.
+- Procurement overview.
+- Supplier profile.
+- Capabilities.
+- Document library.
+- Compliance centre.
+- Tender collaboration.
+- Procurement enquiry.
+
+Targets:
+
+- Lighthouse Performance: 90+.
+- Accessibility: 95+.
+- SEO: 95+.
+- LCP: 2.5 seconds or less.
+- CLS: 0.1 or less.
+- INP: 200 milliseconds or less as a future field target.
+
+Use comparable documented laboratory conditions.
+
+Report actual results.
+
+Do not preload large PDF documents on public pages.
+
+Do not introduce unnecessary client-side JavaScript for document filtering.
+
+Use server-rendered pages where appropriate.
+
+## 46. Automated Testing Requirements
+
+Preserve all existing tests.
+
+Add backend tests for:
+
+- Supplier profile verification.
+- Public field allowlisting.
+- Document creation.
+- Document versioning.
+- Approval and publication.
+- Restricted visibility.
+- Internal-only visibility.
+- Expired document exclusion.
+- Document withdrawal.
+- Document request validation.
+- Request approval.
+- Secure access grant creation.
+- Token expiry.
+- Token revocation.
+- Cross-document access prevention.
+- Download audit records.
+- File validation.
+- Quarantine.
+- Capability statement generation.
+- Approved source-data selection.
+- Draft watermarking.
+- Published PDF immutability.
+- Credential expiry.
+- Insurance expiry.
+- Readiness calculations.
+- Tender opportunity management.
+- Qualification checklist.
+- Deadline timezone handling.
+- Reminder idempotency.
+- Procurement enquiry integration.
+- Authorisation.
+- Retention.
+- Cache invalidation.
+
+Add frontend tests for:
+
+- Procurement page rendering.
+- Supplier profile.
+- Document directory.
+- Public downloads.
+- Restricted document requests.
+- Invalid access links.
+- Procurement enquiry submission.
+- Form validation.
+- Responsive navigation.
+- Keyboard accessibility.
+- Empty states.
+- Broken internal links.
+- Unpublished content exclusion.
+
+Run:
+
+- Pest.
+- Larastan.
+- Pint.
+- Vitest.
+- TypeScript checks.
+- ESLint.
+- Playwright.
+- Axe.
+- Production build.
+- Composer audit.
+- Production dependency vulnerability checks.
+
+Do not disable failing tests.
+
+## 47. PDF Quality Testing
+
+Generate development-only sample capability statements using clearly labelled fixtures.
+
+Verify:
+
+- Correct A4 page dimensions.
+- No clipped content.
+- No overlapping text.
+- No broken images.
+- No unexpected blank pages.
+- Correct page numbering.
+- Embedded fonts.
+- Selectable text.
+- Consistent headers and footers.
+- Correct document version.
+- Correct draft watermark.
+- No private information.
+- No unverified claims.
+- Correct rendering with long service descriptions.
+- Correct rendering with missing optional fields.
+
+Render each generated PDF to page images for visual inspection.
+
+Capture the results.
+
+Do not mark PDF generation complete solely because a file was created successfully.
+
+## 48. Business Preparation Documents
+
+Create:
+
+`docs/business/PROCUREMENT_READINESS_CHECKLIST.md`
+
+Include a structured checklist covering potential requirements for:
+
+- UK public procurement.
+- Local authority opportunities.
+- International development procurement.
+- UN procurement.
+- Commercial subcontracting.
+- Technology partnerships.
+
+Clearly distinguish common preparation items from mandatory requirements of a particular tender.
+
+Include:
+
+- Requirement.
+- Purpose.
+- Applicability.
+- Current known status.
+- Required evidence.
+- Responsible owner.
+- Official source, where relevant.
+- Recommended next action.
+
+Create:
+
+`docs/business/SUPPLIER_REGISTRATION_REGISTER.md`
+
+List relevant procurement portals, their verified purpose, registration considerations and official links.
+
+Do not create external accounts.
+
+Create:
+
+`docs/business/PROCUREMENT_DOCUMENT_APPROVAL_REGISTER.md`
+
+For each potential procurement document, identify:
+
+- Whether it exists.
+- Whether it is approved.
+- Whether legal review is needed.
+- Whether supporting evidence is missing.
+- Recommended visibility.
+- Required owner action.
+
+Create:
+
+`docs/business/PROCUREMENT_OWNER_ACTIONS.md`
+
+Consolidate outstanding owner decisions into a practical checklist.
+
+## 49. Policy Document Foundations
+
+Prepare editable policy structures where appropriate.
+
+Potential documents:
+
+- Information security policy.
+- Quality assurance policy.
+- Business continuity policy.
+- Data protection policy.
+- Environmental policy.
+- Social value policy.
+- Anti-bribery and corruption policy.
+- Accessibility policy.
+- Health and safety policy.
+
+These must be clearly labelled as drafts.
+
+Base descriptions of implemented technical controls on actual evidence.
+
+Do not invent operational processes, appointed officers, insurance coverage or employee obligations.
+
+Do not automatically publish policies.
+
+Do not claim legal approval.
+
+Do not create an unnecessarily broad policy suite where applicability has not been established.
+
+## 50. CRM Integration Preparation
+
+Prepare for Sprint 5.
+
+Ensure procurement enquiries and opportunities can later relate to:
+
+- Organisations.
+- Contacts.
+- Business development leads.
+- Sales pipeline records.
+- Assigned staff.
+- Activities.
+- Follow-up tasks.
+- Commercial proposals.
+- Partnership records.
+
+Document intended relationships.
+
+Do not build a second independent CRM.
+
+Do not prematurely implement the entire sales pipeline.
+
+## 51. Sprint Boundaries
+
+Do not implement:
+
+- Full CRM.
+- Automated external tender scraping.
+- Automated bid writing.
+- Automated tender submissions.
+- External supplier registration automation.
+- AI-generated compliance declarations.
+- Customer accounts.
+- Billing.
+- Subscription management.
+- Full newsletter automation.
+- Advanced analytics.
+- Production deployment.
+
+Maintain the roadmap:
+
+- Sprint 5: Administration and Business Development CRM.
+- Sprint 6: Marketing, Insights, Analytics and SEO.
+- Sprint 7: Security, Accessibility and Quality Assurance.
+- Sprint 8: Production Deployment and Launch.
+
+## 52. Acceptance Criteria
+
+Sprint 4 is complete when:
+
+- Existing functionality remains operational.
+- Procurement resource centre is implemented.
+- Supplier profile supports verified information.
+- Corporate capabilities page is implemented.
+- Document library is implemented.
+- Document visibility is enforced.
+- Document versions are immutable after approval.
+- Document approval workflow is functional.
+- Restricted document requests work.
+- Secure document delivery works.
+- Access revocation works.
+- Compliance information is manageable.
+- Supplier registrations are manageable.
+- Credentials and insurance records are manageable.
+- Procurement readiness dashboard works.
+- Capability statement generation works.
+- All required document variants are supported.
+- Generated PDFs are visually inspected.
+- Tender collaboration page is implemented.
+- Procurement enquiries work.
+- Tender opportunity register works.
+- Qualification checklists work.
+- Deadline reminders work.
+- Appropriate permissions are enforced.
+- Public APIs exclude confidential information.
+- Homepage and navigation integration work.
+- SEO and accessibility checks are completed.
+- Automated tests are executed.
+- Production builds succeed.
+- No fictional credentials or contracts are published.
+- The live website remains unchanged.
+
+Where owner verification is missing, distinguish functional completion from public content readiness.
+
+Do not mark unavailable registrations, insurance or certifications as completed.
+
+## 53. Required Documentation
+
+Create or update:
+
+```text
+README.md
+docs/architecture/DATABASE_ARCHITECTURE.md
+docs/architecture/ARCHITECTURE_DECISIONS.md
+docs/architecture/MODULE_BOUNDARIES.md
+docs/api/OPENAPI.yaml
+docs/design/DESIGN_SYSTEM.md
+docs/design/INFORMATION_ARCHITECTURE.md
+docs/security/SECURITY_BASELINE.md
+docs/security/THREAT_MODEL.md
+docs/security/ACCESS_CONTROL.md
+docs/business/PROCUREMENT_RESEARCH.md
+docs/business/PROCUREMENT_READINESS_CHECKLIST.md
+docs/business/SUPPLIER_REGISTRATION_REGISTER.md
+docs/business/PROCUREMENT_DOCUMENT_APPROVAL_REGISTER.md
+docs/business/PROCUREMENT_OWNER_ACTIONS.md
+docs/content/PROCUREMENT_CONTENT_GUIDELINES.md
+docs/content/CAPABILITY_STATEMENT_GUIDELINES.md
+docs/content/DOCUMENT_PUBLICATION_GUIDELINES.md
+docs/deployment/LOCAL_DEVELOPMENT.md
+SPRINT_4_REPORT.md
+```
+
+Document important architecture decisions using the existing ADR conventions.
+
+## 54. Required Screenshots and PDF Samples
+
+Capture actual browser screenshots of:
+
+### Public website
+
+- Updated homepage.
+- Procurement landing page.
+- Supplier profile.
+- Corporate capabilities.
+- Document library.
+- Compliance centre.
+- Tender collaboration.
+- Procurement enquiry.
+- Restricted document request.
+- Request confirmation.
+- Secure download experience.
+
+### Mobile
+
+- Procurement landing page.
+- Supplier profile.
+- Document directory.
+- Procurement enquiry.
+- Document request.
+- Procurement navigation.
+
+### Administration
+
+- Procurement dashboard.
+- Tender opportunity list.
+- Tender opportunity editor.
+- Qualification checklist.
+- Deadline management.
+- Document library.
+- Document version history.
+- Document approval workflow.
+- Document requests.
+- Access grant management.
+- Supplier registrations.
+- Certifications.
+- Insurance.
+- Readiness dashboard.
+- Capability statement editor.
+- PDF preview.
+
+### Generated PDFs
+
+Provide development-only samples of:
+
+- Corporate capability statement.
+- Public sector capability statement.
+- International development capability statement.
+- Technology partnership profile.
+
+Test the remaining variants as well.
+
+Clearly watermark unapproved samples.
+
+Use labelled development fixtures where real approved information is unavailable.
+
+Store screenshots and sample documents in:
+
+`docs/screenshots/sprint-4/`
+
+Do not commit confidential real documents or credentials.
+
+## 55. Sprint 4 Implementation Report
+
+Create:
+
+`SPRINT_4_REPORT.md`
+
+Include:
+
+1. Executive summary.
+2. Sprint 3 remediation results.
+3. Procurement research findings.
+4. Architecture changes.
+5. Database changes.
+6. Procurement resource centre.
+7. Supplier profile.
+8. Document management.
+9. Document versioning and approvals.
+10. Restricted document requests.
+11. Secure document delivery.
+12. Compliance centre.
+13. Supplier registrations.
+14. Credentials and insurance.
+15. Procurement readiness dashboard.
+16. Capability statement generation.
+17. PDF visual quality review.
+18. Tender collaboration.
+19. Procurement enquiries.
+20. Tender opportunity management.
+21. Qualification checklist.
+22. Deadlines and reminders.
+23. Administration improvements.
+24. API endpoints.
+25. Email notifications.
+26. Security improvements.
+27. Data protection and retention.
+28. SEO.
+29. Accessibility.
+30. Performance results.
+31. Automated test results.
+32. Screenshots and sample PDFs.
+33. Business readiness status.
+34. Known issues.
+35. Deferred functionality.
+36. Outstanding owner decisions.
+37. Sprint 5 readiness.
+
+Distinguish:
+
+- Implemented and verified.
+- Implemented but not fully verified.
+- Partially implemented.
+- Deferred.
+- Blocked.
+
+Do not conceal failures or limitations.
+
+## 56. Final Execution Instructions
+
+Begin by reviewing the existing implementation and Sprint 3 report.
+
+Prepare a concise implementation plan.
+
+Address outstanding technical issues where safely possible.
+
+Implement Sprint 4 systematically.
+
+Prioritise:
+
+- Procurement credibility.
+- Verified corporate information.
+- Secure document management.
+- Professional capability statements.
+- Useful internal procurement workflows.
+- Excellent corporate visual design.
+
+Use development fixtures when owner-approved information is unavailable.
+
+Do not invent missing corporate information.
+
+Do not register external accounts.
+
+Do not submit tenders.
+
+Do not publish confidential documents.
+
+Do not provision paid resources without approval.
+
+Do not deploy to production.
+
+Do not proceed automatically to Sprint 5.
+
+Complete Sprint 4, run all relevant tests, generate sample PDFs, capture screenshots and create the required implementation report and business preparation documents.
+
+Wait for further instructions.
+
+**Begin Sprint 4 now.**

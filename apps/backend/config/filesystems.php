@@ -68,6 +68,27 @@ return [
             'report' => false,
         ],
 
+        // Sprint 4: procurement documents and generated capability statements. Private: files are
+        // served only by ProcurementFileController after a visibility, publication or access-grant
+        // check. Production: a private S3 bucket/prefix with public access blocked.
+        'procurement_documents' => [
+            'driver' => 'local',
+            'root' => storage_path('app/procurement-documents'),
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
+
+        // Sprint 4: supplier evidence (registration confirmations, certificates, insurance
+        // schedules). Never served publicly; downloaded only by authorised administrators.
+        'procurement_evidence' => [
+            'driver' => 'local',
+            'root' => storage_path('app/procurement-evidence'),
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

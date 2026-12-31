@@ -74,6 +74,15 @@ const nextConfig: NextConfig = {
         has: [{ type: "query" as const, key }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       })),
+      // Secure document access links (Sprint 4 §16): never cached, indexed or leaked through referrers.
+      {
+        source: "/procurement/access/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
       // Draft previews (Sprint 3 §33): never cached by browsers or proxies, never indexed.
       {
         source: "/preview/:path*",

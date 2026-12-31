@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\LocalAvatarProvider;
 use App\Filament\Pages\Dashboard;
 use App\Http\Controllers\AdminMediaPreviewController;
+use App\Http\Controllers\AdminProcurementFileController;
 use App\Http\Middleware\EnsureAdminIsActive;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
@@ -84,6 +85,7 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 NavigationGroup::make('Overview'),
                 NavigationGroup::make('Business Development'),
+                NavigationGroup::make('Procurement'),
                 NavigationGroup::make('Portfolio'),
                 NavigationGroup::make('Website Management'),
                 NavigationGroup::make('Administration'),
@@ -113,6 +115,13 @@ class AdminPanelProvider extends PanelProvider
             ->authenticatedRoutes(function () {
                 Route::get('media-preview/{uuid}', AdminMediaPreviewController::class)
                     ->where('uuid', '[0-9a-f\-]{36}')->name('media-preview');
+                // Sprint 4: procurement files (permission-checked in the controller).
+                Route::get('procurement-files/version/{uuid}', [AdminProcurementFileController::class, 'version'])
+                    ->where('uuid', '[0-9a-f\-]{36}')->name('procurement-files.version');
+                Route::get('procurement-files/statement/{statement}/preview', [AdminProcurementFileController::class, 'statementPreview'])
+                    ->whereNumber('statement')->name('procurement-files.statement-preview');
+                Route::get('procurement-files/evidence/{type}/{id}', [AdminProcurementFileController::class, 'evidence'])
+                    ->whereIn('type', ['registration', 'credential', 'insurance'])->whereNumber('id')->name('procurement-files.evidence');
             });
     }
 }

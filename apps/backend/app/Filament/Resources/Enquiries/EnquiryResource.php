@@ -79,6 +79,14 @@ class EnquiryResource extends Resource
                 TextEntry::make('phone')->placeholder('Not provided'),
                 TextEntry::make('country')->formatStateUsing(fn (string $state) => config("countries.$state", $state)),
             ]),
+            // Sprint 4: procurement enquiries carry structured details.
+            Section::make('Procurement details')->columnSpan(2)
+                ->visible(fn (?Enquiry $record) => $record?->procurementDetail !== null)
+                ->schema([
+                    TextEntry::make('procurement_lines')->hiddenLabel()
+                        ->state(fn (?Enquiry $record) => collect($record?->procurementDetail?->lines() ?? [])->map(fn ($v, $k) => "$k: $v")->values()->all())
+                        ->listWithLineBreaks(),
+                ]),
             Section::make('Handling')->columnSpan(2)->columns(3)->schema([
                 TextEntry::make('status')->badge()
                     ->formatStateUsing(fn (EnquiryStatus $state) => $state->label())

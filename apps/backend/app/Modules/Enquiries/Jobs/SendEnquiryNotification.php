@@ -3,6 +3,7 @@
 namespace App\Modules\Enquiries\Jobs;
 
 use App\Modules\Audit\AuditLogger;
+use App\Modules\Enquiries\EnquiryCategory;
 use App\Modules\Enquiries\Mail\EnquiryReceived;
 use App\Modules\Enquiries\Models\Enquiry;
 use App\Modules\Settings\SettingsRegistry;
@@ -49,7 +50,9 @@ class SendEnquiryNotification implements ShouldBeUnique, ShouldQueue
             return;
         }
 
-        $recipient = SettingsRegistry::verifiedValue('system', 'enquiry_notification_email');
+        // Procurement enquiries go to the procurement inbox when one is verified (Sprint 4).
+        $recipient = ($enquiry->category === EnquiryCategory::Procurement ? SettingsRegistry::verifiedValue('system', 'procurement_notification_email') : null)
+            ?? SettingsRegistry::verifiedValue('system', 'enquiry_notification_email');
         if (! is_string($recipient) || ! filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
             Log::notice('Enquiry notification not sent: no verified notification recipient configured', ['reference' => $enquiry->reference]);
 

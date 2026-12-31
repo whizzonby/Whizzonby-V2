@@ -16,3 +16,8 @@ Schedule::command('auth:clear-resets')->hourly();
 
 // Enquiry personal-data retention (IP hashes, spam, expired enquiries).
 Schedule::command('enquiries:prune')->dailyAt('03:00')->onOneServer();
+
+// Sprint 4: procurement. Reminders are idempotent, so overlapping or repeated runs are harmless.
+Schedule::command('procurement:reminders')->everyFifteenMinutes()->withoutOverlapping()->onOneServer();
+Schedule::command('procurement:refresh')->dailyAt('01:15')->onOneServer();
+Schedule::command('procurement:prune')->dailyAt('03:15')->onOneServer();

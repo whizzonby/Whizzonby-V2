@@ -7,6 +7,9 @@ use App\Modules\Portfolio\Models\Project;
 use App\Modules\Portfolio\Models\Technology;
 use App\Modules\Portfolio\PublicationWorkflow;
 use App\Modules\Portfolio\TechnologyCategory;
+use App\Modules\Procurement\DocumentStorage;
+use App\Modules\Procurement\DocumentWorkflow;
+use App\Modules\Procurement\Models\ProcurementDocument;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -87,4 +90,60 @@ function adminWithMfa(Role $role = Role::SuperAdministrator): User
     ])->saveQuietly();
 
     return $user->refresh();
+}
+
+/*
+| Sprint 4: procurement helpers.
+*/
+
+/** A minimal, valid PDF (no active content). $extra is inserted into the body, e.g. to test rejections. */
+function tinyPdf(string $extra = ''): string
+{
+    return "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n"
+        ."3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] {$extra}>>\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n";
+}
+
+/** Writes PDF bytes to a temporary file and returns its path. */
+function tinyPdfFile(string $extra = ''): string
+{
+    $path = tempnam(sys_get_temp_dir(), 'pdf');
+    file_put_contents($path, tinyPdf($extra));
+
+    return $path;
+}
+
+/**
+ * A procurement document with one version. $state: 'draft' (quarantined upload), 'cleared',
+ * 'approved' or 'published' (run through the real workflow).
+ *
+ * @param  array<string,mixed>  $attributes
+ * @param  array<string,mixed>  $versionAttributes
+ */
+function procurementDocument(array $attributes = [], string $state = 'published', array $versionAttributes = [], ?User $actor = null): ProcurementDocument
+{
+    $actor ??= admin();
+    $slug = $attributes['slug'] ?? 'doc-'.Str::lower(Str::random(8));
+    $doc = new ProcurementDocument;
+    $doc->forceFill($attributes + [
+        'title' => 'Document '.$slug, 'slug' => $slug, 'description' => 'Description of '.$slug,
+        'category' => 'corporate', 'visibility' => 'public',
+    ])->save();
+
+    $version = app(DocumentStorage::class)->storeUpload($doc, tinyPdfFile(), $versionAttributes + [
+        'version_label' => '1.0', 'issue_date' => today()->subDay(), 'change_summary' => 'First issue',
+    ], $actor);
+
+    $workflow = app(DocumentWorkflow::class);
+    if ($state !== 'draft') {
+        $workflow->recordSecurityReview($version, $actor, true, 'Opened in an isolated viewer; no active content.');
+    }
+    if (in_array($state, ['approved', 'published'], true)) {
+        $workflow->submit($version, $actor);
+        $workflow->approve($version, $actor);
+    }
+    if ($state === 'published') {
+        $workflow->publish($version, $actor);
+    }
+
+    return $doc->refresh();
 }

@@ -6,6 +6,7 @@ use App\Modules\Content\Models\NavigationItem;
 use App\Modules\Content\Models\NavigationMenu;
 use App\Modules\Portfolio\Models\Industry;
 use App\Modules\Portfolio\PublicPortfolio;
+use App\Modules\Procurement\PublicProcurement;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -68,6 +69,13 @@ class PublicNavigation
                 'our-work' => 'projects', 'case-studies' => 'case_studies', default => 'products',
             }][$m[2]]),
             $path === '/industries' => Industry::query()->published()->exists(),
+            // Sprint 4: procurement pages that depend on verified or published content.
+            in_array($path, ['/procurement/supplier-profile', '/procurement/documents', '/procurement/compliance', '/procurement/document-request'], true) => app(PublicProcurement::class)->overview()['sections'][match ($path) {
+                '/procurement/supplier-profile' => 'supplier_profile',
+                '/procurement/documents' => 'documents',
+                '/procurement/compliance' => 'compliance',
+                default => 'document_request',
+            }],
             (bool) preg_match('#^/industries/([a-z0-9-]+)$#', $path, $m) => Industry::query()->published()->where('slug', $m[1])->exists(),
             default => true,
         };

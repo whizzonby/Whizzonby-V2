@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/dev/", "/api/", "/preview/"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/dev/", "/api/", "/preview/", "/procurement/access/", "/procurement/document-request"] }],
     sitemap: `${env.siteUrl}/sitemap.xml`,
   }
 }

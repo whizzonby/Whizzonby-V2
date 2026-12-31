@@ -37,6 +37,10 @@ class ContentSeeder extends Seeder
 
         // Sprint 3: technologies, industries, private draft portfolio candidates, navigation.
         $this->call(PortfolioSeeder::class);
+
+        // Sprint 4: procurement navigation needs the header and footer built above. Idempotent,
+        // so running it after DatabaseSeeder already has is safe.
+        $this->call(ProcurementSeeder::class);
     }
 
     private function services(): void

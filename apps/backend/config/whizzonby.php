@@ -55,4 +55,36 @@ return [
         'public_api_per_minute' => (int) env('RATE_LIMIT_PUBLIC_API', 120),
         'login_per_minute' => (int) env('RATE_LIMIT_LOGIN', 5),
     ],
+
+    /*
+    | Sprint 4: procurement centre. Retention periods are PROPOSED defaults for owner and legal
+    | review (docs/business/PROCUREMENT_OWNER_ACTIONS.md); no statutory period is implied.
+    */
+    'procurement' => [
+        // Reminder windows before each deadline. Keys: <n>d (days) or <n>h (hours).
+        'reminder_offsets' => array_values(array_filter(explode(',', (string) env('PROCUREMENT_REMINDER_OFFSETS', '30d,14d,7d,3d,24h')))),
+        'access' => [
+            'ttl_days' => (int) env('PROCUREMENT_ACCESS_TTL_DAYS', 14),
+            'max_downloads' => (int) env('PROCUREMENT_ACCESS_MAX_DOWNLOADS', 10),
+            'code_ttl_minutes' => (int) env('PROCUREMENT_ACCESS_CODE_TTL_MINUTES', 10),
+            'code_max_attempts' => (int) env('PROCUREMENT_ACCESS_CODE_MAX_ATTEMPTS', 5),
+            'codes_per_grant' => (int) env('PROCUREMENT_ACCESS_CODES_PER_GRANT', 5),
+            'session_minutes' => (int) env('PROCUREMENT_ACCESS_SESSION_MINUTES', 30),
+            'per_ip_per_minute' => (int) env('RATE_LIMIT_PROCUREMENT_ACCESS', 20),
+        ],
+        'requests' => [
+            'per_ip_per_hour' => (int) env('RATE_LIMIT_DOCUMENT_REQUESTS_PER_HOUR', 5),
+            'per_ip_per_day' => (int) env('RATE_LIMIT_DOCUMENT_REQUESTS_PER_DAY', 20),
+        ],
+        'retention' => [
+            // Decided requests (and their grants) are erased this long after the decision.
+            'request_days' => (int) env('PROCUREMENT_REQUEST_RETENTION_DAYS', 730),
+            // Declined requests hold personal data with no ongoing purpose: shorter.
+            'declined_request_days' => (int) env('PROCUREMENT_DECLINED_REQUEST_RETENTION_DAYS', 180),
+            'spam_days' => (int) env('PROCUREMENT_SPAM_RETENTION_DAYS', 30),
+            'ip_hash_days' => (int) env('PROCUREMENT_IP_HASH_RETENTION_DAYS', 30),
+            'download_log_days' => (int) env('PROCUREMENT_DOWNLOAD_LOG_RETENTION_DAYS', 730),
+            'mail_log_days' => (int) env('PROCUREMENT_MAIL_LOG_RETENTION_DAYS', 90),
+        ],
+    ],
 ];

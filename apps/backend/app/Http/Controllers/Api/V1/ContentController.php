@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Responses\ApiResponse;
 use App\Modules\Content\PublicContent;
 use App\Modules\Portfolio\PublicPortfolio;
+use App\Modules\Procurement\PublicProcurement;
 use App\Modules\Settings\Models\SiteSetting;
 use Illuminate\Http\JsonResponse;
 
@@ -36,9 +37,9 @@ class ContentController
             : ApiResponse::ok($page)->header('Cache-Control', self::CACHE);
     }
 
-    public function sitemap(PublicContent $content, PublicPortfolio $portfolio): JsonResponse
+    public function sitemap(PublicContent $content, PublicPortfolio $portfolio, PublicProcurement $procurement): JsonResponse
     {
-        return ApiResponse::ok([...$content->sitemapEntries(), ...$portfolio->sitemapEntries()])->header('Cache-Control', self::CACHE);
+        return ApiResponse::ok([...$content->sitemapEntries(), ...$portfolio->sitemapEntries(), ...$procurement->sitemapEntries()])->header('Cache-Control', self::CACHE);
     }
 
     /**

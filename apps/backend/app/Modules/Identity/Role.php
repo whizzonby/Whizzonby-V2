@@ -10,8 +10,8 @@ use App\Modules\Identity\Permission as P;
  * Super Administrator is granted every permission explicitly. There is deliberately no
  * Gate::before bypass, so structural rules in policies (audit logs are immutable, you can't
  * deactivate yourself) apply to everyone.
- * Roles whose business modules don't exist yet (Business Development, Procurement, Marketing)
- * get read-only access for now. They gain module permissions when those modules are built.
+ * Roles whose business modules don't exist yet (Marketing) get read-only access for now.
+ * Procurement (Sprint 4) is never part of the read-only set: it holds confidential evidence.
  */
 enum Role: string
 {
@@ -63,8 +63,18 @@ enum Role: string
                 P::IndustriesView, P::IndustriesManage,
             ],
             // Business Development knows which clients have agreed to disclosure, so it may read evidence.
-            self::BusinessDevelopmentManager => [...$readOnly, ...$enquiries, P::PortfolioEvidence],
-            self::ProcurementManager => [...$readOnly, ...$enquiries],
+            self::BusinessDevelopmentManager => [...$readOnly, ...$enquiries, P::PortfolioEvidence,
+                // Opportunities feed business development; documents are read-only for this role.
+                P::ProcurementView, P::OpportunitiesView, P::OpportunitiesManage, P::DocumentsView],
+            // Runs procurement day to day. Verification and approval of claims, documents and
+            // capability statements stay with Administrators (spec §35: approval distinct from editing).
+            self::ProcurementManager => [...$readOnly, ...$enquiries,
+                P::ProcurementView, P::ProcurementManage,
+                P::OpportunitiesView, P::OpportunitiesManage, P::OpportunitiesDecide,
+                P::DocumentsView, P::DocumentsManage, P::DocumentsPublish, P::DocumentsRestricted,
+                P::RequestsView, P::RequestsDecide,
+                P::CapabilitiesGenerate, P::CapabilitiesPublish,
+            ],
             self::MarketingManager, self::Viewer => $readOnly,
         };
     }

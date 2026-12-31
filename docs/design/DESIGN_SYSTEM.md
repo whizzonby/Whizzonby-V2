@@ -83,6 +83,18 @@ The display size tops out at 56 px, deliberately modest (spec: avoid oversized s
 
 | Portfolio (Sprint 3) | `ProjectFeature` (large alternating editorial feature), `ProjectRow` (ruled directory row), `StatusLabel` (icon + text), `ClassificationEyebrow`, `TechnologyList`, `FactsList`, `PortfolioPicture`, `PortfolioFilters` (GET form), `Gallery` (accessible lightbox), `DiagramFigure`, `PreviewBanner`; page bodies `ProjectView`, `CaseStudyView`, `ProductView` | `components/portfolio` |
 
+| Procurement (Sprint 4) | `ProcurementNav` (in-page section navigation, only sections with content), `FactTable` (captioned key–value table; rows without a value are dropped), `DocumentRow` (ruled directory row: title, description, category, version, dates, type, size, access label and action), `CentreLink`, `ExternalLink` (official verification links, `rel="noopener noreferrer"`), `VerificationNote`; form parts `Field`, `ErrorSummary`, `PrivacyAcknowledgement`, `AntiSpam`, `useFormBehaviour` | `components/procurement` |
+
+### Sprint 4 patterns
+
+- **Institutional, not promotional:** procurement pages use structured tables and ruled directories rather than card grids, with no counters, badges or logos. Facts appear only when verified; missing facts are omitted, never shown as "pending".
+- **Access in text and icon:** every document states "Public download" (download icon) or "Available on request" (lock icon). Colour is never the only signal.
+- **No misleading download buttons:** restricted documents link to the request form; only Public documents get a download action, and only when an approved version exists.
+- **Basis labels on compliance statements:** each statement names its basis, so a policy is never read as a certification.
+- **Forms:** the enquiry and request forms share the Sprint 2 behaviour (server action, error summary that takes focus, inline errors via `aria-describedby`, confirmation with a reference) through shared `form-parts`.
+- **Secure access page:** a plain document summary, the masked recipient for verification, and a reminder that the link is personal. No marketing chrome.
+- **Capability statement PDFs** follow the same identity: navy headings and teal accent rules (owner decision: the logo stays the only violet element, overriding spec §23's "restrained violet accents"), Inter (embedded), A4 with a running header and footer and page numbers, a draft watermark on unapproved versions, no cover page or gradients. See [../content/CAPABILITY_STATEMENT_GUIDELINES.md](../content/CAPABILITY_STATEMENT_GUIDELINES.md).
+
 ### Sprint 3 patterns
 
 - **Status is never colour-only:** every implementation status has its own icon shape plus text, with a screen-reader prefix.

@@ -139,11 +139,30 @@ describe('navigation structure', function () {
 
         // Sprint 3: Industries is live. Our Work is visible in the CMS but dropped publicly
         // while no portfolio content is published.
-        expect(array_column($header, 'label'))->toBe(['Services', 'Industries', 'Company', 'Contact us'])
+        // Sprint 4: Procurement is live (its overview, capabilities, tender collaboration and enquiry
+        // pages need no owner-verified content).
+        expect(array_column($header, 'label'))->toBe(['Services', 'Industries', 'Company', 'Procurement', 'Contact us'])
             ->and(end($header)['style'])->toBe('cta');
         expect(NavigationItem::where('label', 'Our Work')->first()->is_visible)->toBeTrue();
         // Future sections exist but are hidden.
-        expect(NavigationItem::where('label', 'Procurement')->first()->is_visible)->toBeFalse();
+        expect(NavigationItem::where('label', 'Insights')->first()->is_visible)->toBeFalse();
+    });
+
+    it('builds the full footer and procurement menu whichever seeder runs first', function () {
+        // DatabaseSeeder (run by RefreshDatabase) already ran ProcurementSeeder before any content navigation existed.
+        $this->seed(ContentSeeder::class);
+        $footer = NavigationMenu::where('key', 'footer')->first()->items();
+        expect((clone $footer)->where('label', 'Privacy notice')->exists())->toBeTrue()
+            ->and((clone $footer)->where('url', '/procurement')->count())->toBe(1);
+
+        $root = NavigationItem::whereNull('parent_id')->where('url', '/procurement')
+            ->whereHas('menu', fn ($q) => $q->where('key', 'header'))->first();
+        expect($root->is_visible)->toBeTrue()
+            ->and($root->children()->count())->toBe(7);
+
+        // Re-running is harmless.
+        $this->seed(ContentSeeder::class);
+        expect(NavigationItem::where('url', '/procurement')->count())->toBe(3);
     });
 
     it('hides footer links to legal pages until they are published', function () {

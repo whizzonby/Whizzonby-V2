@@ -37,16 +37,22 @@ final class SettingsRegistry
             // Company
             ['company', 'description', 'Short company description', 'textarea', true, 'Used for default meta descriptions and the footer.', 300],
             ['company', 'country_of_incorporation', 'Country of incorporation', 'text', true, null, 64],
+            // Sprint 4: supplier profile. Each fact is verified and published individually.
+            ['company', 'website', 'Corporate website', 'url', true, 'The official website address, e.g. https://whizzonby.com.', 120],
+            ['company', 'intended_markets', 'Intended geographic markets', 'textarea', true, 'Markets you intend to serve, e.g. "United Kingdom; West Africa". Describe intentions, not existing contracts.', 300],
 
             // Contact
             ['contact', 'general_email', 'General enquiries email', 'email', true, null, 254],
             ['contact', 'procurement_email', 'Procurement enquiries email', 'email', true, 'For buyers and procurement teams. Leave empty if procurement enquiries use the general address.', 254],
             ['contact', 'security_email', 'Security contact email', 'email', true, 'Published in /.well-known/security.txt for vulnerability reports once verified and public.', 254],
+            ['contact', 'procurement_contact', 'Procurement contact (role or team)', 'text', true, 'For example "Bid and procurement team". Avoid publishing a personal name unless that person agrees.', 120],
             ['contact', 'phone', 'Telephone number', 'tel', true, null, 32],
             ['contact', 'postal_address', 'Postal address', 'textarea', true, 'Only publish an address you can verify and are allowed to use.', 300],
 
             // Legal
             ['legal', 'legal_name', 'Registered legal name', 'text', true, null, 160],
+            ['legal', 'trading_name', 'Trading name', 'text', true, 'Only if it differs from the registered legal name.', 160],
+            ['legal', 'company_type', 'Company type', 'text', true, 'As shown at Companies House, e.g. "Private limited company".', 80],
             ['legal', 'company_number', 'Companies House registration number', 'text', true, null, 16],
             ['legal', 'registered_office', 'Registered office address', 'textarea', true, null, 300],
             ['legal', 'vat_number', 'VAT registration number', 'text', true, null, 20],
@@ -54,6 +60,7 @@ final class SettingsRegistry
 
             // System (never public)
             ['system', 'enquiry_notification_email', 'Enquiry notification recipient (internal)', 'email', false, 'New website enquiries are emailed here, but only once this address is verified. Never shown publicly.', 254],
+            ['system', 'procurement_notification_email', 'Procurement notification recipient (internal)', 'email', false, 'Procurement enquiries and document requests are emailed here once verified. If empty, the enquiry notification recipient is used. Never shown publicly.', 254],
             ['system', 'admin_notice', 'Administration notice banner', 'text', false, 'Shown to signed-in administrators only.', 200],
         ];
 
