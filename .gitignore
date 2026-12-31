@@ -17,3 +17,11 @@ Thumbs.db
 apps/web/test-results/
 apps/web/playwright-report/
 apps/backend/storage/framework/cache/phpstan/
+
+# Deployment build artefacts (built locally, uploaded separately)
+release/*.tar.gz
+release/backend-files.txt
+release/web/
+release/web.tar
+output
+stats-light.png

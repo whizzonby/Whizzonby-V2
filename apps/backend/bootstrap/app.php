@@ -34,6 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
         __DIR__.'/../app/Modules/Insights/Console',
         __DIR__.'/../app/Modules/Analytics/Console',
         __DIR__.'/../app/Modules/Marketing/Console',
+        __DIR__.'/../app/Modules/Settings/Console',
     ])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(AssignRequestId::class);

@@ -22,7 +22,15 @@ export class ApiError extends Error {
   }
 }
 
-const TIMEOUT_MS = 5000
+/**
+ * Runtime requests fail fast (5 s) so an outage is noticed, never cached as "missing". During
+ * `next build`, many workers prerender at once and a small API can queue them, so build-time
+ * requests may wait longer (default 30 s, API_BUILD_TIMEOUT_MS). A build still fails if the API
+ * is really down.
+ */
+const TIMEOUT_MS = process.env.NEXT_PHASE === "phase-production-build"
+  ? Number(process.env.API_BUILD_TIMEOUT_MS ?? 30_000)
+  : 5000
 
 async function request<T>(path: `/${string}`, init: RequestInit): Promise<T> {
   const url = `${env.apiInternalUrl}/api/v1${path}`

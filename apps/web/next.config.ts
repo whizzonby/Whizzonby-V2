@@ -40,6 +40,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Optional cap on build workers (NEXT_BUILD_CPUS), for small build machines or a small API.
+  ...(process.env.NEXT_BUILD_CPUS ? { experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS) } } : {}),
   partialPrefetching: true,
   output: "standalone",
   /**

@@ -1,0 +1,124 @@
+{
+    "note": "Company settings for the production launch, exported from the owner-verified development settings on 31 December 2026. Applied by php artisan whizzonby:launch-content.",
+    "settings": [
+        {
+            "group": "branding",
+            "key": "brand_name",
+            "value": "Whizzonby",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "branding",
+            "key": "logo_alt_text",
+            "value": "Whizzonby",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "branding",
+            "key": "positioning",
+            "value": "Technology Consulting & Engineering",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "branding",
+            "key": "tagline",
+            "value": "Engineering Technology. Delivering Impact.",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "company",
+            "key": "country_of_incorporation",
+            "value": "United Kingdom",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "company",
+            "key": "description",
+            "value": "A technology consulting and engineering company that designs, builds, secures and supports software and cloud systems.",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "company",
+            "key": "intended_markets",
+            "value": "United Kingdom; West Africa; international development programmes",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "company",
+            "key": "website",
+            "value": "https://whizzonby.com",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "contact",
+            "key": "general_email",
+            "value": "hello@whizzonby.com",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "contact",
+            "key": "procurement_contact",
+            "value": "Bid and procurement team",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "contact",
+            "key": "procurement_email",
+            "value": "hello@whizzonby.com",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "legal",
+            "key": "company_number",
+            "value": "16559681",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "legal",
+            "key": "company_type",
+            "value": "Private limited company",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "legal",
+            "key": "legal_name",
+            "value": "Whizzonby Ltd.",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "legal",
+            "key": "registered_office",
+            "value": "124 City Road, London, \nEC1V 2NX, \nUnited Kingdom",
+            "public": true,
+            "verified": true
+        },
+        {
+            "group": "legal",
+            "key": "trading_name",
+            "value": "Whizzonby",
+            "public": true,
+            "verified": false
+        },
+        {
+            "group": "system",
+            "key": "enquiry_notification_email",
+            "value": "hello@whizzonby.com",
+            "public": false,
+            "verified": true
+        }
+    ]
+}
