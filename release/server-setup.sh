@@ -23,6 +23,8 @@ fi
 [ -f /tmp/whizzonby-web.tar.gz ] || { echo "Upload whizzonby-web.tar.gz to /tmp first"; exit 1; }
 rm -rf "$WEB.new" && mkdir -p "$WEB.new"
 tar -xzf /tmp/whizzonby-web.tar.gz -C "$WEB.new"
+# pnpm keeps shared runtime packages (e.g. @swc/helpers) in a hidden folder; make them resolvable.
+cp -rn "$WEB.new/node_modules/.pnpm/node_modules/." "$WEB.new/node_modules/" 2>/dev/null || true
 rm -rf "$WEB.old"; [ -d "$WEB" ] && mv "$WEB" "$WEB.old"; mv "$WEB.new" "$WEB"
 
 echo "== 2. PostgreSQL database (own login, separate from the other apps)"
