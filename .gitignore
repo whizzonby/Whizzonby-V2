@@ -28,3 +28,4 @@ stats-light.png
 web-dist/
 web-dist.new/
 web-dist.old/
+release/*.enc
